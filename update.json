@@ -1,6 +1,22 @@
 {
  "versions": [
   {
+   "version": "0.79",
+   "date": "2026-12-30",
+   "notes": [
+    "Bananeiras nas florestas tropicais, com cacho de bananas; a banana mata a fome e um pouco a sede, e o coco agora enche bem a sede",
+    "Itens no chão como no Minecraft: você pega encostando, o item voa até você com um \"pop\", montes iguais se juntam, a pilha mostra se é muito ou pouco e o que cai na lava queima",
+    "Comer como no Minecraft: a comida vai até a boca, sacode e solta farelos (os outros jogadores também veem)",
+    "Fumacinha ao morrer, para bichos e jogadores",
+    "Multijogador: catástrofes iguais para todos, baús e fornalhas compartilhados, e o item que o amigo solta aparece na hora",
+    "Multijogador: o amigo aparece com o que tem nas mãos e a armadura, e com as animações certas ao andar, correr, agachar, rastejar, nadar, escalar, montar, comer, puxar o arco e levantar o escudo",
+    "Corrigido: baldes (e outras coisas) que duplicavam ao usar, raios que ficavam parados no céu e itens que você pegava de volta estando morto"
+   ],
+   "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.79-jogo.zip",
+   "sha256": "08684c2d9b1831a37c63ccd8cdbd7ae0a2afb8e3b854ee8f4ac6b35f2ab9f90a",
+   "size": 802318
+  },
+  {
    "version": "0.78.1",
    "date": "2026-12-30",
    "notes": [
@@ -13,21 +29,6 @@
    "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.78.1-jogo.zip",
    "sha256": "cd15b81e3f609465c1ccb3d518f740c255d1fc4921089b65f04e12ce59e3a6ee",
    "size": 790948
-  },
-  {
-   "version": "0.78",
-   "date": "2026-12-30",
-   "notes": [
-    "Mundo compartilhado de verdade: os bichos são os mesmos para todos (o anfitrião comanda), dá para bater, pegar e carregar os bichos que o amigo vê, e os monstros perseguem e atacam quem estiver mais perto",
-    "Itens no chão compartilhados: o que um solta o outro vê e pode pegar",
-    "Mão do amigo: quando ele pega um bloco com a mão, você vê o bloco se movendo junto com o braço dele",
-    "Skin em alta no multijogador: vai no tamanho dela (64, 128 ou 256), pixel por pixel",
-    "Menos lag: só vai pela rede o que mudou (bicho parado não gasta nada), mudanças repetidas no mesmo bloco viram uma só, e o que o mundo faz sozinho (fogo, grama, lava) só o anfitrião manda",
-    "No multijogador a pausa não congela o mundo dos outros"
-   ],
-   "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.78-jogo.zip",
-   "sha256": "5679b5d50e797890bb8f667df56b6aef69cc1bf816c85a5f22fbdb0494fae6bb",
-   "size": 790811
   }
  ]
 }
