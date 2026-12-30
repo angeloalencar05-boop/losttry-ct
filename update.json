@@ -1,6 +1,17 @@
 {
  "versions": [
   {
+   "version": "0.81.1",
+   "date": "2026-12-30",
+   "notes": [
+    "Banana com desenho novo (em curva, com nervura, cabinho verde e ponta marrom)",
+    "Multijogador: os outros jogadores veem o seu xixi (só aparece para eles, quem mexe no mundo é você)"
+   ],
+   "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.81.1-jogo.zip",
+   "sha256": "7df841cb02f9bb0ee32b824bd8449832c8e4422340116a7aaa337bc1ec992660",
+   "size": 811890
+  },
+  {
    "version": "0.81",
    "date": "2026-12-30",
    "notes": [
@@ -14,19 +25,6 @@
    "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.81-jogo.zip",
    "sha256": "bb00e5aa842592772d659ccec2c80a5589ec8a6247b98644c3ee44441ccd4d7b",
    "size": 812003
-  },
-  {
-   "version": "0.80",
-   "date": "2026-12-30",
-   "notes": [
-    "Cavalo: com a sela na mão, clique no cavalo domado com o botão esquerdo para colocar a sela; sem nada na mão, o botão esquerdo monta (Shift + clique ainda bate)",
-    "Multijogador: dá para domar, pôr sela e montar no cavalo do anfitrião, e todos veem você cavalgando",
-    "Ovelha com rosto novo: olhos afastados com a pupila deitada, focinho claro e franja de lã",
-    "Carnes redesenhadas: bife, costeleta de porco, coxa de frango e pernil de carneiro, crus e assados (com osso e marcas da grelha)"
-   ],
-   "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.80-jogo.zip",
-   "sha256": "b117737f430849879a9e92212a1e15689dc9a9c3bd52cac7d3afcdc9af180f72",
-   "size": 803901
   }
  ]
 }

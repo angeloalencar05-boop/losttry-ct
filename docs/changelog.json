@@ -1,5 +1,12 @@
 [
  {
+  "version": "0.81.1",
+  "notes": [
+   "Banana com desenho novo (em curva, com nervura, cabinho verde e ponta marrom)",
+   "Multijogador: os outros jogadores veem o seu xixi (só aparece para eles, quem mexe no mundo é você)"
+  ]
+ },
+ {
   "version": "0.81",
   "notes": [
    "Celular e tablet: launcher próprio que instala como app (perfis com mundos separados, configurações antes de jogar, novidades e atualização sozinha) e o jogo com controles de toque: arrastar olha, tocar usa ou bate, segurar quebra",

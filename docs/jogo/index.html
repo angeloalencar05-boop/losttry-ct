@@ -303,7 +303,7 @@ body.title .hud,body.title #cross,body.title #modeTag,body.title #compass,body.t
     <button class="mc" id="tOpts">Opções…</button>
     <button class="mc" id="tHelp">Como jogar</button>
   </div>
-  <div class="tfoot"><span>Losttry CT · versão 0.81</span><span>Em desenvolvimento</span></div>
+  <div class="tfoot"><span>Losttry CT · versão 0.81.1</span><span>Em desenvolvimento</span></div>
 </div>
 
 <!-- ESCOLHER MUNDO -->
@@ -14292,12 +14292,12 @@ const DROPS=[],DROP_N=180,dropMat=[],dropPool=[];
 function dropInit(){if(dropMat.length)return;for(const col of[0x9fd0ff,0xffdf3a])dropMat.push(new THREE.SpriteMaterial({color:col,transparent:true,opacity:.95,depthWrite:false,fog:true}))}
 function dropSprite(k){dropInit();const m=dropPool.pop()||new THREE.Sprite(dropMat[k]);m.material=dropMat[k];m.scale.setScalar(.075);m.visible=true;if(!m.parent)scene.add(m);return m}
 function addDrop(x,y,z,vx,vy,vz,col,life,pee){if(DROPS.length>=DROP_N){const o=DROPS.shift();o.m.visible=false;dropPool.push(o.m)}
-  const m=dropSprite(pee?1:0);m.position.set(x,y,z);DROPS.push({x,y,z,vx,vy,vz,life,pee:pee?1:0,m})}
+  const m=dropSprite(pee?1:0);m.position.set(x,y,z);DROPS.push({x,y,z,vx,vy,vz,life,pee:pee|0,m})}   // pee: 1 = o seu xixi, 2 = de outro jogador
 function waterSplash(x,y,z){for(let i=0;i<12;i++)addDrop(x+(Math.random()-.5)*.4,y,z+(Math.random()-.5)*.4,(Math.random()-.5)*1.5,1.5+Math.random()*1.5,(Math.random()-.5)*1.5,0,.6,0)}
 function updateDrops(dt){
   for(let i=DROPS.length-1;i>=0;i--){const d=DROPS[i];d.life-=dt;d.vy-=18*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;d.z+=d.vz*dt;
     const bx=Math.floor(d.x),by=Math.floor(d.y),bz=Math.floor(d.z),b=getBlock(bx,by,bz),hit=b&&(SOLID[b]||isWater(b)||CROSS[b]);
-    if(hit&&d.pee)peeHit(bx,by,bz,b);
+    if(hit&&d.pee===1)peeHit(bx,by,bz,b);   // (o xixi de outro jogador só aparece: quem mexe no mundo é ele)
     if(hit||d.life<=0){d.m.visible=false;dropPool.push(d.m);DROPS.splice(i,1);continue}
     d.m.position.set(d.x,d.y,d.z)}}
 // ---- xixi ----
@@ -14940,7 +14940,7 @@ setInterval(()=>mpNet(.05),50);
 let mpPosLast=null,mpPosT=0,mpFullT=0;
 // o que o corpo está fazendo (para o amigo ver a mesma animação): comer, arco, escudo, rastejar, nadar, escalar, montado, na água, no ar, morto, voando, correndo
 function mpBodyFlags(){return(eatT>0?1:0)|(bowT>0?2:0)|(blocking()?4:0)|(pose==='crawl'?8:0)|(pose==='swim'?16:0)|(wallClimb||mantle?32:0)|(riding||horseRide?64:0)|(inWater&&!onGround?128:0)|
-  (!onGround&&!inWater&&!flying&&!riding&&!horseRide?256:0)|(VIT.dead?512:0)|(flying?1024:0)|(pl.run>.5?2048:0)|(pose==='crouch'?4096:0)}
+  (!onGround&&!inWater&&!flying&&!riding&&!horseRide?256:0)|(VIT.dead?512:0)|(flying?1024:0)|(pl.run>.5?2048:0)|(pose==='crouch'?4096:0)|(BODY.pee?8192:0)}
 const mpHeldNow=()=>[mainId()|0,offId()|0,...armor.map(a=>a?a.id|0:0),opts.leftHand?1:0,eatT>0?eatId|0:0];
 setInterval(()=>{if(!mpRoom||state!=='game')return;const P=[+pos.x.toFixed(2),+pos.y.toFixed(2),+pos.z.toFixed(2),+yaw.toFixed(2),+pitch.toFixed(2),+pl.body.toFixed(2)],k=!!(keys.ShiftLeft||keys.ShiftRight),sw=pl.swing>0?1:0;
   const f=mpBodyFlags(),h=mpHeldNow(),hs=h.join(',');
@@ -15006,7 +15006,10 @@ function mpAnim(R,p,sp,dt){const P=R.ch.P,G=R.ch.pose,f=R.f|0;R.t=(R.t||0)+dt;
   else if(!fly){tilt=-.2*Rn*a;   // correndo: o corpo inclina para a frente, o tronco gira com os braços e o corpo quica a cada passo
     const tw=-a*(.05+.1*Rn)*sR;P.body.piv.rotation.y=tw;for(const[k,px]of[['armR',6],['armL',-6]]){const q=P[k].piv;q.position.x=px*Math.cos(tw)/16;q.position.z=-px*Math.sin(tw)/16;q.rotation.y+=tw}
     P.head.piv.rotation.x-=G.rotation.x;if(!air)R.ch.root.position.y+=a*(Rn*.075*(.5-.5*Math.cos(2*ph))+(1-Rn)*.022*(.5+.5*Math.cos(2*ph)))}
-  G.rotation.x+=(tilt-G.rotation.x)*Math.min(1,dt*10);G.position.y+=(ly-G.position.y)*Math.min(1,dt*10);G.position.z+=(lz-G.position.z)*Math.min(1,dt*10)}
+  G.rotation.x+=(tilt-G.rotation.x)*Math.min(1,dt*10);G.position.y+=(ly-G.position.y)*Math.min(1,dt*10);G.position.z+=(lz-G.position.z)*Math.min(1,dt*10);
+  // xixi do amigo: o mesmo jato, saindo da cintura dele para onde ele olha (só imagem)
+  if(f&8192&&!crawl&&!swim&&Math.hypot(p[0]-pos.x,p[2]-pos.z)<40){const fx=-Math.sin(p[3]),fz=-Math.cos(p[3]),Ly=Math.sin(pitch),sp=3.4,up=Math.max(-.6,Math.min(1.4,Ly))*3.2+.9,hy=crouch?.62:.82;
+    for(let k=0;k<3;k++)addDrop(p[0]+fx*.3,p[1]+hy,p[2]+fz*.3,fx*sp+(Math.random()-.5)*.22,up+(Math.random()-.5)*.25,fz*sp+(Math.random()-.5)*.22,0,1.8,2)}}
 // ---- o que o amigo tem nas mãos e a armadura que está vestindo ----
 function mpHeldDraw(R){const H=R.h;if(!H)return;const P=R.ch.P,lh=!!H[6],sig=H.join(',');
   if(R.hSig!==sig){R.hSig=sig;
