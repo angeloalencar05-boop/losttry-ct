@@ -1,0 +1,18 @@
+{
+ "versions": [
+  {
+   "version": "0.76",
+   "date": "2026-12-30",
+   "notes": [
+    "Multijogador pela internet: abra o mundo e passe um código de 6 letras para os amigos, sem precisar estar na mesma rede",
+    "Multijogador como o do Minecraft: lista de servidores salvos, conexão direta e mundos da rede de casa aparecendo sozinhos",
+    "Abrir para LAN no menu de pausa, escolhendo o modo dos outros jogadores",
+    "Tab mostra quem está online; avisos de entrou/saiu; chat com <Nome> e comandos /list e /help",
+    "Bloco segurado com a mão gira: B para a direita, N para baixo (troncos deitados, escadas, baús e mais)"
+   ],
+   "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.76-jogo.zip",
+   "sha256": "06477899c7140ed70e72983398b9af98d42ad024185a651d6fcf14c9c1b578e9",
+   "size": 779752
+  }
+ ]
+}
