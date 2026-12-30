@@ -1,6 +1,19 @@
 {
  "versions": [
   {
+   "version": "0.77",
+   "date": "2026-12-30",
+   "notes": [
+    "Multijogador mais liso: o amigo anda sem engasgar e os blocos dos outros chegam sem travar o jogo",
+    "Fogo amigo: o anfitrião escolhe se dá para acertar os outros jogadores com golpes e flechas",
+    "O amigo é como um bicho: vocês esbarram, contorno na mira, soco empurra, dá para pegar, carregar e arremessar (ele se solta pulando)",
+    "As flechas dos outros jogadores aparecem para você"
+   ],
+   "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.77-jogo.zip",
+   "sha256": "3c4511b9e172f64226cb4efac56da7f28e2272cd7c9f11dca31ded44be7f9d74",
+   "size": 784626
+  },
+  {
    "version": "0.76",
    "date": "2026-12-30",
    "notes": [
