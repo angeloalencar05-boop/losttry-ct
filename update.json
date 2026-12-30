@@ -1,6 +1,19 @@
 {
  "versions": [
   {
+   "version": "0.80",
+   "date": "2026-12-30",
+   "notes": [
+    "Cavalo: com a sela na mão, clique no cavalo domado com o botão esquerdo para colocar a sela; sem nada na mão, o botão esquerdo monta (Shift + clique ainda bate)",
+    "Multijogador: dá para domar, pôr sela e montar no cavalo do anfitrião, e todos veem você cavalgando",
+    "Ovelha com rosto novo: olhos afastados com a pupila deitada, focinho claro e franja de lã",
+    "Carnes redesenhadas: bife, costeleta de porco, coxa de frango e pernil de carneiro, crus e assados (com osso e marcas da grelha)"
+   ],
+   "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.80-jogo.zip",
+   "sha256": "b117737f430849879a9e92212a1e15689dc9a9c3bd52cac7d3afcdc9af180f72",
+   "size": 803901
+  },
+  {
    "version": "0.79",
    "date": "2026-12-30",
    "notes": [
@@ -15,20 +28,6 @@
    "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.79-jogo.zip",
    "sha256": "08684c2d9b1831a37c63ccd8cdbd7ae0a2afb8e3b854ee8f4ac6b35f2ab9f90a",
    "size": 802318
-  },
-  {
-   "version": "0.78.1",
-   "date": "2026-12-30",
-   "notes": [
-    "Corrigido o fantasma no multijogador pela internet: uma ligação antiga do mesmo jogador (depois de cair ou entrar de novo) não aparece mais como uma cópia dele",
-    "Jogador que ainda não mandou a posição não fica parado num canto do mapa",
-    "A cor do nome dos jogadores voltou a aparecer",
-    "Menos lag: as posições voltaram a ir pelo canal rápido",
-    "Os monstros voltam a respeitar quem está no criativo ou morto"
-   ],
-   "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.78.1-jogo.zip",
-   "sha256": "cd15b81e3f609465c1ccb3d518f740c255d1fc4921089b65f04e12ce59e3a6ee",
-   "size": 790948
   }
  ]
 }
