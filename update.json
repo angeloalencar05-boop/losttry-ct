@@ -1,6 +1,20 @@
 {
  "versions": [
   {
+   "version": "0.78.1",
+   "date": "2026-12-30",
+   "notes": [
+    "Corrigido o fantasma no multijogador pela internet: uma ligação antiga do mesmo jogador (depois de cair ou entrar de novo) não aparece mais como uma cópia dele",
+    "Jogador que ainda não mandou a posição não fica parado num canto do mapa",
+    "A cor do nome dos jogadores voltou a aparecer",
+    "Menos lag: as posições voltaram a ir pelo canal rápido",
+    "Os monstros voltam a respeitar quem está no criativo ou morto"
+   ],
+   "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.78.1-jogo.zip",
+   "sha256": "cd15b81e3f609465c1ccb3d518f740c255d1fc4921089b65f04e12ce59e3a6ee",
+   "size": 790948
+  },
+  {
    "version": "0.78",
    "date": "2026-12-30",
    "notes": [
@@ -14,19 +28,6 @@
    "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.78-jogo.zip",
    "sha256": "5679b5d50e797890bb8f667df56b6aef69cc1bf816c85a5f22fbdb0494fae6bb",
    "size": 790811
-  },
-  {
-   "version": "0.77",
-   "date": "2026-12-30",
-   "notes": [
-    "Multijogador mais liso: o amigo anda sem engasgar e os blocos dos outros chegam sem travar o jogo",
-    "Fogo amigo: o anfitrião escolhe se dá para acertar os outros jogadores com golpes e flechas",
-    "O amigo é como um bicho: vocês esbarram, contorno na mira, soco empurra, dá para pegar, carregar e arremessar (ele se solta pulando)",
-    "As flechas dos outros jogadores aparecem para você"
-   ],
-   "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.77-jogo.zip",
-   "sha256": "3c4511b9e172f64226cb4efac56da7f28e2272cd7c9f11dca31ded44be7f9d74",
-   "size": 784626
   }
  ]
 }
