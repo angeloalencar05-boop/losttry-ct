@@ -1,0 +1,152 @@
+[
+ {
+  "version": "0.81",
+  "notes": [
+   "Celular e tablet: launcher próprio que instala como app (perfis com mundos separados, configurações antes de jogar, novidades e atualização sozinha) e o jogo com controles de toque: arrastar olha, tocar usa ou bate, segurar quebra",
+   "Tela do celular arrumada: botões que não cobrem a barra nem a vida, botões novos de Soltar e Chat, tela cheia deitado e opções leves na primeira vez",
+   "Mar fundo do mundo oco (a camada de água) com biomas novos: Recife das profundezas, Floresta de algas gigantes, Abismo e Fontes termais, cada um com os seus peixes",
+   "Chefe novo: o Leviatã, um monstro gigante do mar com placas que brilham. Ele mora no santuário afundado do Abismo e é chamado no altar com um coração do mar. Morde, solta um jato de água, ruge chamando arraias e, furioso, faz um redemoinho",
+   "O megalodonte agora também nada na camada de água",
+   "Banana redesenhada"
+  ]
+ },
+ {
+  "version": "0.80",
+  "notes": [
+   "Cavalo: com a sela na mão, clique no cavalo domado com o botão esquerdo para colocar a sela; sem nada na mão, o botão esquerdo monta (Shift + clique ainda bate)",
+   "Multijogador: dá para domar, pôr sela e montar no cavalo do anfitrião, e todos veem você cavalgando",
+   "Ovelha com rosto novo: olhos afastados com a pupila deitada, focinho claro e franja de lã",
+   "Carnes redesenhadas: bife, costeleta de porco, coxa de frango e pernil de carneiro, crus e assados (com osso e marcas da grelha)"
+  ]
+ },
+ {
+  "version": "0.79",
+  "notes": [
+   "Bananeiras nas florestas tropicais, com cacho de bananas; a banana mata a fome e um pouco a sede, e o coco agora enche bem a sede",
+   "Itens no chão como no Minecraft: você pega encostando, o item voa até você com um \"pop\", montes iguais se juntam, a pilha mostra se é muito ou pouco e o que cai na lava queima",
+   "Comer como no Minecraft: a comida vai até a boca, sacode e solta farelos (os outros jogadores também veem)",
+   "Fumacinha ao morrer, para bichos e jogadores",
+   "Multijogador: catástrofes iguais para todos, baús e fornalhas compartilhados, e o item que o amigo solta aparece na hora",
+   "Multijogador: o amigo aparece com o que tem nas mãos e a armadura, e com as animações certas ao andar, correr, agachar, rastejar, nadar, escalar, montar, comer, puxar o arco e levantar o escudo",
+   "Corrigido: baldes (e outras coisas) que duplicavam ao usar, raios que ficavam parados no céu e itens que você pegava de volta estando morto"
+  ]
+ },
+ {
+  "version": "0.78.1",
+  "notes": [
+   "Corrigido o fantasma no multijogador pela internet: uma ligação antiga do mesmo jogador (depois de cair ou entrar de novo) não aparece mais como uma cópia dele",
+   "Jogador que ainda não mandou a posição não fica parado num canto do mapa",
+   "A cor do nome dos jogadores voltou a aparecer",
+   "Menos lag: as posições voltaram a ir pelo canal rápido",
+   "Os monstros voltam a respeitar quem está no criativo ou morto"
+  ]
+ },
+ {
+  "version": "0.78",
+  "notes": [
+   "Mundo compartilhado de verdade: os bichos são os mesmos para todos (o anfitrião comanda), dá para bater, pegar e carregar os bichos que o amigo vê, e os monstros perseguem e atacam quem estiver mais perto",
+   "Itens no chão compartilhados: o que um solta o outro vê e pode pegar",
+   "Mão do amigo: quando ele pega um bloco com a mão, você vê o bloco se movendo junto com o braço dele",
+   "Skin em alta no multijogador: vai no tamanho dela (64, 128 ou 256), pixel por pixel",
+   "Menos lag: só vai pela rede o que mudou (bicho parado não gasta nada), mudanças repetidas no mesmo bloco viram uma só, e o que o mundo faz sozinho (fogo, grama, lava) só o anfitrião manda",
+   "No multijogador a pausa não congela o mundo dos outros"
+  ]
+ },
+ {
+  "version": "0.77",
+  "notes": [
+   "Multijogador mais liso: o amigo anda sem engasgar (posições mais frequentes e suavizadas) e os blocos dos outros chegam de uma vez, sem travar o jogo",
+   "Fogo amigo: ao abrir o mundo, o anfitrião escolhe se dá para acertar os outros jogadores com golpes e flechas",
+   "O amigo é como um bicho: vocês esbarram, aparece o contorno na mira, um soco empurra e dá para pegar o amigo com a mão livre, carregar e arremessar (ele se solta pulando)",
+   "As flechas dos outros jogadores aparecem para você"
+  ]
+ },
+ {
+  "version": "0.76",
+  "notes": [
+   "Multijogador pela internet: abra o mundo e passe um código de 6 letras para os amigos, sem precisar estar na mesma rede",
+   "Multijogador como o do Minecraft: lista de servidores salvos, conexão direta e mundos da rede de casa aparecendo sozinhos",
+   "Abrir para LAN no menu de pausa, escolhendo o modo dos outros jogadores",
+   "Tab mostra quem está online; avisos de entrou/saiu; chat com <Nome> e comandos /list e /help",
+   "Bloco segurado com a mão gira: B para a direita, N para baixo (troncos deitados, escadas, baús e mais)"
+  ]
+ },
+ {
+  "version": "0.75",
+  "notes": [
+   "Launcher novo: instala, atualiza e abre o jogo, com perfis, novidades e configurações",
+   "O jogo aceita as opções escolhidas no launcher"
+  ]
+ },
+ {
+  "version": "0.74",
+  "notes": [
+   "Palmeiras com cocos nas praias (o coco mata a fome e a sede)",
+   "Sombras com bordas suaves e um toque azul do céu",
+   "Novas texturas do bioma sculk",
+   "Aldeões seguram o machado com a lâmina do lado certo"
+  ]
+ },
+ {
+  "version": "0.73",
+  "notes": [
+   "Camadas novas: Mar Subterrâneo, Fornalha Profunda, Reino dos Fungos e três níveis de ilhas no céu",
+   "Fendas no chão do mundo oco levam para baixo; correntes de ar nas ilhas levam para cima",
+   "Lava com textura mais simples"
+  ]
+ },
+ {
+  "version": "0.72",
+  "notes": [
+   "Lava escorre igual à água e queima os blocos",
+   "Baús de cobre e armadilha com o fecho só na frente"
+  ]
+ },
+ {
+  "version": "0.71",
+  "notes": [
+   "Cavalos e outros bichos corrigidos",
+   "Bichos e aldeões seguram os itens melhor"
+  ]
+ },
+ {
+  "version": "0.69",
+  "notes": [
+   "Logo com o CT em ciano",
+   "Boto e lulas com 2 olhos"
+  ]
+ },
+ {
+  "version": "0.68",
+  "notes": [
+   "Idiomas: português, inglês e espanhol"
+  ]
+ },
+ {
+  "version": "0.67",
+  "notes": [
+   "Shaders com 4 níveis nas Opções",
+   "A tocha na mão ilumina em volta"
+  ]
+ },
+ {
+  "version": "0.66",
+  "notes": [
+   "Versões para Steam, Epic e itch.io",
+   "Multijogador pela rede de casa ou por IP"
+  ]
+ },
+ {
+  "version": "0.65",
+  "notes": [
+   "Multijogador"
+  ]
+ },
+ {
+  "version": "0.64",
+  "notes": [
+   "Catástrofes naturais",
+   "Chefões e as arenas deles"
+  ]
+ }
+]

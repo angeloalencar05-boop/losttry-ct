@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#142430">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Losttry CT">
+<title>Losttry CT — Launcher</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="font.css">
+<link rel="stylesheet" href="launcher.css">
+</head>
+<body>
+<div id="bg"></div>
+<header>
+  <img id="logo" src="logo.png" alt="Losttry CT">
+  <button id="me" class="me" data-go="perfis"><span class="ava" id="meAva"></span><span><b id="meName">Jogador</b><small data-t="perfil">Perfil</small></span></button>
+</header>
+<nav id="tabs">
+  <button class="mc tab on" data-go="inicio" data-t="inicio">Início</button>
+  <button class="mc tab" data-go="perfis" data-t="perfis">Perfis</button>
+  <button class="mc tab" data-go="config" data-t="config">Configurações</button>
+</nav>
+<main>
+  <!-- INÍCIO -->
+  <section id="inicio" class="page">
+    <div id="upd" class="banner" hidden><span data-t="novaVersao">Uma versão nova foi baixada.</span><button class="mc small" id="updBtn" data-t="reiniciar">Reiniciar e usar</button></div>
+    <div id="inst" class="banner" hidden><span id="instTxt" data-t="instalarTxt">Instale o Losttry CT no celular: ele abre como um app, sem a barra do navegador, e funciona sem internet.</span><button class="mc small" id="instBtn" data-t="instalar">Instalar</button></div>
+    <button class="mc play" id="play" data-t="jogar">Jogar</button>
+    <div class="pstat" id="pstat"></div>
+    <div class="pan"><h2 data-t="novidades">Novidades</h2><div id="news"></div></div>
+  </section>
+  <!-- PERFIS -->
+  <section id="perfis" class="page" hidden>
+    <div class="pan"><h2 data-t="perfis">Perfis</h2>
+      <p class="muted" data-t="perfisSub">Cada perfil tem os próprios mundos, personagem e opções. O nome do perfil é o seu nome no multijogador.</p>
+      <div id="profList" class="list"></div>
+      <div class="row"><input id="newName" maxlength="16" type="text" placeholder="Nome do novo perfil" data-tp="novoNome"><button class="mc small" id="addProf" data-t="criar">Criar</button></div>
+    </div>
+  </section>
+  <!-- CONFIGURAÇÕES -->
+  <section id="config" class="page" hidden>
+    <div class="pan"><h2 data-t="config">Configurações</h2>
+      <p class="muted" data-t="configSub">Valem toda vez que o jogo abre pelo launcher. "Como está no jogo" deixa a opção que você escolheu dentro do jogo.</p>
+      <div class="fld"><label for="sShd" data-t="graficos">Gráficos (shaders)</label><select id="sShd"><option value="" data-t="comoJogo">Como está no jogo</option><option value="0" data-t="desligados">Desligados (mais leve)</option><option value="1" data-t="baixo">Baixo</option><option value="2" data-t="medio">Médio</option><option value="3" data-t="alto">Alto</option></select></div>
+      <div class="fld"><label for="sDist" data-t="distancia">Distância de visão</label><select id="sDist"><option value="" data-t="comoJogo">Como está no jogo</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="8">8</option><option value="10">10</option></select></div>
+      <div class="fld"><label for="sSens" data-t="sens">Sensibilidade do toque</label><select id="sSens"><option value="" data-t="comoJogo">Como está no jogo</option><option value="60">60%</option><option value="80">80%</option><option value="100">100%</option><option value="130">130%</option><option value="170">170%</option></select></div>
+      <div class="fld"><label for="sLang" data-t="idiomaJogo">Idioma do jogo</label><select id="sLang"><option value="" data-t="comoJogo">Como está no jogo</option><option value="pt">Português</option><option value="en">English</option><option value="es">Español</option></select></div>
+      <div class="fld"><label for="sUi" data-t="idiomaLauncher">Idioma do launcher</label><select id="sUi"><option value="pt">Português</option><option value="en">English</option><option value="es">Español</option></select></div>
+      <label class="chk"><input type="checkbox" id="sFull" checked><span data-t="telaCheia">Tela cheia e deitado ao jogar</span></label>
+    </div>
+  </section>
+</main>
+<footer><span id="ver"></span></footer>
+<script src="launcher.js"></script>
+</body>
+</html>

@@ -1,6 +1,21 @@
 {
  "versions": [
   {
+   "version": "0.81",
+   "date": "2026-12-30",
+   "notes": [
+    "Celular e tablet: launcher próprio que instala como app (perfis com mundos separados, configurações antes de jogar, novidades e atualização sozinha) e o jogo com controles de toque: arrastar olha, tocar usa ou bate, segurar quebra",
+    "Tela do celular arrumada: botões que não cobrem a barra nem a vida, botões novos de Soltar e Chat, tela cheia deitado e opções leves na primeira vez",
+    "Mar fundo do mundo oco (a camada de água) com biomas novos: Recife das profundezas, Floresta de algas gigantes, Abismo e Fontes termais, cada um com os seus peixes",
+    "Chefe novo: o Leviatã, um monstro gigante do mar com placas que brilham. Ele mora no santuário afundado do Abismo e é chamado no altar com um coração do mar. Morde, solta um jato de água, ruge chamando arraias e, furioso, faz um redemoinho",
+    "O megalodonte agora também nada na camada de água",
+    "Banana redesenhada"
+   ],
+   "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.81-jogo.zip",
+   "sha256": "bb00e5aa842592772d659ccec2c80a5589ec8a6247b98644c3ee44441ccd4d7b",
+   "size": 812003
+  },
+  {
    "version": "0.80",
    "date": "2026-12-30",
    "notes": [
@@ -12,22 +27,6 @@
    "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.80-jogo.zip",
    "sha256": "b117737f430849879a9e92212a1e15689dc9a9c3bd52cac7d3afcdc9af180f72",
    "size": 803901
-  },
-  {
-   "version": "0.79",
-   "date": "2026-12-30",
-   "notes": [
-    "Bananeiras nas florestas tropicais, com cacho de bananas; a banana mata a fome e um pouco a sede, e o coco agora enche bem a sede",
-    "Itens no chão como no Minecraft: você pega encostando, o item voa até você com um \"pop\", montes iguais se juntam, a pilha mostra se é muito ou pouco e o que cai na lava queima",
-    "Comer como no Minecraft: a comida vai até a boca, sacode e solta farelos (os outros jogadores também veem)",
-    "Fumacinha ao morrer, para bichos e jogadores",
-    "Multijogador: catástrofes iguais para todos, baús e fornalhas compartilhados, e o item que o amigo solta aparece na hora",
-    "Multijogador: o amigo aparece com o que tem nas mãos e a armadura, e com as animações certas ao andar, correr, agachar, rastejar, nadar, escalar, montar, comer, puxar o arco e levantar o escudo",
-    "Corrigido: baldes (e outras coisas) que duplicavam ao usar, raios que ficavam parados no céu e itens que você pegava de volta estando morto"
-   ],
-   "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.79-jogo.zip",
-   "sha256": "08684c2d9b1831a37c63ccd8cdbd7ae0a2afb8e3b854ee8f4ac6b35f2ab9f90a",
-   "size": 802318
   }
  ]
 }
