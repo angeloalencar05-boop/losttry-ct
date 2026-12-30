@@ -1,6 +1,21 @@
 {
  "versions": [
   {
+   "version": "0.78",
+   "date": "2026-12-30",
+   "notes": [
+    "Mundo compartilhado de verdade: os bichos são os mesmos para todos (o anfitrião comanda), dá para bater, pegar e carregar os bichos que o amigo vê, e os monstros perseguem e atacam quem estiver mais perto",
+    "Itens no chão compartilhados: o que um solta o outro vê e pode pegar",
+    "Mão do amigo: quando ele pega um bloco com a mão, você vê o bloco se movendo junto com o braço dele",
+    "Skin em alta no multijogador: vai no tamanho dela (64, 128 ou 256), pixel por pixel",
+    "Menos lag: só vai pela rede o que mudou (bicho parado não gasta nada), mudanças repetidas no mesmo bloco viram uma só, e o que o mundo faz sozinho (fogo, grama, lava) só o anfitrião manda",
+    "No multijogador a pausa não congela o mundo dos outros"
+   ],
+   "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.78-jogo.zip",
+   "sha256": "c72544fe68322bfb7bd89f9343376e42951a1752ee73ff2afccaedcae5d86937",
+   "size": 790772
+  },
+  {
    "version": "0.77",
    "date": "2026-12-30",
    "notes": [
@@ -12,20 +27,6 @@
    "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.77-jogo.zip",
    "sha256": "3c4511b9e172f64226cb4efac56da7f28e2272cd7c9f11dca31ded44be7f9d74",
    "size": 784626
-  },
-  {
-   "version": "0.76",
-   "date": "2026-12-30",
-   "notes": [
-    "Multijogador pela internet: abra o mundo e passe um código de 6 letras para os amigos, sem precisar estar na mesma rede",
-    "Multijogador como o do Minecraft: lista de servidores salvos, conexão direta e mundos da rede de casa aparecendo sozinhos",
-    "Abrir para LAN no menu de pausa, escolhendo o modo dos outros jogadores",
-    "Tab mostra quem está online; avisos de entrou/saiu; chat com <Nome> e comandos /list e /help",
-    "Bloco segurado com a mão gira: B para a direita, N para baixo (troncos deitados, escadas, baús e mais)"
-   ],
-   "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.76-jogo.zip",
-   "sha256": "06477899c7140ed70e72983398b9af98d42ad024185a651d6fcf14c9c1b578e9",
-   "size": 779752
   }
  ]
 }
