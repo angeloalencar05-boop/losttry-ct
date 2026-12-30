@@ -1,6 +1,18 @@
 {
  "versions": [
   {
+   "version": "0.82",
+   "date": "2026-12-30",
+   "notes": [
+    "Modo Comando (secreto): na hora de criar o mundo, clique 3 vezes em Criativo. É o Criativo com comandos estilo Minecraft — aperte T ou / e escreva /dar, /tp, /tempo, /clima, /invocar, /matar, /efeito, /preencher, /clonar, /localizar, /chefe, /catastrofe, /regra e muitos outros (Tab completa, setinhas repetem). No menu de pausa tem as regras do mundo (manter o inventário, bichos, fogo, clima, catástrofes)",
+    "Multijogador: chat de voz por proximidade — quem está perto escuta você, mais baixo quanto mais longe (some a uns 28 blocos) e do lado em que você está",
+    "Tab agora abre e fecha a lista de jogadores com os botões de voz: ligar o microfone (M), ouvir ou não os outros (V) e silenciar cada jogador; quem está falando aparece com um alto-falante verde do lado do nome. No celular é o botão Voz"
+   ],
+   "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.82-jogo.zip",
+   "sha256": "6831184333605abceb36cc61945d663dee0f7c891b5d5bcb9b7203f997bc3cd0",
+   "size": 827130
+  },
+  {
    "version": "0.81.1",
    "date": "2026-12-30",
    "notes": [
@@ -10,21 +22,6 @@
    "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.81.1-jogo.zip",
    "sha256": "7df841cb02f9bb0ee32b824bd8449832c8e4422340116a7aaa337bc1ec992660",
    "size": 811890
-  },
-  {
-   "version": "0.81",
-   "date": "2026-12-30",
-   "notes": [
-    "Celular e tablet: launcher próprio que instala como app (perfis com mundos separados, configurações antes de jogar, novidades e atualização sozinha) e o jogo com controles de toque: arrastar olha, tocar usa ou bate, segurar quebra",
-    "Tela do celular arrumada: botões que não cobrem a barra nem a vida, botões novos de Soltar e Chat, tela cheia deitado e opções leves na primeira vez",
-    "Mar fundo do mundo oco (a camada de água) com biomas novos: Recife das profundezas, Floresta de algas gigantes, Abismo e Fontes termais, cada um com os seus peixes",
-    "Chefe novo: o Leviatã, um monstro gigante do mar com placas que brilham. Ele mora no santuário afundado do Abismo e é chamado no altar com um coração do mar. Morde, solta um jato de água, ruge chamando arraias e, furioso, faz um redemoinho",
-    "O megalodonte agora também nada na camada de água",
-    "Banana redesenhada"
-   ],
-   "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.81-jogo.zip",
-   "sha256": "bb00e5aa842592772d659ccec2c80a5589ec8a6247b98644c3ee44441ccd4d7b",
-   "size": 812003
   }
  ]
 }

@@ -1,5 +1,13 @@
 [
  {
+  "version": "0.82",
+  "notes": [
+   "Modo Comando (secreto): na hora de criar o mundo, clique 3 vezes em Criativo. É o Criativo com comandos estilo Minecraft — aperte T ou / e escreva /dar, /tp, /tempo, /clima, /invocar, /matar, /efeito, /preencher, /clonar, /localizar, /chefe, /catastrofe, /regra e muitos outros (Tab completa, setinhas repetem). No menu de pausa tem as regras do mundo (manter o inventário, bichos, fogo, clima, catástrofes)",
+   "Multijogador: chat de voz por proximidade — quem está perto escuta você, mais baixo quanto mais longe (some a uns 28 blocos) e do lado em que você está",
+   "Tab agora abre e fecha a lista de jogadores com os botões de voz: ligar o microfone (M), ouvir ou não os outros (V) e silenciar cada jogador; quem está falando aparece com um alto-falante verde do lado do nome. No celular é o botão Voz"
+  ]
+ },
+ {
   "version": "0.81.1",
   "notes": [
    "Banana com desenho novo (em curva, com nervura, cabinho verde e ponta marrom)",
