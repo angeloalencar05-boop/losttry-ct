@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "0.83",
+   "date": "2026-12-31",
+   "notes": [
+    "Itens na mão em terceira pessoa, nos outros jogadores e nos NPCs: retos e em pé, com a lâmina do machado e da enxada para a frente (igual à primeira pessoa); o braço de quem segura algo fica um pouco à frente",
+    "Multijogador: escudo levantado, arco puxado e besta apontando para a frente aparecem no outro jogador; arco e besta dos mobs apontam para onde a mão aponta",
+    "Cavalo: monte e desça com a tecla G (o botão esquerdo volta a bater)",
+    "Mapa: cada jogador online aparece onde está, com o rosto da skin, o nome, o item na mão e a armadura",
+    "Armaduras protegem do frio e do calor — menos do frio extremo, que só o novo Casaco de pele (couro + lã) aguenta",
+    "Novo material: escama celeste — armadura completa e ferramentas (picareta, machado, pá, espada, enxada e lança) acima do cristal. Faça com o item de cristal + escamas celestes. Mobs quase nunca aparecem com elas",
+    "Itens no chão flutuam a meio bloco de altura",
+    "Desempenho automático: se o jogo travar, ele fica mais leve sozinho (efeitos, resolução e distância) e volta quando sobra folga — dá para desligar nas Opções; busca de blocos mais rápida",
+    "Multijogador mais leve e sem itens presos: a posição de cada um vai sem reenviar o resto, e se o canal rápido da internet falhar tudo passa para o canal seguro (itens, bichos, baús e catástrofes continuam chegando)",
+    "Launcher: esconda as versões já baixadas da lista (Versões → Esconder)"
+   ],
+   "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.83-jogo.zip",
+   "sha256": "a23457d5430115fc1640ed18909b9f78262b5ced69b4be7a1210522fa7319082",
+   "size": 835314
+  },
+  {
    "version": "0.82",
    "date": "2026-12-30",
    "notes": [
@@ -11,17 +30,6 @@
    "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.82-jogo.zip",
    "sha256": "6831184333605abceb36cc61945d663dee0f7c891b5d5bcb9b7203f997bc3cd0",
    "size": 827130
-  },
-  {
-   "version": "0.81.1",
-   "date": "2026-12-30",
-   "notes": [
-    "Banana com desenho novo (em curva, com nervura, cabinho verde e ponta marrom)",
-    "Multijogador: os outros jogadores veem o seu xixi (só aparece para eles, quem mexe no mundo é você)"
-   ],
-   "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.81.1-jogo.zip",
-   "sha256": "7df841cb02f9bb0ee32b824bd8449832c8e4422340116a7aaa337bc1ec992660",
-   "size": 811890
   }
  ]
 }

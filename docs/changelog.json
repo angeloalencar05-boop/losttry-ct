@@ -1,5 +1,20 @@
 [
  {
+  "version": "0.83",
+  "notes": [
+   "Itens na mão em terceira pessoa, nos outros jogadores e nos NPCs: retos e em pé, com a lâmina do machado e da enxada para a frente (igual à primeira pessoa); o braço de quem segura algo fica um pouco à frente",
+   "Multijogador: escudo levantado, arco puxado e besta apontando para a frente aparecem no outro jogador; arco e besta dos mobs apontam para onde a mão aponta",
+   "Cavalo: monte e desça com a tecla G (o botão esquerdo volta a bater)",
+   "Mapa: cada jogador online aparece onde está, com o rosto da skin, o nome, o item na mão e a armadura",
+   "Armaduras protegem do frio e do calor — menos do frio extremo, que só o novo Casaco de pele (couro + lã) aguenta",
+   "Novo material: escama celeste — armadura completa e ferramentas (picareta, machado, pá, espada, enxada e lança) acima do cristal. Faça com o item de cristal + escamas celestes. Mobs quase nunca aparecem com elas",
+   "Itens no chão flutuam a meio bloco de altura",
+   "Desempenho automático: se o jogo travar, ele fica mais leve sozinho (efeitos, resolução e distância) e volta quando sobra folga — dá para desligar nas Opções; busca de blocos mais rápida",
+   "Multijogador mais leve e sem itens presos: a posição de cada um vai sem reenviar o resto, e se o canal rápido da internet falhar tudo passa para o canal seguro (itens, bichos, baús e catástrofes continuam chegando)",
+   "Launcher: esconda as versões já baixadas da lista (Versões → Esconder)"
+  ]
+ },
+ {
   "version": "0.82",
   "notes": [
    "Modo Comando (secreto): na hora de criar o mundo, clique 3 vezes em Criativo. É o Criativo com comandos estilo Minecraft — aperte T ou / e escreva /dar, /tp, /tempo, /clima, /invocar, /matar, /efeito, /preencher, /clonar, /localizar, /chefe, /catastrofe, /regra e muitos outros (Tab completa, setinhas repetem). No menu de pausa tem as regras do mundo (manter o inventário, bichos, fogo, clima, catástrofes)",
