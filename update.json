@@ -1,6 +1,19 @@
 {
  "versions": [
   {
+   "version": "0.84.1",
+   "date": "2026-12-31",
+   "notes": [
+    "Besouro pálido no Jardim pálido: casco cor de osso com a emenda escura, chifrinho e olhos laranja que brilham no escuro; se você bater ele morde; solta fio e farinha de osso",
+    "Câmera: os pulos do mouse para um lado aleatório (um engasgo que o navegador manda, principalmente logo depois de prender o mouse) agora são ignorados",
+    "Ferramentas de madeira com a cor da tábua usada: picareta, machado, pá, espada, enxada e lança de bétula, abeto, acácia, selva, cerejeira, carvalho-escuro, mangue, carvalho-pálido, araucária, pau-torto, carmesim, turquesa, estelar, bambu e palmeira (mesma força da de carvalho; tábuas misturadas fazem a de carvalho)",
+    "Corrigido: algumas receitas não funcionavam na mesa (casaco de pele, escama celeste, palmeira e banana) — agora funcionam"
+   ],
+   "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.84.1-jogo.zip",
+   "sha256": "423abb9bcd1aaef9b433e828a5a560871179169ff941e8ddab0810a0aeff5a3f",
+   "size": 844159
+  },
+  {
    "version": "0.84",
    "date": "2026-12-31",
    "notes": [
@@ -14,16 +27,6 @@
    "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.84-jogo.zip",
    "sha256": "2c51b4db7e65912e894d63609fe69d875fe82716fa982e569291843f894bdef7",
    "size": 840745
-  },
-  {
-   "version": "0.83.6",
-   "date": "2026-12-31",
-   "notes": [
-    "Multijogador: quando o anfitrião sai (ou a ligação com ele cai), quem estava no mundo dele volta para o menu com um aviso, em vez de ficar sozinho numa sala vazia sem chat e sem voz"
-   ],
-   "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.83.6-jogo.zip",
-   "sha256": "ec1f0d8985e742c1fb46442e13ec8eed4771d66c5b5e75f86b07524601be6f78",
-   "size": 836603
   }
  ]
 }

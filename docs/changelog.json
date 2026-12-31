@@ -1,5 +1,14 @@
 [
  {
+  "version": "0.84.1",
+  "notes": [
+   "Besouro pálido no Jardim pálido: casco cor de osso com a emenda escura, chifrinho e olhos laranja que brilham no escuro; se você bater ele morde; solta fio e farinha de osso",
+   "Câmera: os pulos do mouse para um lado aleatório (um engasgo que o navegador manda, principalmente logo depois de prender o mouse) agora são ignorados",
+   "Ferramentas de madeira com a cor da tábua usada: picareta, machado, pá, espada, enxada e lança de bétula, abeto, acácia, selva, cerejeira, carvalho-escuro, mangue, carvalho-pálido, araucária, pau-torto, carmesim, turquesa, estelar, bambu e palmeira (mesma força da de carvalho; tábuas misturadas fazem a de carvalho)",
+   "Corrigido: algumas receitas não funcionavam na mesa (casaco de pele, escama celeste, palmeira e banana) — agora funcionam"
+  ]
+ },
+ {
   "version": "0.84",
   "notes": [
    "Multijogador: o mundo do amigo agora fica igual ao do anfitrião — a cópia que fica no seu computador guardava mudanças antigas que apareciam por cima; agora blocos, baús, bichos e itens vêm sempre do anfitrião (o seu inventário continua seu)",
