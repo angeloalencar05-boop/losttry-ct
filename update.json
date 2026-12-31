@@ -1,6 +1,18 @@
 {
   "versions": [
     {
+      "version": "0.86",
+      "date": "2026-12-31",
+      "notes": [
+        "Novo minério de rubi: raríssimo, no fundo da superfície e na crosta do mundo oco (precisa de picareta de cristal).",
+        "Equipamento de rubi: armadura e ferramentas um pouco mais fortes que as de cristal.",
+        "O Rei Ossudo agora solta de 2 a 4 rubis."
+      ],
+      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.86-jogo.zip",
+      "sha256": "bd3f2c8fbdd6f922cf56c3fece1efa4d81443cf518e7599a15cb8f17c2408da4",
+      "size": 847711
+    },
+    {
       "version": "0.85.1",
       "date": "2026-12-31",
       "notes": [
@@ -10,20 +22,6 @@
       "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.85.1-jogo.zip",
       "sha256": "8ebbaadcd0a77c227c103d8c813c4363eecd24a7fa642d740694a7511acd2822",
       "size": 846781
-    },
-    {
-      "version": "0.85",
-      "date": "2026-12-31",
-      "notes": [
-        "Chefes maiores e mais ameaçadores: o Rei Ossudo ganhou coroa com pontas de rubi, manto roxo rasgado, ombreiras com espinhos e olhos em brasa; o Dragão de Magma ficou maior, com espinhos de lava nas costas e na cauda, chifres compridos e asas rachadas que brilham; o Golem da Tempestade virou um gigante de pedra com rachaduras de raio, núcleo brilhante no peito e coroa e ombros de cristal",
-        "Todos rugem quando você chega e ficam FURIOSOS com metade da vida: atacam mais rápido e mais forte",
-        "Rei Ossudo: pisão com onda de choque e espetos de osso que saem do chão nas marcas brancas (furioso: mais espetos)",
-        "Dragão de Magma: sopro de fogo de perto, chuva de bolas de fogo nas marcas laranja e, furioso, três bolas de fogo em leque",
-        "Golem da Tempestade: soco no chão que joga longe e, furioso, raios caindo em volta de você"
-      ],
-      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.85-jogo.zip",
-      "sha256": "f0f7d69b70b9f7b38f12bbe2b1e98692438fdc4b057269d6d0bd678dd84e0cee",
-      "size": 846554
     }
   ]
 }

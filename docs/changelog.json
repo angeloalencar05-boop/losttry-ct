@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.86",
+    "notes": [
+      "Novo minério de rubi: raríssimo, só no fundo da superfície e na crosta do mundo oco (precisa de picareta de cristal)",
+      "Equipamento de rubi: armadura e ferramentas um pouco mais fortes que as de cristal",
+      "O Rei Ossudo agora solta de 2 a 4 rubis",
+      "Correção: o golpe rápido da lança celeste e da de Leviatã não dava dano"
+    ]
+  },
+  {
     "version": "0.85.1",
     "notes": [
       "Equipamento de escama de Leviatã: armadura e ferramentas azul-escuras com detalhes ciano que brilham, feitas com escamas de Leviatã",
