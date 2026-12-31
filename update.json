@@ -1,6 +1,19 @@
 {
  "versions": [
   {
+   "version": "0.83.5",
+   "date": "2026-12-31",
+   "notes": [
+    "Chat (T ou /) funciona em qualquer mundo, também jogando sozinho",
+    "Tab abre a lista de jogadores e o chat de voz em qualquer mundo; sozinho ela avisa que a voz liga quando alguém entra no seu mundo (Pausa → Abrir pela internet/LAN)",
+    "No celular, os botões Chat e Voz aparecem sempre",
+    "Botão de silenciar cada jogador aparece para todos na lista"
+   ],
+   "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.83.5-jogo.zip",
+   "sha256": "bad74ff95c6a2bfc9bbd201942c47585047c01e26bea640439e6f1da5b1c32ad",
+   "size": 836402
+  },
+  {
    "version": "0.83.4",
    "date": "2026-12-31",
    "notes": [
@@ -11,16 +24,6 @@
    "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.83.4-jogo.zip",
    "sha256": "04f4e2428a493dde68cda58d3e1bc798579fe8f48787d8d07d325438c767e1dc",
    "size": 836278
-  },
-  {
-   "version": "0.83.3",
-   "date": "2026-12-31",
-   "notes": [
-    "Capacetes agora são elmos de cavaleiro: topo, nuca e laterais fechados, e na frente a faixa da testa, as bochechas e o protetor do nariz, com o rosto à mostra (vale para você, para os outros jogadores e para o suporte de armadura)"
-   ],
-   "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.83.3-jogo.zip",
-   "sha256": "25c7391ed4eb3e15a41eab3cc64cc11456c612f8f7669df0ccc5613dab8f90b3",
-   "size": 835453
   }
  ]
 }

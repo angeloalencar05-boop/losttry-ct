@@ -1,5 +1,14 @@
 [
  {
+  "version": "0.83.5",
+  "notes": [
+   "Chat (T ou /) funciona em qualquer mundo, também jogando sozinho",
+   "Tab abre a lista de jogadores e o chat de voz em qualquer mundo; sozinho ela avisa que a voz liga quando alguém entra no seu mundo (Pausa → Abrir pela internet/LAN)",
+   "No celular, os botões Chat e Voz aparecem sempre",
+   "Botão de silenciar cada jogador aparece para todos na lista"
+  ]
+ },
+ {
   "version": "0.83.4",
   "notes": [
    "Equipamento do Leviatã: armadura completa e ferramentas (picareta, machado, pá, espada, enxada e lança) furta-cor, as melhores do jogo. Não têm receita: o Leviatã solta uma peça cada vez que é derrotado (às vezes duas). Conserta com a Escama do Leviatã",
