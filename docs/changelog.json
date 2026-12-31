@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.91",
+    "notes": [
+      "Atualização de móveis (leva 1): Bancada de marcenaria (2 ferros, bancada de trabalho e tábua) — clique nela e escolha o móvel; os verdes você já pode fazer",
+      "Cadeira e sofá: clique para sentar (Shift ou Espaço levanta) · Mesa · Armário (27 espaços) e cômoda (18) guardam coisas",
+      "Fogão: cozinha comida mais rápido (como o defumador) e acende as bocas · Pia: enche balde e frasco de vidro com água, sem acabar",
+      "Abajur: clique para acender e apagar · Cortina: clique para abrir e fechar · Lixeira: o que você jogar dentro some quando fechar a tampa",
+      "A geladeira também sai da bancada de marcenaria"
+    ]
+  },
+  {
     "version": "0.90",
     "notes": [
       "Validade dos alimentos (no Sobrevivência): cada comida tem prazo e depois vira comida estragada. A barrinha embaixo do ícone mostra quanto falta (verde → amarelo → marrom). Carne e peixe crus duram pouco, assados um pouco mais, pão e legumes bem mais; maçã dourada, alga seca e mel nunca estragam",
