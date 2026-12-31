@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.90",
+    "notes": [
+      "Validade dos alimentos (no Sobrevivência): cada comida tem prazo e depois vira comida estragada. A barrinha embaixo do ícone mostra quanto falta (verde → amarelo → marrom). Carne e peixe crus duram pouco, assados um pouco mais, pão e legumes bem mais; maçã dourada, alga seca e mel nunca estragam",
+      "Geladeira (8 ferros + gelo compacto): guarda 27 itens e conserva a comida umas 8 vezes mais",
+      "Comida estragada vira adubo (3 → 1 farinha de osso)",
+      "O pompoleiro agora também vira mascote (trigo, sementes ou dente-de-leão) e vai pulando atrás de você"
+    ]
+  },
+  {
     "version": "0.89.2",
     "notes": [
       "Multijogador pela internet: o mesmo mundo abre sempre com o mesmo código. Se o anfitrião sair e voltar, os amigos entram de novo com o código de antes",

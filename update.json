@@ -1,6 +1,17 @@
 {
   "versions": [
     {
+      "version": "0.90",
+      "date": "2026-12-31",
+      "notes": [
+        "Validade dos alimentos e geladeira para conservar.",
+        "Pompoleiro domável."
+      ],
+      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.90-jogo.zip",
+      "sha256": "eac06d37a7e6cc410fc97debf03d5ef15642f565ea67888def5a00d4fea69965",
+      "size": 871769
+    },
+    {
       "version": "0.89.2",
       "date": "2026-12-31",
       "notes": [
@@ -9,16 +20,6 @@
       "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.89.2-jogo.zip",
       "sha256": "e5269207f0981f471d7d93b91798a90f0b6c438e5c3a1f7ab075b051fe3338b1",
       "size": 869801
-    },
-    {
-      "version": "0.89.1",
-      "date": "2026-12-31",
-      "notes": [
-        "Multijogador mais leve: menos bichos acumulados e envio de bichos limitado."
-      ],
-      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.89.1-jogo.zip",
-      "sha256": "a128a17b2eb8660747815733cc709df9ac8bdf39c2145f2056088929b841f68a",
-      "size": 869367
     }
   ]
 }
