@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "0.86.3",
+      "date": "2026-12-31",
+      "notes": [
+        "O casco de tartaruga (escafandro) agora deixa você respirar debaixo d'água; gasta durabilidade enquanto você está submerso."
+      ],
+      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.86.3-jogo.zip",
+      "sha256": "59cda413ae70c0620e37cd65462e22a599613f48eb6a57252fd10aa9759eb71b",
+      "size": 848499
+    },
+    {
       "version": "0.86.2",
       "date": "2026-12-31",
       "notes": [
@@ -9,17 +19,6 @@
       "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.86.2-jogo.zip",
       "sha256": "6d6c2cdc2fe9865c1b378ff7e0a5f2df60bbd635321b73c0f866071bd174107d",
       "size": 848238
-    },
-    {
-      "version": "0.86.1",
-      "date": "2026-12-31",
-      "notes": [
-        "Novo ícone do rubi.",
-        "O casco de tartaruga agora parece um escafandro clássico."
-      ],
-      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.86.1-jogo.zip",
-      "sha256": "657180aa4a596484a358ecab22b6867c6bd2024e1e73661a59e8e770ed92fe4c",
-      "size": 848222
     }
   ]
 }
