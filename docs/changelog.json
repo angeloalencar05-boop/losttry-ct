@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.89.2",
+    "notes": [
+      "Multijogador pela internet: o mesmo mundo abre sempre com o mesmo código. Se o anfitrião sair e voltar, os amigos entram de novo com o código de antes",
+      "Menos travadas no multijogador: os blocos mudados de uma vez (água, explosões, catástrofes) vão aos poucos para os amigos, e a lista completa de itens no chão leva só os 120 mais perto",
+      "A barra de vida do chefe some quando você volta para o menu no meio da luta"
+    ]
+  },
+  {
     "version": "0.89.1",
     "notes": [
       "Multijogador mais leve: os bichos não domados voltam a sumir quando ficam longe (na 0.89 eles se acumulavam e o anfitrião mandava todos para os amigos). Domados, montarias e mascotes continuam guardados",

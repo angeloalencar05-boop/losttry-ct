@@ -303,7 +303,7 @@ body.title .hud,body.title #cross,body.title #modeTag,body.title #compass,body.t
     <button class="mc" id="tOpts">Opções…</button>
     <button class="mc" id="tHelp">Como jogar</button>
   </div>
-  <div class="tfoot"><span>Losttry CT · versão 0.89.1</span><span>Em desenvolvimento</span></div>
+  <div class="tfoot"><span>Losttry CT · versão 0.89.2</span><span>Em desenvolvimento</span></div>
 </div>
 
 <!-- ESCOLHER MUNDO -->
@@ -15599,7 +15599,8 @@ function bossSlam(m,r,dmg,push,up,c){CAT.shake=Math.max(CAT.shake,.8);rumble?.(.
   const dx=pos.x-m.p.x,dz=pos.z-m.p.z,d=Math.hypot(dx,dz)||1;if(d<r&&Math.abs(pos.y-m.p.y)<4&&surv()){hurtPlayer(m.rage?dmg+2:dmg,'mob',{x:m.p.x,z:m.p.z,t:m.t,m});vel.x+=dx/d*push;vel.z+=dz/d*push;vel.y=Math.max(vel.y,up)}}
 function fireball(x,y,z,tx,ty,tz){if(!fbMat)fbMat=new THREE.SpriteMaterial({color:0xff6a10,transparent:true,depthWrite:false});const s=new THREE.Sprite(fbMat);s.scale.setScalar(1.4);scene.add(s);
   const dx=tx-x,dy=ty-y,dz=tz-z,L=Math.hypot(dx,dy,dz)||1;FIREB.push({s,x,y,z,vx:dx/L*20,vy:dy/L*20,vz:dz/L*20,t:5})}
-function updateBossFx(dt){if(state!=='game'||(paused&&!(typeof mpRoom!=='undefined'&&mpRoom)))return;
+function updateBossFx(dt){if(state!=='game'){const D=document.getElementById('bossBar');if(D&&!D.hidden)D.hidden=true;bbKey='';return}   // fora do jogo (menu, carregando): a barra do chefe some
+  if(paused&&!(typeof mpRoom!=='undefined'&&mpRoom))return;
   for(const m of mobs)if(m.t.key==='leviata'&&!m.dead)leviAnim(m,dt);
   for(let i=LEVB.length-1;i>=0;i--){const B=LEVB[i];B.t-=dt;B.x+=B.vx*dt;B.y+=B.vy*dt;B.z+=B.vz*dt;B.s.position.set(B.x,B.y,B.z);if(Math.random()<.7)fxAdd(B.x,B.y,B.z,(Math.random()-.5),(Math.random()-.5),(Math.random()-.5),.7,.95,1,.22,.5,0);
     const b=getBlock(Math.floor(B.x),Math.floor(B.y),Math.floor(B.z)),hitP=Math.hypot(pos.x-B.x,pos.y+1-B.y,pos.z-B.z)<1.8;
@@ -15699,10 +15700,10 @@ function mpPeers(ch){for(const P of ch.left)if(!P.isMe){if(!mpHost&&P.presence?.
 function mpNet(dt){if(!mpRoom)return;
   if(mpPend.size&&state==='game'){let n=0;for(const[k,[x,y,z,b]]of mpPend){if(++n>400)break;if(chunkOf(x,z)){mpPend.delete(k);if(getBlock(x,y,z)!==b){mpApplying=true;try{_setBlockMP(x,y,z,b)}finally{mpApplying=false}}}}}
 
-  mpFlushT-=dt;if(mpFlushT<=0&&mpQ.length){mpFlushT=0;
+  mpFlushT-=dt;if(mpFlushT<=0&&mpQ.length){mpFlushT=mpQ.length>4*320?.06:.03;
     if(mpQ.length>8){const M=new Map();for(let i=0;i+3<mpQ.length;i+=4){const k=mpQ[i]+','+mpQ[i+1]+','+mpQ[i+2];M.delete(k);M.set(k,i)}   // o mesmo bloco mudou várias vezes: vai só o último
       if(M.size*4<mpQ.length){const L=[];for(const i of M.values())L.push(mpQ[i],mpQ[i+1],mpQ[i+2],mpQ[i+3]);mpQ.length=0;mpQ.push(...L)}}
-    for(let n=0;n<3&&mpQ.length;n++)mpSend('ed',mpQ.splice(0,4*160))}
+    for(let n=0;n<2&&mpQ.length;n++)mpSend('ed',mpQ.splice(0,4*160))}
   mpSyncT-=dt;if(mpSyncT<=0&&mpSyncQ.length){mpSyncT=.1;mpSend('sy',mpSyncQ.shift())}
   {const now=performance.now();if(mpGuest()&&mpKind==='net'&&now-mpAttachT>7000&&now-mpLastFast>3500&&now-mpNfT>6000){mpNfT=now;mpSend('sy',{nf:1});mpRoom.noFast?.()}}   // não chega nada do anfitrião pelo canal rápido: passa para o seguro
   if(!mpSkinSent.has('*')){mpSkinSent.add('*');mpSendSkin()}
@@ -15951,7 +15952,7 @@ function peerNet(){const fns=new Set(),emit=ev=>{for(const f of fns)try{f(ev)}ca
     if(fastC&&fastC.open&&now-(lastG||fastT0)>4500){try{fastC.close()}catch(_){}fastC=null}},1500);
   const kill=()=>{dead=true;try{for(const c of conns.values())c.close();for(const c of fast.values())c.close()}catch(_){}try{hostC?.close();fastC?.close()}catch(_){}fast.clear();try{peer?.destroy()}catch(_){}peer=null;conns.clear();hostC=null};
   return{onEvent:f=>{fns.add(f);return()=>fns.delete(f)},
-    host:()=>new Promise((res,rej)=>{const code=Array.from({length:6},()=>'abcdefghjkmnpqrstuvwxyz23456789'[Math.floor(Math.random()*31)]).join('');
+    host:want=>new Promise((res,rej)=>{const code=/^[a-z0-9]{6}$/.test(want||'')?want:Array.from({length:6},()=>'abcdefghjkmnpqrstuvwxyz23456789'[Math.floor(Math.random()*31)]).join('');   // want: o código que esse mundo já usou
       peer=new Peer(PEER_PFX+code,peerCfg());const to=setTimeout(()=>{kill();rej(new Error('tempo'))},15000);
       peer.on('open',()=>{clearTimeout(to);res({code,me:'h'})});peer.on('error',e=>{if(!conns.size){clearTimeout(to);kill();rej(e)}});
       peer.on('disconnected',()=>{try{if(!dead)peer.reconnect()}catch(_){}});   // a ponte caiu: as conexões já abertas continuam
@@ -15993,7 +15994,11 @@ const mpMe=()=>mpRoom?.peers().find(p=>p.sameTab)?.peer;
 const mpCleanCode=c=>String(c||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,16);
 const mpIsAddr=c=>/^[0-9a-z.\-]+(:\d{2,5})?$/i.test(c)&&/[.:]/.test(c)||/^localhost(:\d+)?$/i.test(c);
 async function mpOpen(kind,guestMode){if(!curW)return;if(mpRoom&&mpHost)return;let R=null,code='';const gm=['survival','creative'].includes(guestMode)?guestMode:(curW.mode==='creative'?'creative':'survival');
-  if(kind==='net'){try{if(mpRoom)await mpLeave();const N=peerNet(),r=await N.host();code=r.code.toUpperCase();R=await mpAttach(mpRoomOver('h',code,N),code)}
+  if(kind==='net'){try{if(mpRoom)await mpLeave();let N=null,r=null;const want=String(curW.netCode||'').toLowerCase();
+      // o mesmo mundo abre sempre com o mesmo código (os amigos voltam sem pedir código novo); se o servidor ainda guarda o código da última vez, espera um pouco e tenta de novo
+      for(let t=0;t<(want?5:1)&&!r;t++){N=peerNet();try{r=await N.host(want)}catch(e){if(e&&e.type==='unavailable-id'&&t<4){mpToast('Reabrindo o mundo com o mesmo código…');await new Promise(q=>setTimeout(q,4000));continue}if(!want)throw e;break}}
+      if(!r){N=peerNet();r=await N.host();mpToast('Não deu para usar o código antigo: o mundo abriu com um código novo')}
+      code=r.code.toUpperCase();curW.netCode=r.code;try{persist()}catch(_){}R=await mpAttach(mpRoomOver('h',code,N),code)}
     catch(e){mpToast('Não consegui abrir pela internet agora. Confira a internet e tente de novo');return}}
   else if(DESK){try{if(mpRoom)await mpLeave();try{DESK.setStatus?.({name:String(curW.name).slice(0,40),mode:gm,version:MP_VER,max:8})}catch(_){}const r=await DESK.host(kind);code=kind==='lan'?r.addr:mpCleanCode(r.code);R=await mpAttach(mpRoomOver(String(r.me),code),code);mpLanIPs=r.ips||[]}
     catch(e){mpToast(kind==='lan'?'Não consegui abrir a sala na rede (a porta 25575 pode estar em uso por outro programa)':'Não consegui abrir a sala na Steam. A Steam está aberta?');return}}
@@ -16231,7 +16236,8 @@ function mpHostShare(){if(!mpHost||!MPP.size||!mpRoom)return;const slow=mpKind==
     const g=[...mpMobSet].filter(n=>!now.has(n));mpMobSet=now;
     if(L.length||g.length||full)emit('mb',{L,g,f:full?1:0})}}catch(e){mpMobT=0;if(!mpShareErr){mpShareErr=1;console.error('mp mobs',e)}}   // os bichos deram erro: os itens vão mesmo assim
   mpItemT+=50;if(mpItemT>=200*slow){mpItemT=0;mpItemAll+=200*slow;const full=mpItemAll>=1000;if(full)mpItemAll=0;const L=[],now=new Set();
-    for(const it of items){if(it.remote||!mpNear(it.p.x,it.p.z,72))continue;if(!it.nid)it.nid=mpNid++;now.add(it.nid);
+    let topI=null;if(full&&items.length>120){const pl=[[pos.x,pos.z],...[...MPP.values()].filter(R=>R.p).map(R=>[R.p[0],R.p[2]])],dd=it=>Math.min(...pl.map(([x,z])=>(it.p.x-x)**2+(it.p.z-z)**2));topI=new Set(items.filter(it=>!it.remote).sort((a,b)=>dd(a)-dd(b)).slice(0,120))}
+    for(const it of items){if(it.remote||!mpNear(it.p.x,it.p.z,72))continue;if(!it.nid)it.nid=mpNid++;now.add(it.nid);if(topI&&!topI.has(it)&&it.mpSent)continue;
       const e=[it.nid,it.id,+it.p.x.toFixed(2),+it.p.y.toFixed(2),+it.p.z.toFixed(2),it.n,it.d|0];
       if(full||mpDiff(e,it.mpSent)){L.push([it.nid,it.id,it.n,e[2],e[3],e[4],it.d|0]);it.mpSent=e}if(L.length>=80)break}
     const g=[...mpItemSet].filter(n=>!now.has(n));mpItemSet=now;const pk=mpPicked.splice(0).filter(a=>g.includes(a[0]));
