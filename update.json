@@ -1,6 +1,18 @@
 {
  "versions": [
   {
+   "version": "0.83.4",
+   "date": "2026-12-31",
+   "notes": [
+    "Equipamento do Leviatã: armadura completa e ferramentas (picareta, machado, pá, espada, enxada e lança) furta-cor, as melhores do jogo. Não têm receita: o Leviatã solta uma peça cada vez que é derrotado (às vezes duas). Conserta com a Escama do Leviatã",
+    "Escama celeste rebalanceada: agora fica no nível do cristal (o nosso diamante) e é feita como as outras — escamas celestes no lugar do material, com gravetos nas ferramentas",
+    "Mobs quase nunca aparecem com o equipamento do Leviatã e não pegam ele do chão"
+   ],
+   "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.83.4-jogo.zip",
+   "sha256": "04f4e2428a493dde68cda58d3e1bc798579fe8f48787d8d07d325438c767e1dc",
+   "size": 836278
+  },
+  {
    "version": "0.83.3",
    "date": "2026-12-31",
    "notes": [
@@ -9,17 +21,6 @@
    "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.83.3-jogo.zip",
    "sha256": "25c7391ed4eb3e15a41eab3cc64cc11456c612f8f7669df0ccc5613dab8f90b3",
    "size": 835453
-  },
-  {
-   "version": "0.83.2",
-   "date": "2026-12-31",
-   "notes": [
-    "Nova opção em Opções: manter o inventário ao morrer no Sobrevivência (não perde itens, armadura nem experiência; no Hardcore não vale)",
-    "A opção de catástrofes naturais agora fica salva quando você fecha o jogo"
-   ],
-   "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.83.2-jogo.zip",
-   "sha256": "7cc5ebc7e79a52db1b524a5c961ec089551abee5b5173b03ff1c505a5b1d1c9e",
-   "size": 835318
   }
  ]
 }

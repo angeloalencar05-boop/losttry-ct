@@ -1,5 +1,13 @@
 [
  {
+  "version": "0.83.4",
+  "notes": [
+   "Equipamento do Leviatã: armadura completa e ferramentas (picareta, machado, pá, espada, enxada e lança) furta-cor, as melhores do jogo. Não têm receita: o Leviatã solta uma peça cada vez que é derrotado (às vezes duas). Conserta com a Escama do Leviatã",
+   "Escama celeste rebalanceada: agora fica no nível do cristal (o nosso diamante) e é feita como as outras — escamas celestes no lugar do material, com gravetos nas ferramentas",
+   "Mobs quase nunca aparecem com o equipamento do Leviatã e não pegam ele do chão"
+  ]
+ },
+ {
   "version": "0.83.3",
   "notes": [
    "Capacetes agora são elmos de cavaleiro: topo, nuca e laterais fechados, e na frente a faixa da testa, as bochechas e o protetor do nariz, com o rosto à mostra (vale para você, para os outros jogadores e para o suporte de armadura)"
