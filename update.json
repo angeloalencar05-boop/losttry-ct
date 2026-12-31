@@ -1,6 +1,16 @@
 {
  "versions": [
   {
+   "version": "0.83.1",
+   "date": "2026-12-31",
+   "notes": [
+    "Item que cai de um bloco quebrado não atravessa mais o bloco de cima: ele bate no teto e fica no lugar do bloco que você quebrou"
+   ],
+   "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.83.1-jogo.zip",
+   "sha256": "c1c3d83e0ee17c2b97b105db93104160d63d16dcfd97a90c0f1dd8adf2205666",
+   "size": 834752
+  },
+  {
    "version": "0.83",
    "date": "2026-12-31",
    "notes": [
@@ -18,18 +28,6 @@
    "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.83-jogo.zip",
    "sha256": "a23457d5430115fc1640ed18909b9f78262b5ced69b4be7a1210522fa7319082",
    "size": 835314
-  },
-  {
-   "version": "0.82",
-   "date": "2026-12-30",
-   "notes": [
-    "Modo Comando (secreto): na hora de criar o mundo, clique 3 vezes em Criativo. É o Criativo com comandos estilo Minecraft — aperte T ou / e escreva /dar, /tp, /tempo, /clima, /invocar, /matar, /efeito, /preencher, /clonar, /localizar, /chefe, /catastrofe, /regra e muitos outros (Tab completa, setinhas repetem). No menu de pausa tem as regras do mundo (manter o inventário, bichos, fogo, clima, catástrofes)",
-    "Multijogador: chat de voz por proximidade — quem está perto escuta você, mais baixo quanto mais longe (some a uns 28 blocos) e do lado em que você está",
-    "Tab agora abre e fecha a lista de jogadores com os botões de voz: ligar o microfone (M), ouvir ou não os outros (V) e silenciar cada jogador; quem está falando aparece com um alto-falante verde do lado do nome. No celular é o botão Voz"
-   ],
-   "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.82-jogo.zip",
-   "sha256": "6831184333605abceb36cc61945d663dee0f7c891b5d5bcb9b7203f997bc3cd0",
-   "size": 827130
   }
  ]
 }

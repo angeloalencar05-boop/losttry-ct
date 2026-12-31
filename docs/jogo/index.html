@@ -303,7 +303,7 @@ body.title .hud,body.title #cross,body.title #modeTag,body.title #compass,body.t
     <button class="mc" id="tOpts">Opções…</button>
     <button class="mc" id="tHelp">Como jogar</button>
   </div>
-  <div class="tfoot"><span>Losttry CT · versão 0.83</span><span>Em desenvolvimento</span></div>
+  <div class="tfoot"><span>Losttry CT · versão 0.83.1</span><span>Em desenvolvimento</span></div>
 </div>
 
 <!-- ESCOLHER MUNDO -->
@@ -8184,8 +8184,10 @@ function updateItems(dt){
       p.x+=v.x*dt;if(itemSolid(p.x,p.y,p.z)){p.x-=v.x*dt;v.x*=-.2}
       p.z+=v.z*dt;if(itemSolid(p.x,p.y,p.z)){p.z-=v.z*dt;v.z*=-.2}
       p.y+=v.y*dt;
+      if(v.y>0&&itemSolid(p.x,p.y+.2,p.z)){p.y=Math.floor(p.y+.2)-.2-.001;v.y=0}   // bateu a cabeça no bloco de cima: para e cai de volta (não atravessa)
       if(itemSolid(p.x,p.y-.13,p.z)){if(v.y<0){p.y=Math.floor(p.y-.13)+1.13;v.y=0;v.x*=Math.pow(.02,dt);v.z*=Math.pow(.02,dt)}else{p.y-=v.y*dt;v.y=0}}
-      if(itemSolid(p.x,p.y,p.z)){p.y=Math.floor(p.y)+1.13;v.set(0,0,0)}            // ficou preso num bloco: sobe
+      if(itemSolid(p.x,p.y,p.z)){const fy=Math.floor(p.y);   // ficou preso num bloco: vai para o espaço livre mais perto (embaixo, se tiver; senão em cima)
+        if(!itemSolid(p.x,fy-.5,p.z))p.y=fy-.01;else p.y=fy+1.13;v.set(0,0,0)}
       if(isWater(getBlock(Math.floor(p.x),Math.floor(p.y),Math.floor(p.z)))){v.y=Math.min(v.y+30*dt,1.2);v.x*=.96;v.z*=.96;const f=flowPush(Math.floor(p.x),Math.floor(p.y),Math.floor(p.z));if(f){v.x+=f[0]*5*dt;v.z+=f[2]*5*dt}}  // boia e vai com a correnteza
     }
     if(it.age>300||p.y<-20){removeItem(i);continue}
