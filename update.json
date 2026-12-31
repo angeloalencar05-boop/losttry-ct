@@ -1,6 +1,17 @@
 {
  "versions": [
   {
+   "version": "0.83.2",
+   "date": "2026-12-31",
+   "notes": [
+    "Nova opção em Opções: manter o inventário ao morrer no Sobrevivência (não perde itens, armadura nem experiência; no Hardcore não vale)",
+    "A opção de catástrofes naturais agora fica salva quando você fecha o jogo"
+   ],
+   "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.83.2-jogo.zip",
+   "sha256": "7cc5ebc7e79a52db1b524a5c961ec089551abee5b5173b03ff1c505a5b1d1c9e",
+   "size": 835318
+  },
+  {
    "version": "0.83.1",
    "date": "2026-12-31",
    "notes": [
@@ -9,25 +20,6 @@
    "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.83.1-jogo.zip",
    "sha256": "c1c3d83e0ee17c2b97b105db93104160d63d16dcfd97a90c0f1dd8adf2205666",
    "size": 834752
-  },
-  {
-   "version": "0.83",
-   "date": "2026-12-31",
-   "notes": [
-    "Itens na mão em terceira pessoa, nos outros jogadores e nos NPCs: retos e em pé, com a lâmina do machado e da enxada para a frente (igual à primeira pessoa); o braço de quem segura algo fica um pouco à frente",
-    "Multijogador: escudo levantado, arco puxado e besta apontando para a frente aparecem no outro jogador; arco e besta dos mobs apontam para onde a mão aponta",
-    "Cavalo: monte e desça com a tecla G (o botão esquerdo volta a bater)",
-    "Mapa: cada jogador online aparece onde está, com o rosto da skin, o nome, o item na mão e a armadura",
-    "Armaduras protegem do frio e do calor — menos do frio extremo, que só o novo Casaco de pele (couro + lã) aguenta",
-    "Novo material: escama celeste — armadura completa e ferramentas (picareta, machado, pá, espada, enxada e lança) acima do cristal. Faça com o item de cristal + escamas celestes. Mobs quase nunca aparecem com elas",
-    "Itens no chão flutuam a meio bloco de altura",
-    "Desempenho automático: se o jogo travar, ele fica mais leve sozinho (efeitos, resolução e distância) e volta quando sobra folga — dá para desligar nas Opções; busca de blocos mais rápida",
-    "Multijogador mais leve e sem itens presos: a posição de cada um vai sem reenviar o resto, e se o canal rápido da internet falhar tudo passa para o canal seguro (itens, bichos, baús e catástrofes continuam chegando)",
-    "Launcher: esconda as versões já baixadas da lista (Versões → Esconder)"
-   ],
-   "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.83-jogo.zip",
-   "sha256": "a23457d5430115fc1640ed18909b9f78262b5ced69b4be7a1210522fa7319082",
-   "size": 835314
   }
  ]
 }

@@ -1,5 +1,12 @@
 [
  {
+  "version": "0.83.2",
+  "notes": [
+   "Nova opção em Opções: manter o inventário ao morrer no Sobrevivência (não perde itens, armadura nem experiência; no Hardcore não vale)",
+   "A opção de catástrofes naturais agora fica salva quando você fecha o jogo"
+  ]
+ },
+ {
   "version": "0.83.1",
   "notes": [
    "Item que cai de um bloco quebrado não atravessa mais o bloco de cima: ele bate no teto e fica no lugar do bloco que você quebrou"
