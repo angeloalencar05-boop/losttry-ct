@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "0.92",
+      "date": "2026-12-31",
+      "notes": [
+        "O Inchado virou o Espantalho de cabeça de abóbora, que pisca a cara antes de explodir."
+      ],
+      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.92-jogo.zip",
+      "sha256": "977bdb30bd9ab420cf9622d16573e58f86d0887174d3351e9ca02c8d14aec1f7",
+      "size": 878018
+    },
+    {
       "version": "0.91.2",
       "date": "2026-12-31",
       "notes": [
@@ -9,16 +19,6 @@
       "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.91.2-jogo.zip",
       "sha256": "b5141b7db6c6387c3de995857c77aa51c58f897aa017660bf7c6266cc9b1b9b0",
       "size": 877166
-    },
-    {
-      "version": "0.91.1",
-      "date": "2026-12-31",
-      "notes": [
-        "Sentar corrigido (cadeira, sofá, barco e cavalo), geladeira com porta só na frente, cadeira e outros móveis sem partes cortadas."
-      ],
-      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.91.1-jogo.zip",
-      "sha256": "f12456def0d84e4eaac05bd63ede986cb48590312f9ce13f8470bc48349be1b9",
-      "size": 877175
     }
   ]
 }

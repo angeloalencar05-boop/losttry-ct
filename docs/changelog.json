@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.92",
+    "notes": [
+      "O Inchado virou o Espantalho: cabeça de abóbora entalhada com chapéu de palha, camisa xadrez remendada, braços abertos na trave e mãos de palha. A cara fica apagada e os olhos e a boca piscam acesos quando ele vai explodir",
+      "Espantalhos de cada bioma: do deserto (roupa desbotada), gelado (coberto de neve, a explosão deixa lento) e de esporos (mofado, a explosão envenena). Também soltam sementes de abóbora e trigo",
+      "Correção: os espantalhos (antes inchados) do deserto, da neve e da selva nunca explodiam"
+    ]
+  },
+  {
     "version": "0.91.2",
     "notes": [
       "Pia nova: torneira de bica alta com dois registros, e a cuba com água aparece (antes ficava escondida pelo gabinete)"
