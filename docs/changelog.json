@@ -1,5 +1,11 @@
 [
  {
+  "version": "0.83.3",
+  "notes": [
+   "Capacetes agora são elmos de cavaleiro: topo, nuca e laterais fechados, e na frente a faixa da testa, as bochechas e o protetor do nariz, com o rosto à mostra (vale para você, para os outros jogadores e para o suporte de armadura)"
+  ]
+ },
+ {
   "version": "0.83.2",
   "notes": [
    "Nova opção em Opções: manter o inventário ao morrer no Sobrevivência (não perde itens, armadura nem experiência; no Hardcore não vale)",

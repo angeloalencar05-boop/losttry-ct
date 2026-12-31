@@ -303,7 +303,7 @@ body.title .hud,body.title #cross,body.title #modeTag,body.title #compass,body.t
     <button class="mc" id="tOpts">Opções…</button>
     <button class="mc" id="tHelp">Como jogar</button>
   </div>
-  <div class="tfoot"><span>Losttry CT · versão 0.83.2</span><span>Em desenvolvimento</span></div>
+  <div class="tfoot"><span>Losttry CT · versão 0.83.3</span><span>Em desenvolvimento</span></div>
 </div>
 
 <!-- ESCOLHER MUNDO -->
@@ -10451,7 +10451,9 @@ const armorMat=(m,fog=true)=>new THREE.ShaderMaterial({uniforms:{map:{value:armo
 const AR_MATS3=[0,1,2,3,4,5,6,7].map(m=>armorMat(m)),AR_MATS1=[0,1,2,3,4,5,6,7].map(m=>armorMat(m,false));
 // peças de casca por espaço: [parte do boneco, tamanho em px, posição]
 const AR_SHELL=[
-  [['head',[9.2,9.2,9.2],[0,4,0]]],
+  // capacete: elmo de cavaleiro — topo, nuca e laterais fechados; na frente uma faixa na testa, as bochechas e o protetor do nariz (rosto à mostra)
+  [['head',[9.2,0,9.2],[0,8.6,0]],['head',[9.2,7.4,0],[0,4.9,4.6]],['head',[0,7.4,8],[4.6,4.9,0]],['head',[0,7.4,8],[-4.6,4.9,0]],
+   ['head',[9.2,2.4,0],[0,7.4,-4.6]],['head',[2,4.4,0],[3.6,3.6,-4.6]],['head',[2,4.4,0],[-3.6,3.6,-4.6]],['head',[.8,2.6,0],[0,4.9,-4.6]]],
   [['body',[9,12.6,5],[0,-6,0]],['armR',[5,5.4,5],[0,-.4,0]],['armL',[5,5.4,5],[0,-.4,0]]],
   // calça e bota: a parte do joelho para baixo vai presa na canela (legR.low), para dobrar junto
   [['body',[8.8,3.4,4.8],[0,-10.3,0]],['legR',[4.7,6.15,4.7],[0,-2.97,0]],['legL',[4.7,6.15,4.7],[0,-2.97,0]],['legR.low',[4.68,3,4.68],[0,-1.4,2]],['legL.low',[4.68,3,4.68],[0,-1.4,2]]],

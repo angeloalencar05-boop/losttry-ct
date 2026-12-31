@@ -1,6 +1,16 @@
 {
  "versions": [
   {
+   "version": "0.83.3",
+   "date": "2026-12-31",
+   "notes": [
+    "Capacetes agora são elmos de cavaleiro: topo, nuca e laterais fechados, e na frente a faixa da testa, as bochechas e o protetor do nariz, com o rosto à mostra (vale para você, para os outros jogadores e para o suporte de armadura)"
+   ],
+   "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.83.3-jogo.zip",
+   "sha256": "25c7391ed4eb3e15a41eab3cc64cc11456c612f8f7669df0ccc5613dab8f90b3",
+   "size": 835453
+  },
+  {
    "version": "0.83.2",
    "date": "2026-12-31",
    "notes": [
@@ -10,16 +20,6 @@
    "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.83.2-jogo.zip",
    "sha256": "7cc5ebc7e79a52db1b524a5c961ec089551abee5b5173b03ff1c505a5b1d1c9e",
    "size": 835318
-  },
-  {
-   "version": "0.83.1",
-   "date": "2026-12-31",
-   "notes": [
-    "Item que cai de um bloco quebrado não atravessa mais o bloco de cima: ele bate no teto e fica no lugar do bloco que você quebrou"
-   ],
-   "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.83.1-jogo.zip",
-   "sha256": "c1c3d83e0ee17c2b97b105db93104160d63d16dcfd97a90c0f1dd8adf2205666",
-   "size": 834752
   }
  ]
 }
