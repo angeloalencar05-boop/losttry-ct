@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "0.91.1",
+      "date": "2026-12-31",
+      "notes": [
+        "Sentar corrigido (cadeira, sofá, barco e cavalo), geladeira com porta só na frente, cadeira e outros móveis sem partes cortadas."
+      ],
+      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.91.1-jogo.zip",
+      "sha256": "f12456def0d84e4eaac05bd63ede986cb48590312f9ce13f8470bc48349be1b9",
+      "size": 877175
+    },
+    {
       "version": "0.91",
       "date": "2026-12-31",
       "notes": [
@@ -9,17 +19,6 @@
       "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.91-jogo.zip",
       "sha256": "73b7592de35f44e8f14f858b49357dab42f38ed783ed4dfea9d83865a5a5f0d8",
       "size": 876773
-    },
-    {
-      "version": "0.90",
-      "date": "2026-12-31",
-      "notes": [
-        "Validade dos alimentos e geladeira para conservar.",
-        "Pompoleiro domável."
-      ],
-      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.90-jogo.zip",
-      "sha256": "eac06d37a7e6cc410fc97debf03d5ef15642f565ea67888def5a00d4fea69965",
-      "size": 871769
     }
   ]
 }

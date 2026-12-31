@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.91.1",
+    "notes": [
+      "Sentar de verdade: antes o boneco ficava ajoelhado. Agora, na cadeira e no sofá, as coxas ficam no assento e as canelas descem; no barco e a cavalo, as pernas vão esticadas para a frente, como no Minecraft",
+      "Geladeira: a porta fica só na frente, virada para quem coloca (antes aparecia dos 4 lados)",
+      "Cadeira, bancada de marcenaria, pia e cortina: as partes que passavam da altura de um bloco saíam cortadas; agora tudo cabe no bloco"
+    ]
+  },
+  {
     "version": "0.91",
     "notes": [
       "Atualização de móveis (leva 1): Bancada de marcenaria (2 ferros, bancada de trabalho e tábua) — clique nela e escolha o móvel; os verdes você já pode fazer",

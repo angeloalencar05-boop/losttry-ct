@@ -303,7 +303,7 @@ body.title .hud,body.title #cross,body.title #modeTag,body.title #compass,body.t
     <button class="mc" id="tOpts">Opções…</button>
     <button class="mc" id="tHelp">Como jogar</button>
   </div>
-  <div class="tfoot"><span>Losttry CT · versão 0.91</span><span>Em desenvolvimento</span></div>
+  <div class="tfoot"><span>Losttry CT · versão 0.91.1</span><span>Em desenvolvimento</span></div>
 </div>
 
 <!-- ESCOLHER MUNDO -->
@@ -2093,10 +2093,10 @@ const FRIDGE=vdef('fridge','Geladeira',['fridge_top','fridge_front','fridge_bott
 const MV={W:T('mv_wood'),D:T('mv_wood_d'),C:T('mv_cush'),M:T('mv_metal'),E:T('mv_white'),B:T('mv_burn'),BO:T('mv_burn_on'),A:T('mv_water'),S:T('mv_shade'),SO:T('mv_shade_on'),L:T('mv_cloth'),Z:T('mv_saw')};
 function famMv(key,name,icon,L,o={},info={}){const ids=[];for(let f=0;f<4;f++){const id=vdef(f?key+'_'+f:key,name,icon,{solid:true,opaque:false,shape:'model',hidden:f>0,...o},{kind:'facing',f,...info});
   MODEL[id]=rotAll(L,f);ids.push(id);BASE[id]=f?ids[0]:0;FAM[id].base=ids[0]}return ids}
-const MV_BENCH=famMv('mv_bench','Bancada de marcenaria','mv_wood',[[0,12,0,16,16,16,MV.W],[1,0,1,4,12,4,MV.D],[12,0,1,15,12,4,MV.D],[1,0,12,4,12,15,MV.D],[12,0,12,15,12,15,MV.D],
-  [2,5,2,14,6,14,MV.D],[10,16,3,10.6,20,11,MV.Z],[2,16,10,6,18.5,14,MV.M]]);
-const MV_CHAIR=famMv('mv_chair','Cadeira','mv_wood',[[3,0,3,5,8,5,MV.D],[11,0,3,13,8,5,MV.D],[3,0,11,5,8,13,MV.D],[11,0,11,13,8,13,MV.D],[2,8,2,14,10,14,MV.W],
-  [2,10,12,4,20,14,MV.D],[12,10,12,14,20,14,MV.D],[4,13,12.5,12,15,13.5,MV.W],[4,17,12.5,12,19,13.5,MV.W]]);
+const MV_BENCH=famMv('mv_bench','Bancada de marcenaria','mv_wood',[[0,10,0,16,13,16,MV.W],[1,0,1,4,10,4,MV.D],[12,0,1,15,10,4,MV.D],[1,0,12,4,10,15,MV.D],[12,0,12,15,10,15,MV.D],
+  [2,4,2,14,5,14,MV.D],[10,13,3,10.6,16,11,MV.Z],[2,13,10,6,15.5,14,MV.M]]);
+const MV_CHAIR=famMv('mv_chair','Cadeira','mv_wood',[[3,0,3,5,7,5,MV.D],[11,0,3,13,7,5,MV.D],[3,0,11,5,7,13,MV.D],[11,0,11,13,7,13,MV.D],[2,7,2,14,9,14,MV.W],
+  [2,9,12,4,16,14,MV.D],[12,9,12,14,16,14,MV.D],[4,10.5,12.5,12,12,13.5,MV.W],[2,14,12,14,16,14,MV.W]]);
 const MV_SOFA=famMv('mv_sofa','Sofá','mv_cush',[[0,0,1,16,2,15,MV.D],[1,2,1,15,6,15,MV.C],[1,6,1.5,15,9,12.5,MV.C],[0,2,12,16,16,16,MV.C],[0,2,1,2,12,12,MV.C],[14,2,1,16,12,12,MV.C],
   [1,0,1,3,1,3,MV.D],[13,0,1,15,1,3,MV.D]]);
 const MV_TABLE=vdef('mv_table','Mesa','mv_wood',{solid:true,opaque:false,shape:'model'},null);MODEL[MV_TABLE]=[[0,13,0,16,16,16,MV.W],[1,0,1,3,13,3,MV.D],[13,0,1,15,13,3,MV.D],[1,0,13,3,13,15,MV.D],[13,0,13,15,13,15,MV.D],[1,10,1,15,11,2,MV.D],[1,10,14,15,11,15,MV.D]];
@@ -2108,16 +2108,21 @@ const MV_STOVE_L=(on)=>[[1,0,1,15,13,15,MV.E],[3,2,.5,13,9,1,MV.B],[4,10,.2,12,1
 const MV_STOVE=famMv('mv_stove','Fogão','mv_white',MV_STOVE_L(false)),MV_STOVE_LIT=famMv('mv_stove_lit','Fogão aceso','mv_white',MV_STOVE_L(true),{light:10,hidden:true});
 for(let f=0;f<4;f++){BASE[MV_STOVE_LIT[f]]=MV_STOVE[0];IS_FURN[MV_STOVE[f]]=IS_FURN[MV_STOVE_LIT[f]]=2;FURN_LIT[MV_STOVE[f]]=FURN_LIT[MV_STOVE_LIT[f]]=MV_STOVE_LIT[f];FURN_OFF[MV_STOVE[f]]=FURN_OFF[MV_STOVE_LIT[f]]=MV_STOVE[f]}
 const MV_SINK=famMv('mv_sink','Pia','mv_white',[[1,0,1,15,12,15,MV.W],[2,1,.6,7.8,11,1.2,MV.D],[8.2,1,.6,14,11,1.2,MV.D],[0,12,0,16,13,3,MV.E],[0,12,13,16,13,16,MV.E],[0,12,3,3,13,13,MV.E],[13,12,3,16,13,13,MV.E],
-  [3,10,3,13,11,13,MV.M],[3,11,3,13,11.6,13,MV.A],[7,13,13.5,9,18,14.5,MV.M],[7,17,10.5,9,18,13.5,MV.M]]);
+  [3,10,3,13,11,13,MV.M],[3,11,3,13,11.6,13,MV.A],[7,13,13.5,9,16,14.5,MV.M],[7,15,10.5,9,16,13.5,MV.M]]);
 const MV_LAMP_L=(on)=>[[5,0,5,11,1,11,MV.M],[7.5,1,7.5,8.5,9,8.5,MV.M],[4,9,4,12,15,12,on?MV.SO:MV.S]];
 const MV_LAMP=vdef('mv_lamp','Abajur','mv_shade',{solid:false,opaque:false,shape:'model'},null),MV_LAMP_ON=vdef('mv_lamp_on','Abajur aceso','mv_shade_on',{solid:false,opaque:false,shape:'model',light:14,hidden:true},null);
 MODEL[MV_LAMP]=MV_LAMP_L(false);MODEL[MV_LAMP_ON]=MV_LAMP_L(true);BASE[MV_LAMP_ON]=MV_LAMP;
-const MV_CURT=famMv('mv_curtain','Cortina','mv_cloth',[[0,0,14.6,16,16,15.4,MV.L],[0,15.4,14.2,16,16.4,15.8,MV.D]],{solid:false}),
-  MV_CURT_O=famMv('mv_curtain_open','Cortina aberta','mv_cloth',[[0,0,14,3,16,16,MV.L],[13,0,14,16,16,16,MV.L],[0,15.4,14.2,16,16.4,15.8,MV.D]],{solid:false,hidden:true});
+const MV_CURT=famMv('mv_curtain','Cortina','mv_cloth',[[0,0,14.6,16,15,15.4,MV.L],[0,15,14.2,16,16,15.8,MV.D]],{solid:false}),
+  MV_CURT_O=famMv('mv_curtain_open','Cortina aberta','mv_cloth',[[0,0,14,3,15,16,MV.L],[13,0,14,16,15,16,MV.L],[0,15,14.2,16,16,15.8,MV.D]],{solid:false,hidden:true});
 for(let f=0;f<4;f++)BASE[MV_CURT_O[f]]=MV_CURT[0];
 const MV_TRASH=vdef('mv_trash','Lixeira','mv_metal',{solid:true,opaque:false,shape:'model'},null);MODEL[MV_TRASH]=[[4,0,4,12,10,12,MV.M],[3.5,10,3.5,12.5,11,12.5,MV.D],[7,11,7,9,12,9,MV.M]];
 for(const id of[...MV_CAB,...MV_DRAW,MV_TRASH])IS_CHEST[id]=1;for(const id of MV_DRAW)CHEST_SLOTS[id]=18;CHEST_SLOTS[MV_TRASH]=9;
-const MV_SEAT=new Map([...MV_CHAIR.map(id=>[id,10/16]),...MV_SOFA.map(id=>[id,9/16])]);   // altura do assento
+const MV_SEAT=new Map([...MV_CHAIR.map(id=>[id,9/16]),...MV_SOFA.map(id=>[id,9/16])]);   // altura do assento
+// geladeira virada: a de antes é a virada 0; as outras três vêm aqui no fim (os blocos novos sempre no fim da lista)
+const FRIDGE_F=[FRIDGE];{const tf=f=>{const L=['fridge_side','fridge_side','fridge_bottom','fridge_top','fridge_side','fridge_side'];L[FRONT_FACE[f]]='fridge_front';return L.map(T)};
+  BLOCKS[FRIDGE].tf=tf(0);FAM[FRIDGE]={kind:'facing',f:0,base:FRIDGE,ids:FRIDGE_F};
+  for(let f=1;f<4;f++){const id=vdef('fridge_'+f,'Geladeira',['fridge_top','fridge_side','fridge_bottom'],{r:1,hidden:true},{kind:'facing',f});BLOCKS[id].tf=tf(f);FAM[id].base=FRIDGE;FAM[id].ids=FRIDGE_F;BASE[id]=FRIDGE;IS_CHEST[id]=1;FRIDGE_F.push(id)}
+  BLOCKS[FRIDGE].icoTf=BLOCKS[FRIDGE_F[2]].tf}
 for(const id of CART_ITEM)STACK1.add(id);
 FAM[GLASS_PANE].flatItem=FAM[IRON_BARS].flatItem=FAM[LADDER].flatItem=true;
 // ícone de inventário de cada forma: um tile próprio desenhado a partir da textura do material
@@ -3632,7 +3637,7 @@ const SS_SANDSTONE_STAIRS=()=>{const S=STONE_SETS.find(q=>q.mat===SMOOTH_SS);ret
 function vilRot(id,r){if(!r||!id)return id;const F=FAM[id];if(!F||F.f==null)return id;const f=(F.f+r)%4;
   if(F.kind==='stairs')return stairId(F.base,f,F.half);if(F.kind==='door')return doorId(F.base,f,F.open,F.upper,F.hinge);
   if(F.kind==='trapdoor')return trapId(F.base,f,F.half,F.open);if(F.kind==='ladder')return F.base+f;
-  if(F.kind==='bedpart')return BED_P[F.color][f][F.head];if(F.kind==='facing')return F.base+f;if(F.kind==='lectern')return LECTERN[f];return id}
+  if(F.kind==='bedpart')return BED_P[F.color][f][F.head];if(F.kind==='facing')return F.ids?F.ids[f]:F.base+f;if(F.kind==='lectern')return LECTERN[f];return id}
 // ---- moldes (coordenadas locais; frente com a porta virada para -z; y 0 = piso) ----
 // estilo das casas tirado das fotos: rodapé de pedregulho, cantos de tronco, viga de tronco no alto da parede,
 // beiral que sai 1 bloco para fora, telhado de escadas com empena fechada, venezianas, vasos de flor sob as janelas,
@@ -4784,7 +4789,7 @@ RECIPES.push({shape:['III','IPI','III'],key:{I:IRON_INGOT,P:PACKED_ICE},out:[FRI
 RECIPES.push({shape:['II','CP'],key:{I:IRON_INGOT,C:CRAFTING_TABLE,P:'#planks'},out:[MV_BENCH[0],1]});   // bancada de marcenaria (os móveis saem dela)
 prepRecipes();   // as receitas que entraram depois da primeira preparação (palmeira, banana, casaco, escamas, madeiras) também precisam do preparo
 hard([CRYSTAL_CLUSTER,CLUSTER_D,BUDDING,...BUDS,...BUDS_D],1.5,'pick',2);
-hard([RUBY_ORE],4,'pick',3);hard([FUR_LOOM],2.5,'axe');hard([FRIDGE],3,'pick');hard([...MV_BENCH,...MV_CHAIR,...MV_SOFA,MV_TABLE,...MV_CAB,...MV_DRAW,...MV_CURT,...MV_CURT_O],1.5,'axe');hard([...MV_STOVE,...MV_STOVE_LIT,...MV_SINK,MV_TRASH],2.5,'pick');hard([MV_LAMP,MV_LAMP_ON],.3);hard([DEEP_RUBY],5.5,'pick',3);   // rubi: só picareta de cristal pra cima   // geodo de cristal: só picareta de ferro pra cima tira os cristais
+hard([RUBY_ORE],4,'pick',3);hard([FUR_LOOM],2.5,'axe');hard(FRIDGE_F,3,'pick');hard([...MV_BENCH,...MV_CHAIR,...MV_SOFA,MV_TABLE,...MV_CAB,...MV_DRAW,...MV_CURT,...MV_CURT_O],1.5,'axe');hard([...MV_STOVE,...MV_STOVE_LIT,...MV_SINK,MV_TRASH],2.5,'pick');hard([MV_LAMP,MV_LAMP_ON],.3);hard([DEEP_RUBY],5.5,'pick',3);   // rubi: só picareta de cristal pra cima   // geodo de cristal: só picareta de ferro pra cima tira os cristais
 
 </script>
 <script src="three.min.js"></script>
@@ -6878,6 +6883,7 @@ DEF.mv_saw=()=>(x,y)=>A(y<2?[90,94,100]:(x%2===0&&y>13)?[210,214,220]:[184,190,1
 DEF.spoiled_food=()=>(x,y)=>{const X=x+.5-8,Y=y+.5-9,d=Math.hypot(X/6,Y/4.3)+Math.sin(X*1.7)*.05;if(d>1)return[0,0,0,0];if(((x*7+y*13)%11)===0)return A([120,160,60]);return A(d>.8?[60,44,26]:X+Y<-2?[132,104,62]:[96,74,44])};
 DEF.fridge_top=()=>(x,y)=>A(x===0||y===0||x===15||y===15?[176,184,192]:[226,232,236]);
 DEF.fridge_bottom=()=>(x,y)=>A([150,158,166]);
+DEF.fridge_side=()=>(x,y)=>A(x===0||x===15||y===0||y===15?[176,184,192]:y===6?[200,206,212]:[226,232,236]);
 DEF.fridge_front=()=>(x,y)=>{if(x===0||x===15||y===0||y===15)return A([176,184,192]);if(y===6)return A([150,158,166]);if(x===12&&(y>=2&&y<=4||y>=8&&y<=12))return A([120,128,138]);if(x===13&&(y>=2&&y<=4||y>=8&&y<=12))return A([90,98,108]);return A(y<6?[232,238,242]:[224,230,236])};
 // ---- pele de urso e tear de peles ----
 DEF.bear_pelt=()=>(x,y)=>{const X=x+.5-8,Y=y+.5-8,ax=Math.abs(X),ay=Math.abs(Y);const body=ax<5-Math.max(0,ay-4)*.8&&ay<6,leg=(ax>3.5&&ax<6.5&&ay>2&&ay<6.5);if(!(body||leg))return[0,0,0,0];
@@ -9464,7 +9470,7 @@ function placeFamily(b,tg){
   if(K==='drip')return[[x,y,z,tg.ny===-1?POINTED_DRIP_D:POINTED_DRIP]];
   if(K==='piston')return[[x,y,z,F.base+(pitch<-.85?5:pitch>.85?4:pf)]];                         // pistão: empurra para onde você olha
   if(K==='gearbox'){const g=getBlock(x,y-1,z);if(!SOLID[g])return null;return[[x,y,z,F.base+pf]]}    // caixa de engrenagens: solta o giro na frente (para onde você olha)
-  if(K==='facing')return[[x,y,z,F.base+(pf+2)%4]];
+  if(K==='facing')return[[x,y,z,F.ids?F.ids[(pf+2)%4]:F.base+(pf+2)%4]];   // (a geladeira tem as viradas fora de sequência: F.ids)
   if(K==='observer')return[[x,y,z,F.base+(pitch<-.85?5:pitch>.85?4:pf)]];                         // observador: o olho vigia para onde você olha; as costas soltam o pulso
   if(K==='dispenser'||K==='dropper')return[[x,y,z,F.base+(pitch<-.85?4:pitch>.85?5:(pf+2)%4)]];     // ejetor/liberador: a boca olha para você
   if(K==='hopper')return[[x,y,z,F.base+(tg.ny?4:dirIndex(-tg.nx,-tg.nz))]];                          // funil: a boca aponta para o bloco clicado (de cima: para baixo)
@@ -9644,7 +9650,8 @@ function posePlayerModel(P,s,dt){
   let tilt=0,ly=0,lz=0;
   if(riding||horseRide||seatOn){                 // sentado no barco, a cavalo, na cadeira ou no sofá: pernas para a frente, braços nos remos
     const act=riding?riding.inZ||riding.inX:0,t=riding?riding.row:0;
-    P.legR.piv.rotation.set(-Math.PI/2+.12,0,.1);P.legL.piv.rotation.set(-Math.PI/2+.12,0,-.1);bend(P,'legR',1.25);bend(P,'legL',1.25);   // joelhos dobrados, canelas para baixo
+    if(seatOn){P.legR.piv.rotation.set(Math.PI/2-.08,0,.06);P.legL.piv.rotation.set(Math.PI/2-.08,0,-.06);bend(P,'legR',1.45);bend(P,'legL',1.45)}   // cadeira e sofá: coxas no assento, canelas para baixo
+    else{P.legR.piv.rotation.set(Math.PI/2-.16,0,.3);P.legL.piv.rotation.set(Math.PI/2-.16,0,-.3);bend(P,'legR',.08);bend(P,'legL',.08)}   // barco e cavalo: pernas para a frente, abertas (como no Minecraft)
     if(!curId()){P.armR.piv.rotation.set(act?-.9-Math.sin(t)*.35:-.55,0,act?-.25+Math.cos(t)*.15:-.2);P.armL.piv.rotation.set(act?-.9-Math.sin(t)*.35:-.55,0,act?.25-Math.cos(t)*.15:.2);
       bend(P,'armR',act?.45+Math.sin(t)*.3:.3);bend(P,'armL',act?.45+Math.sin(t)*.3:.3)}}
   else if(pose==='crouch'){                         // corpo inclinado, braços à frente, quadril para trás
@@ -15349,7 +15356,7 @@ var FLIFE=[];{const D=1200,never=/golden|enchanted|dried_kelp|rotten|honey|spoil
     /coconut/.test(k)?8*D:/banana/.test(k)?3*D:/pinhao/.test(k)?(k.includes('cooked')?4*D:6*D):/apple/.test(k)?4*D:4*D;
   for(const id in FOOD){const B=BLOCKS[id];if(!B||never.test(B.key))continue;FLIFE[id]=life(B.key)}}
 const FRIDGE_K=.12;let frT=0;
-const isFridge=k=>{if(typeof k!=='string'||!/^-?\d+,-?\d+,-?\d+$/.test(k))return false;const[x,y,z]=k.split(',').map(Number);return getBlock(x,y,z)===FRIDGE};
+const isFridge=k=>{if(typeof k!=='string'||!/^-?\d+,-?\d+,-?\d+$/.test(k))return false;const[x,y,z]=k.split(',').map(Number);return FRIDGE_F.includes(getBlock(x,y,z))};
 function freshTick(dt){if(state!=='game')return;if(!paused||mpRoom)FRESH_T+=dt;if((frT-=dt)>0)return;const step=2-frT;frT=2;if(!surv())return;
   const now=FRESH_T;let ch=false;
   const chk=(L,i,cold)=>{const s=L[i];if(!s||!FLIFE[s.id])return;if(!s.d){s.d=Math.max(1,Math.round(now));return}
@@ -16920,7 +16927,7 @@ function heldTurn(b,how){const pf=lookFacing(),F=FAM[b];
     case'stairs':return how==='r'?stairId(F.base,(F.f+1)%4,F.half):stairId(F.base,F.f,F.half?0:1);
     case'slab':if(how==='r'||F.half===2)return b;return F.half?F.bottom:F.top;
     case'trapdoor':return how==='r'?trapId(F.base,(F.f+1)%4,F.half,F.open):trapId(F.base,F.f,F.half?0:1,F.open);
-    case'facing':return how==='r'?F.base+(F.f+1)%4:b;
+    case'facing':return how==='r'?(F.ids?F.ids[(F.f+1)%4]:F.base+(F.f+1)%4):b;
     case'gate':return how==='r'?gateId(F.base,(F.f+1)%4,F.open):b;
     case'barrel':return F.base+gTurn(F.f,how,pf);
     case'piston':if(F.ext)return b;return b-F.p+gTurn(F.p,how,pf);
