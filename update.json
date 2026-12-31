@@ -1,6 +1,17 @@
 {
   "versions": [
     {
+      "version": "0.86.1",
+      "date": "2026-12-31",
+      "notes": [
+        "Novo ícone do rubi.",
+        "O casco de tartaruga agora parece um escafandro clássico."
+      ],
+      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.86.1-jogo.zip",
+      "sha256": "657180aa4a596484a358ecab22b6867c6bd2024e1e73661a59e8e770ed92fe4c",
+      "size": 848222
+    },
+    {
       "version": "0.86",
       "date": "2026-12-31",
       "notes": [
@@ -11,17 +22,6 @@
       "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.86-jogo.zip",
       "sha256": "bd3f2c8fbdd6f922cf56c3fece1efa4d81443cf518e7599a15cb8f17c2408da4",
       "size": 847711
-    },
-    {
-      "version": "0.85.1",
-      "date": "2026-12-31",
-      "notes": [
-        "Equipamento de escama de Leviatã: armadura e ferramentas azul-escuras com detalhes ciano que brilham, feitas com escamas de Leviatã.",
-        "O Leviatã agora solta de 6 a 10 escamas."
-      ],
-      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.85.1-jogo.zip",
-      "sha256": "8ebbaadcd0a77c227c103d8c813c4363eecd24a7fa642d740694a7511acd2822",
-      "size": 846781
     }
   ]
 }

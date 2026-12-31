@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.86.1",
+    "notes": [
+      "Novo ícone do rubi: pedra oitavada lapidada",
+      "O casco de tartaruga agora tem a aparência de um escafandro clássico: cúpula, vigia de vidro, vigias dos lados e gola"
+    ]
+  },
+  {
     "version": "0.86",
     "notes": [
       "Novo minério de rubi: raríssimo, só no fundo da superfície e na crosta do mundo oco (precisa de picareta de cristal)",
