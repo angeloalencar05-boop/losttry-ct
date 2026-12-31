@@ -303,7 +303,7 @@ body.title .hud,body.title #cross,body.title #modeTag,body.title #compass,body.t
     <button class="mc" id="tOpts">Opções…</button>
     <button class="mc" id="tHelp">Como jogar</button>
   </div>
-  <div class="tfoot"><span>Losttry CT · versão 0.92.2</span><span>Em desenvolvimento</span></div>
+  <div class="tfoot"><span>Losttry CT · versão 0.92.3</span><span>Em desenvolvimento</span></div>
 </div>
 
 <!-- ESCOLHER MUNDO -->
@@ -14281,7 +14281,7 @@ mobType('inchado',{name:'Espantalho',art:'um',cat:'hostile',layer:'c',size:[.7,1
     {k:'bar',s:[20,2,2],piv:[0,15.5,0],off:[0,0,0]},
     {k:'slvR',s:[5,4,4],piv:[5.5,15.5,0],off:[1,-.5,0]},{k:'slvL',s:[5,4,4],piv:[-5.5,15.5,0],off:[-1,-.5,0]},
     {k:'hndR',s:[2,3,3],piv:[10.5,15,0],off:[0,0,0]},{k:'hndL',s:[2,3,3],piv:[-10.5,15,0],off:[0,0,0]},
-    ...quadLegs(2,8.5,3.4,2).map(q=>({...q,rot:[q.k.includes('F')?-.24:.24,0,q.k.endsWith('R')?-.26:.26]}))],   // pernas um pouco abertas
+    ...quadLegs(2,11,3,1.8,8.5).map(q=>({...q,rot:[q.k.includes('F')?.45:-.45,0,q.k.endsWith('R')?.45:-.45]}))],   // pernas bem abertas, com as pontas longe umas das outras (mais compridas para chegar ao chão)
   paint(k,f,x,y,w,h,n){
     const pk=[222,122,30],rid=[184,92,22],straw=[226,196,110],strD=[190,154,80],shirt=[156,52,42],lines=[104,34,28];
     if(k==='head'){if(f==='F'){const eye=(y===2&&(x===2||x===6))||(y===3&&(x>=1&&x<=3||x>=5&&x<=7)),nose=y===4&&x===4,
