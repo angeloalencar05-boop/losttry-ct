@@ -1,5 +1,11 @@
 [
  {
+  "version": "0.83.6",
+  "notes": [
+   "Multijogador: quando o anfitrião sai (ou a ligação com ele cai), quem estava no mundo dele volta para o menu com um aviso, em vez de ficar sozinho numa sala vazia sem chat e sem voz"
+  ]
+ },
+ {
   "version": "0.83.5",
   "notes": [
    "Chat (T ou /) funciona em qualquer mundo, também jogando sozinho",

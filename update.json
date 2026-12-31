@@ -1,6 +1,16 @@
 {
  "versions": [
   {
+   "version": "0.83.6",
+   "date": "2026-12-31",
+   "notes": [
+    "Multijogador: quando o anfitrião sai (ou a ligação com ele cai), quem estava no mundo dele volta para o menu com um aviso, em vez de ficar sozinho numa sala vazia sem chat e sem voz"
+   ],
+   "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.83.6-jogo.zip",
+   "sha256": "ec1f0d8985e742c1fb46442e13ec8eed4771d66c5b5e75f86b07524601be6f78",
+   "size": 836603
+  },
+  {
    "version": "0.83.5",
    "date": "2026-12-31",
    "notes": [
@@ -12,18 +22,6 @@
    "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.83.5-jogo.zip",
    "sha256": "bad74ff95c6a2bfc9bbd201942c47585047c01e26bea640439e6f1da5b1c32ad",
    "size": 836402
-  },
-  {
-   "version": "0.83.4",
-   "date": "2026-12-31",
-   "notes": [
-    "Equipamento do Leviatã: armadura completa e ferramentas (picareta, machado, pá, espada, enxada e lança) furta-cor, as melhores do jogo. Não têm receita: o Leviatã solta uma peça cada vez que é derrotado (às vezes duas). Conserta com a Escama do Leviatã",
-    "Escama celeste rebalanceada: agora fica no nível do cristal (o nosso diamante) e é feita como as outras — escamas celestes no lugar do material, com gravetos nas ferramentas",
-    "Mobs quase nunca aparecem com o equipamento do Leviatã e não pegam ele do chão"
-   ],
-   "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.83.4-jogo.zip",
-   "sha256": "04f4e2428a493dde68cda58d3e1bc798579fe8f48787d8d07d325438c767e1dc",
-   "size": 836278
   }
  ]
 }
