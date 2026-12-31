@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.88",
+    "notes": [
+      "Ursos: marrom nas florestas e na taiga, branco na neve. Neutros: só atacam se você bater, e batem forte. Soltam pele de urso",
+      "Tear de peles (couro, linha e tábuas): faz capacete, peitoral, calças e botas de pele de urso e tinge cada peça com corante (16 cores, ou lava de volta para a cor natural)",
+      "Roupas de pele de urso protegem do frio e do calor extremos"
+    ]
+  },
+  {
     "version": "0.87.1",
     "notes": [
       "Novo modo secreto: Comando de Sobrevivência — clique três vezes em Sobrevivência ao criar um mundo. É o Sobrevivência (vida, fome, coletar blocos) com todos os comandos e as regras do mundo"

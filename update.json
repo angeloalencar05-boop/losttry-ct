@@ -1,6 +1,17 @@
 {
   "versions": [
     {
+      "version": "0.88",
+      "date": "2026-12-31",
+      "notes": [
+        "Ursos (marrom e branco) que soltam pele de urso.",
+        "Tear de peles: faz e tinge roupas de pele de urso, que protegem do frio e do calor extremos."
+      ],
+      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.88-jogo.zip",
+      "sha256": "179295749fe1a40a2977957637774e92f050ede987412cf8daee61f81ea6c74c",
+      "size": 863688
+    },
+    {
       "version": "0.87.1",
       "date": "2026-12-31",
       "notes": [
@@ -9,18 +20,6 @@
       "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.87.1-jogo.zip",
       "sha256": "79c3d51f0e9f512204105cf1279013902e0244e8a8b6c36d4ddca4603e2b280d",
       "size": 859320
-    },
-    {
-      "version": "0.87",
-      "date": "2026-12-31",
-      "notes": [
-        "Mobs regionais (leva 1): 10 bichos inventados nas planícies, florestas, taiga, deserto e selva.",
-        "Mascotes (Musgato e Folhinho) e montarias (Pinhalce e Dunícolo).",
-        "Cada bicho solta um item próprio."
-      ],
-      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.87-jogo.zip",
-      "sha256": "f8884305f5bcd7493a88a4929284c289a44b4edf1291d65b4949c4945db5b872",
-      "size": 859041
     }
   ]
 }
