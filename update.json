@@ -1,6 +1,17 @@
 {
   "versions": [
     {
+      "version": "0.89",
+      "date": "2026-12-31",
+      "notes": [
+        "Panda, mascotes caninos e felinos, opção para ligar os comandos, loot dos baús equilibrado.",
+        "Correção: mansos e domados sumiam longe."
+      ],
+      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.89-jogo.zip",
+      "sha256": "557a0b75d6ae92e95fc922d81d98d2e34637b10f54dfcc085edbf2d7e9599704",
+      "size": 869156
+    },
+    {
       "version": "0.88.1",
       "date": "2026-12-31",
       "notes": [
@@ -10,17 +21,6 @@
       "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.88.1-jogo.zip",
       "sha256": "45e0db766e0be18443e2b5465c205c13633336a477de63a00c15d826f8e67aba",
       "size": 867079
-    },
-    {
-      "version": "0.88",
-      "date": "2026-12-31",
-      "notes": [
-        "Ursos (marrom e branco) que soltam pele de urso.",
-        "Tear de peles: faz e tinge roupas de pele de urso, que protegem do frio e do calor extremos."
-      ],
-      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.88-jogo.zip",
-      "sha256": "179295749fe1a40a2977957637774e92f050ede987412cf8daee61f81ea6c74c",
-      "size": 863688
     }
   ]
 }

@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.89",
+    "notes": [
+      "Panda no bambuzal (às vezes na selva): manso, mas dá um tapa se você bater; solta bambu e às vezes pele de urso",
+      "Mascotes como cachorros: o lobo-guará e o uivagelo (osso ou carne crua), a raposa-estelar (frutas ou frango cru) e o rugidor (carne ou peixe cru) agora podem ser domados. Seguem, sentam e defendem você",
+      "Nas Opções: ligar ou desligar os comandos no mundo aberto",
+      "Loot dos baús equilibrado: masmorras e minas (que são muitas) dão menos coisas raras; navios e faróis ganharam baú próprio; o tesouro enterrado e as estruturas raras continuam as melhores. Rubi bem raro em alguns baús",
+      "Correção: bichos mansos e domados sumiam quando você se afastava (cavalos e mascotes inclusive)"
+    ]
+  },
+  {
     "version": "0.88.1",
     "notes": [
       "Tear de peles: agora dá para desenhar com corante na roupa (botão ✎), pixel por pixel, numa grade 16×16 por cima da cor da peça. Cada cor nova gasta 1 corante",
