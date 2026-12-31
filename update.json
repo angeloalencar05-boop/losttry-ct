@@ -1,6 +1,18 @@
 {
   "versions": [
     {
+      "version": "0.87",
+      "date": "2026-12-31",
+      "notes": [
+        "Mobs regionais (leva 1): 10 bichos inventados nas planícies, florestas, taiga, deserto e selva.",
+        "Mascotes (Musgato e Folhinho) e montarias (Pinhalce e Dunícolo).",
+        "Cada bicho solta um item próprio."
+      ],
+      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.87-jogo.zip",
+      "sha256": "f8884305f5bcd7493a88a4929284c289a44b4edf1291d65b4949c4945db5b872",
+      "size": 859041
+    },
+    {
       "version": "0.86.3",
       "date": "2026-12-31",
       "notes": [
@@ -9,16 +21,6 @@
       "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.86.3-jogo.zip",
       "sha256": "59cda413ae70c0620e37cd65462e22a599613f48eb6a57252fd10aa9759eb71b",
       "size": 848499
-    },
-    {
-      "version": "0.86.2",
-      "date": "2026-12-31",
-      "notes": [
-        "O rubi na mão ficou menor na terceira pessoa."
-      ],
-      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.86.2-jogo.zip",
-      "sha256": "6d6c2cdc2fe9865c1b378ff7e0a5f2df60bbd635321b73c0f866071bd174107d",
-      "size": 848238
     }
   ]
 }

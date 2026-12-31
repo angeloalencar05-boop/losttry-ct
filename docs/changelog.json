@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.87",
+    "notes": [
+      "Mobs regionais (leva 1): cada região tem um bicho manso e um bravo, inventados para o Losttry",
+      "Planícies: Pompoleiro e Cardeiro · Florestas: Musgato e Galhudo · Taiga: Pinhalce e Uivagelo · Deserto: Dunícolo e Ferroada · Selva: Folhinho e Rugidor",
+      "Mascotes: Musgato (frutas-vermelhas, maçã) e Folhinho (banana, coco) — seguem você, defendem e sentam",
+      "Montarias: Pinhalce e Dunícolo — dome com comida, ponha a sela e monte com G",
+      "Cada bicho solta um item próprio, com receitas (lã, flechas, tochas, couro, linha, gelo compacto…)"
+    ]
+  },
+  {
     "version": "0.86.3",
     "notes": [
       "O casco de tartaruga (escafandro) agora deixa você respirar debaixo d'água enquanto estiver na cabeça; gasta 1 de durabilidade a cada 2 s submerso (uns 9 minutos no total)"
