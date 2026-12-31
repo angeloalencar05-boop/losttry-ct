@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "0.92.1",
+      "date": "2026-12-31",
+      "notes": [
+        "Espantalho mais baixo, num poste de madeira com saia de palha, andando aos pulos."
+      ],
+      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.92.1-jogo.zip",
+      "sha256": "8472da487c7c52b7be6b4441a3e56559b88a411125d81192fc8a4b016f63aaa1",
+      "size": 878135
+    },
+    {
       "version": "0.92",
       "date": "2026-12-31",
       "notes": [
@@ -9,16 +19,6 @@
       "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.92-jogo.zip",
       "sha256": "977bdb30bd9ab420cf9622d16573e58f86d0887174d3351e9ca02c8d14aec1f7",
       "size": 878018
-    },
-    {
-      "version": "0.91.2",
-      "date": "2026-12-31",
-      "notes": [
-        "Pia com torneira nova e cuba com água."
-      ],
-      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.91.2-jogo.zip",
-      "sha256": "b5141b7db6c6387c3de995857c77aa51c58f897aa017660bf7c6266cc9b1b9b0",
-      "size": 877166
     }
   ]
 }
