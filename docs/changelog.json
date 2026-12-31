@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.92.4",
+    "notes": [
+      "Espantalho: pernas de madeira mais curtas e um pouco mais fechadas"
+    ]
+  },
+  {
     "version": "0.92.3",
     "notes": [
       "Espantalho: as quatro pernas de madeira agora abrem para fora, com as pontas bem afastadas umas das outras"

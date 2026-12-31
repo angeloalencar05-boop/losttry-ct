@@ -303,7 +303,7 @@ body.title .hud,body.title #cross,body.title #modeTag,body.title #compass,body.t
     <button class="mc" id="tOpts">Opções…</button>
     <button class="mc" id="tHelp">Como jogar</button>
   </div>
-  <div class="tfoot"><span>Losttry CT · versão 0.92.3</span><span>Em desenvolvimento</span></div>
+  <div class="tfoot"><span>Losttry CT · versão 0.92.4</span><span>Em desenvolvimento</span></div>
 </div>
 
 <!-- ESCOLHER MUNDO -->
@@ -14274,14 +14274,14 @@ chestKind=function(x,y,z){return structLootAt(x,y,z)||_chestKindS(x,y,z)};
 // ---- Espantalho (o "inchado"): espantalho de abóbora com chapéu de palha, camisa xadrez remendada e braços abertos na trave ----
 //      de dia parado no meio da plantação; chega perto, chia e explode. A cara entalhada fica apagada e PISCA acesa quando ele vai explodir
 // mais baixo: embaixo da saia de palha, quatro pernas de madeira abertas (como um cavalete) que andam como as de um bicho
-mobType('inchado',{name:'Espantalho',art:'um',cat:'hostile',layer:'c',size:[.7,1.5],hp:20,speed:2.2,anim:'quad',sense:16,glowPx:true,
+mobType('inchado',{name:'Espantalho',art:'um',cat:'hostile',layer:'c',size:[.7,1.38],hp:20,speed:2.2,anim:'quad',sense:16,glowPx:true,
   attack:{dmg:0,cd:99,reach:1.2},
-  parts:[{k:'head',s:[9,8,9],piv:[0,17,0],off:[0,4,0]},{k:'hatB',s:[13,1,13],piv:[0,7.5,0],off:[0,0,0],parent:'head'},{k:'hatC',s:[7,3,7],piv:[0,8,0],off:[0,1.5,0],parent:'head'},
-    {k:'body',s:[8,7,4],piv:[0,17,0],off:[0,-3.5,0]},{k:'skirt',s:[9,3,5],piv:[0,10,0],off:[0,-1.5,0]},
-    {k:'bar',s:[20,2,2],piv:[0,15.5,0],off:[0,0,0]},
-    {k:'slvR',s:[5,4,4],piv:[5.5,15.5,0],off:[1,-.5,0]},{k:'slvL',s:[5,4,4],piv:[-5.5,15.5,0],off:[-1,-.5,0]},
-    {k:'hndR',s:[2,3,3],piv:[10.5,15,0],off:[0,0,0]},{k:'hndL',s:[2,3,3],piv:[-10.5,15,0],off:[0,0,0]},
-    ...quadLegs(2,11,3,1.8,8.5).map(q=>({...q,rot:[q.k.includes('F')?.45:-.45,0,q.k.endsWith('R')?.45:-.45]}))],   // pernas bem abertas, com as pontas longe umas das outras (mais compridas para chegar ao chão)
+  parts:[{k:'head',s:[9,8,9],piv:[0,15,0],off:[0,4,0]},{k:'hatB',s:[13,1,13],piv:[0,7.5,0],off:[0,0,0],parent:'head'},{k:'hatC',s:[7,3,7],piv:[0,8,0],off:[0,1.5,0],parent:'head'},
+    {k:'body',s:[8,7,4],piv:[0,15,0],off:[0,-3.5,0]},{k:'skirt',s:[9,3,5],piv:[0,8,0],off:[0,-1.5,0]},
+    {k:'bar',s:[20,2,2],piv:[0,13.5,0],off:[0,0,0]},
+    {k:'slvR',s:[5,4,4],piv:[5.5,13.5,0],off:[1,-.5,0]},{k:'slvL',s:[5,4,4],piv:[-5.5,13.5,0],off:[-1,-.5,0]},
+    {k:'hndR',s:[2,3,3],piv:[10.5,13,0],off:[0,0,0]},{k:'hndL',s:[2,3,3],piv:[-10.5,13,0],off:[0,0,0]},
+    ...quadLegs(2,7.2,3,1.8,6.6).map(q=>({...q,rot:[q.k.includes('F')?.28:-.28,0,q.k.endsWith('R')?.28:-.28]}))],   // pernas curtas, um pouco abertas
   paint(k,f,x,y,w,h,n){
     const pk=[222,122,30],rid=[184,92,22],straw=[226,196,110],strD=[190,154,80],shirt=[156,52,42],lines=[104,34,28];
     if(k==='head'){if(f==='F'){const eye=(y===2&&(x===2||x===6))||(y===3&&(x>=1&&x<=3||x>=5&&x<=7)),nose=y===4&&x===4,

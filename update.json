@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "0.92.4",
+      "date": "2026-12-31",
+      "notes": [
+        "Espantalho com pernas mais curtas e mais fechadas."
+      ],
+      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.92.4-jogo.zip",
+      "sha256": "95c99b36aaad688409573ca54110e644836057efc7573a96e65be26a2912c6b5",
+      "size": 878168
+    },
+    {
       "version": "0.92.3",
       "date": "2026-12-31",
       "notes": [
@@ -9,16 +19,6 @@
       "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.92.3-jogo.zip",
       "sha256": "9a92a81eac2715b903eaaf2419d6d4f3b36099ec55fa61b3b0023cd24327f2a9",
       "size": 878196
-    },
-    {
-      "version": "0.92.2",
-      "date": "2026-12-31",
-      "notes": [
-        "Espantalho com quatro pernas de madeira."
-      ],
-      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.92.2-jogo.zip",
-      "sha256": "e3426ccec8a31c28d1b581581e16f1215192999fdefdbd6afcaafdbaae6a57dc",
-      "size": 878165
     }
   ]
 }
