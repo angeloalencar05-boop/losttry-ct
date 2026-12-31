@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.87.1",
+    "notes": [
+      "Novo modo secreto: Comando de Sobrevivência — clique três vezes em Sobrevivência ao criar um mundo. É o Sobrevivência (vida, fome, coletar blocos) com todos os comandos e as regras do mundo"
+    ]
+  },
+  {
     "version": "0.87",
     "notes": [
       "Mobs regionais (leva 1): cada região tem um bicho manso e um bravo, inventados para o Losttry",

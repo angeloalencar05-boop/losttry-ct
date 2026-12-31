@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "0.87.1",
+      "date": "2026-12-31",
+      "notes": [
+        "Novo modo secreto: Comando de Sobrevivência (três cliques em Sobrevivência ao criar um mundo)."
+      ],
+      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.87.1-jogo.zip",
+      "sha256": "79c3d51f0e9f512204105cf1279013902e0244e8a8b6c36d4ddca4603e2b280d",
+      "size": 859320
+    },
+    {
       "version": "0.87",
       "date": "2026-12-31",
       "notes": [
@@ -11,16 +21,6 @@
       "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.87-jogo.zip",
       "sha256": "f8884305f5bcd7493a88a4929284c289a44b4edf1291d65b4949c4945db5b872",
       "size": 859041
-    },
-    {
-      "version": "0.86.3",
-      "date": "2026-12-31",
-      "notes": [
-        "O casco de tartaruga (escafandro) agora deixa você respirar debaixo d'água; gasta durabilidade enquanto você está submerso."
-      ],
-      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.86.3-jogo.zip",
-      "sha256": "59cda413ae70c0620e37cd65462e22a599613f48eb6a57252fd10aa9759eb71b",
-      "size": 848499
     }
   ]
 }
