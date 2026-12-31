@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "0.91.2",
+      "date": "2026-12-31",
+      "notes": [
+        "Pia com torneira nova e cuba com água."
+      ],
+      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.91.2-jogo.zip",
+      "sha256": "b5141b7db6c6387c3de995857c77aa51c58f897aa017660bf7c6266cc9b1b9b0",
+      "size": 877166
+    },
+    {
       "version": "0.91.1",
       "date": "2026-12-31",
       "notes": [
@@ -9,16 +19,6 @@
       "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.91.1-jogo.zip",
       "sha256": "f12456def0d84e4eaac05bd63ede986cb48590312f9ce13f8470bc48349be1b9",
       "size": 877175
-    },
-    {
-      "version": "0.91",
-      "date": "2026-12-31",
-      "notes": [
-        "Móveis funcionais (leva 1): marcenaria, cadeira, sofá, mesa, armário, cômoda, fogão, pia, abajur, cortina e lixeira."
-      ],
-      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.91-jogo.zip",
-      "sha256": "73b7592de35f44e8f14f858b49357dab42f38ed783ed4dfea9d83865a5a5f0d8",
-      "size": 876773
     }
   ]
 }

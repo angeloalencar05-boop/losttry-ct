@@ -303,7 +303,7 @@ body.title .hud,body.title #cross,body.title #modeTag,body.title #compass,body.t
     <button class="mc" id="tOpts">Opções…</button>
     <button class="mc" id="tHelp">Como jogar</button>
   </div>
-  <div class="tfoot"><span>Losttry CT · versão 0.91.1</span><span>Em desenvolvimento</span></div>
+  <div class="tfoot"><span>Losttry CT · versão 0.91.2</span><span>Em desenvolvimento</span></div>
 </div>
 
 <!-- ESCOLHER MUNDO -->
@@ -2107,8 +2107,9 @@ const MV_STOVE_L=(on)=>[[1,0,1,15,13,15,MV.E],[3,2,.5,13,9,1,MV.B],[4,10,.2,12,1
   ...[[3,3],[9,3],[3,8.5],[9,8.5]].map(([x,z])=>[x,13,z,x+4,13.6,z+4,on?MV.BO:MV.B])];
 const MV_STOVE=famMv('mv_stove','Fogão','mv_white',MV_STOVE_L(false)),MV_STOVE_LIT=famMv('mv_stove_lit','Fogão aceso','mv_white',MV_STOVE_L(true),{light:10,hidden:true});
 for(let f=0;f<4;f++){BASE[MV_STOVE_LIT[f]]=MV_STOVE[0];IS_FURN[MV_STOVE[f]]=IS_FURN[MV_STOVE_LIT[f]]=2;FURN_LIT[MV_STOVE[f]]=FURN_LIT[MV_STOVE_LIT[f]]=MV_STOVE_LIT[f];FURN_OFF[MV_STOVE[f]]=FURN_OFF[MV_STOVE_LIT[f]]=MV_STOVE[f]}
-const MV_SINK=famMv('mv_sink','Pia','mv_white',[[1,0,1,15,12,15,MV.W],[2,1,.6,7.8,11,1.2,MV.D],[8.2,1,.6,14,11,1.2,MV.D],[0,12,0,16,13,3,MV.E],[0,12,13,16,13,16,MV.E],[0,12,3,3,13,13,MV.E],[13,12,3,16,13,13,MV.E],
-  [3,10,3,13,11,13,MV.M],[3,11,3,13,11.6,13,MV.A],[7,13,13.5,9,16,14.5,MV.M],[7,15,10.5,9,16,13.5,MV.M]]);
+const MV_SINK=famMv('mv_sink','Pia','mv_white',[[1,0,1,15,10,15,MV.W],[2,1,.6,7.8,9,1.2,MV.D],[8.2,1,.6,14,9,1.2,MV.D],[0,10,0,16,13,3,MV.E],[0,10,13,16,13,16,MV.E],[0,10,3,3,13,13,MV.E],[13,10,3,16,13,13,MV.E],
+  [3,10,3,13,10.6,13,MV.M],[3,10.6,3,13,11.4,13,MV.A],[6.5,13,13,9.5,13.6,15,MV.M],[7.4,13.6,13.4,8.6,15.6,14.6,MV.M],[7.4,14.6,9.4,8.6,15.6,13.4,MV.M],[7.5,13.7,9.4,8.5,14.6,10.4,MV.M],
+  [4.6,13,13.4,6.2,14.2,14.6,MV.D],[9.8,13,13.4,11.4,14.2,14.6,MV.D]]);
 const MV_LAMP_L=(on)=>[[5,0,5,11,1,11,MV.M],[7.5,1,7.5,8.5,9,8.5,MV.M],[4,9,4,12,15,12,on?MV.SO:MV.S]];
 const MV_LAMP=vdef('mv_lamp','Abajur','mv_shade',{solid:false,opaque:false,shape:'model'},null),MV_LAMP_ON=vdef('mv_lamp_on','Abajur aceso','mv_shade_on',{solid:false,opaque:false,shape:'model',light:14,hidden:true},null);
 MODEL[MV_LAMP]=MV_LAMP_L(false);MODEL[MV_LAMP_ON]=MV_LAMP_L(true);BASE[MV_LAMP_ON]=MV_LAMP;
