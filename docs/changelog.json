@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.92.2",
+    "notes": [
+      "Espantalho com quatro pernas de madeira abertas (como um cavalete), com a corda amarrada em cima, embaixo da saia de palha"
+    ]
+  },
+  {
     "version": "0.92.1",
     "notes": [
       "Espantalho mais baixo: em vez de pernas, um poste de madeira com a corda amarrada e uma saia de palha. Agora ele anda pulando no poste"
