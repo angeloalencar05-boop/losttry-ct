@@ -303,7 +303,7 @@ body.title .hud,body.title #cross,body.title #modeTag,body.title #compass,body.t
     <button class="mc" id="tOpts">Opções…</button>
     <button class="mc" id="tHelp">Como jogar</button>
   </div>
-  <div class="tfoot"><span>Losttry CT · versão 0.89</span><span>Em desenvolvimento</span></div>
+  <div class="tfoot"><span>Losttry CT · versão 0.89.1</span><span>Em desenvolvimento</span></div>
 </div>
 
 <!-- ESCOLHER MUNDO -->
@@ -10651,7 +10651,7 @@ function updateMobs(dt){
     // a mais de 128 blocos somem na hora; a mais de 32, depois de 30 s longe de você,
     // cada um tem 1 chance em 800 por tique (≈ 2,5% por segundo) de sumir. Perto de você (até 32), nunca.
     for(let i=mobs.length-1;i>=0;i--){const m=mobs[i];if(m.dead>1.1){if(m.dead<90)deathPuff(m.p.x,m.p.y,m.p.z,Math.max(.3,m.t.size[0]*.6),Math.round(10+m.t.size[0]*m.t.size[1]*8));removeMob(i);continue}   /* morreu: some numa fumacinha (quem só sumiu, com dead=99+, não) */
-      if(m.hs&&(m.hs.tame||m.hs.pet))continue;if(m.t.cat!=='hostile'&&!m.t.aquatic)continue;   // domados nunca somem; mansos ficam (guardados com o chunk) · peixes e lulas também somem longe (o mar se repovoa)
+      if(m.hs&&(m.hs.tame||m.hs.pet||m.hs.s)||m.remote)continue;   // domados (cavalos, montarias, mascotes) nunca somem · os outros somem longe e nascem de novo perto de você (assim o mundo não enche de bichos)
       const d=Math.hypot(m.p.x-pos.x,m.p.y-pos.y,m.p.z-pos.z);
       if(d>32)m.farT=(m.farT||0)+dt;else m.farT=0;
       if(d>128||(m.farT>30&&Math.random()<1-Math.pow(1-1/800,20*dt)))removeMob(i)}
@@ -16222,7 +16222,8 @@ let mpMobAll=0,mpItemAll=0,mpMobSet=new Set(),mpItemSet=new Set();
 const mpDiff=(a,b)=>!b||a[1]!==b[1]||Math.abs(a[2]-b[2])>.03||Math.abs(a[3]-b[3])>.03||Math.abs(a[4]-b[4])>.03||a.slice(5).some((v,k)=>k<2?Math.abs(v-b[5+k])>.06:v!==b[5+k]);
 function mpHostShare(){if(!mpHost||!MPP.size||!mpRoom)return;const slow=mpKind==='claude'?2:1,emit=mpRoom.emitFast||mpRoom.emit;
   try{mpMobT+=50;if(mpMobT>=100*slow){mpMobT=0;mpMobAll+=100*slow;const full=mpMobAll>=1000;if(full)mpMobAll=0;const L=[],now=new Set();
-    for(const m of mobs){if(m.remote||!mpNear(m.p.x,m.p.z,88))continue;if(!m.nid){m.nid=mpNid++}now.add(m.nid);
+    let top=null;if(full&&mobs.length>110){const pl=[[pos.x,pos.z],...[...MPP.values()].filter(R=>R.p).map(R=>[R.p[0],R.p[2]])],dd=m=>Math.min(...pl.map(([x,z])=>(m.p.x-x)**2+(m.p.z-z)**2));top=new Set(mobs.filter(m=>!m.remote).sort((a,b)=>dd(a)-dd(b)).slice(0,110))}   // a lista completa (1 vez por segundo) leva só os 110 mais perto; os outros continuam vivos lá e vão nas atualizações normais
+    for(const m of mobs){if(m.remote||!mpNear(m.p.x,m.p.z,88))continue;if(!m.nid){m.nid=mpNid++}now.add(m.nid);if(top&&!top.has(m)&&m.mpSent&&!mpDiff([m.nid,m.t.key,+m.p.x.toFixed(2),+m.p.y.toFixed(2),+m.p.z.toFixed(2),+(+m.yaw||0).toFixed(2),+(+m.body||0).toFixed(2),Math.ceil(m.hp)||0,(m.dead?1:0)|(m.hurtT>0?2:0)|(m.fire>0?4:0)|(m.held?8:0)|(m.hs?.tame?16:0)|(m.hs?.s?32:0),m.eq?m.eq.h|0:0,m.eq?m.eq.o|0:0],m.mpSent))continue;
       const f=(m.dead?1:0)|(m.hurtT>0?2:0)|(m.fire>0?4:0)|(m.held?8:0)|(m.hs?.tame?16:0)|(m.hs?.s?32:0);
       if(!Number.isFinite(m.p.x+m.p.y+m.p.z))continue;   // (um bicho com posição quebrada não pode travar o envio de todo o resto)
       const e=[m.nid,m.t.key,+m.p.x.toFixed(2),+m.p.y.toFixed(2),+m.p.z.toFixed(2),+(+m.yaw||0).toFixed(2),+(+m.body||0).toFixed(2),Math.ceil(m.hp)||0,f,m.eq?m.eq.h|0:0,m.eq?m.eq.o|0:0];

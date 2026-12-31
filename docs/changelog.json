@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.89.1",
+    "notes": [
+      "Multijogador mais leve: os bichos não domados voltam a sumir quando ficam longe (na 0.89 eles se acumulavam e o anfitrião mandava todos para os amigos). Domados, montarias e mascotes continuam guardados",
+      "A lista completa de bichos que o anfitrião manda a cada segundo agora leva só os 110 mais perto dos jogadores"
+    ]
+  },
+  {
     "version": "0.89",
     "notes": [
       "Panda no bambuzal (às vezes na selva): manso, mas dá um tapa se você bater; solta bambu e às vezes pele de urso",
