@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.86.2",
+    "notes": [
+      "O rubi na mão ficou menor na terceira pessoa (em você, nos outros jogadores e nos NPCs)"
+    ]
+  },
+  {
     "version": "0.86.1",
     "notes": [
       "Novo ícone do rubi: pedra oitavada lapidada",

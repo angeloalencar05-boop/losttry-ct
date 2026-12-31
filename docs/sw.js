@@ -1,6 +1,6 @@
 // Guarda o launcher e o jogo no celular (abre sem internet). Cada versão nova muda este arquivo:
 // o celular baixa tudo de novo por trás e o launcher pergunta se pode reiniciar.
-const VERSAO='0.86.1-1798736705',CACHE='losttry-'+VERSAO;
+const VERSAO='0.86.2-1798737611',CACHE='losttry-'+VERSAO;
 const ARQUIVOS=["./","index.html","launcher.css","launcher.js","font.css","logo.png","bg.jpg","dirt.png","icon-192.png","icon-512.png","manifest.webmanifest","changelog.json","jogo/index.html","jogo/three.min.js"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ARQUIVOS)))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(L=>Promise.all(L.filter(k=>k.startsWith('losttry-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

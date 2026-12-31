@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "0.86.2",
+      "date": "2026-12-31",
+      "notes": [
+        "O rubi na mão ficou menor na terceira pessoa."
+      ],
+      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.86.2-jogo.zip",
+      "sha256": "6d6c2cdc2fe9865c1b378ff7e0a5f2df60bbd635321b73c0f866071bd174107d",
+      "size": 848238
+    },
+    {
       "version": "0.86.1",
       "date": "2026-12-31",
       "notes": [
@@ -10,18 +20,6 @@
       "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.86.1-jogo.zip",
       "sha256": "657180aa4a596484a358ecab22b6867c6bd2024e1e73661a59e8e770ed92fe4c",
       "size": 848222
-    },
-    {
-      "version": "0.86",
-      "date": "2026-12-31",
-      "notes": [
-        "Novo minério de rubi: raríssimo, no fundo da superfície e na crosta do mundo oco (precisa de picareta de cristal).",
-        "Equipamento de rubi: armadura e ferramentas um pouco mais fortes que as de cristal.",
-        "O Rei Ossudo agora solta de 2 a 4 rubis."
-      ],
-      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.86-jogo.zip",
-      "sha256": "bd3f2c8fbdd6f922cf56c3fece1efa4d81443cf518e7599a15cb8f17c2408da4",
-      "size": 847711
     }
   ]
 }

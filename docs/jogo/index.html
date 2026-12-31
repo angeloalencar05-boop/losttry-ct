@@ -303,7 +303,7 @@ body.title .hud,body.title #cross,body.title #modeTag,body.title #compass,body.t
     <button class="mc" id="tOpts">Opções…</button>
     <button class="mc" id="tHelp">Como jogar</button>
   </div>
-  <div class="tfoot"><span>Losttry CT · versão 0.86.1</span><span>Em desenvolvimento</span></div>
+  <div class="tfoot"><span>Losttry CT · versão 0.86.2</span><span>Em desenvolvimento</span></div>
 </div>
 
 <!-- ESCOLHER MUNDO -->
@@ -10859,7 +10859,7 @@ function heldFor(id,fp){
     h.position.copy(ROD_TIP_L);m.add(h);g.add(m);g.userData.mesh=m;g.userData.hang=h;g.userData.tile=-1;return{g,flat:true}}
   const B=BLOCKS[id],fi=!!FAM[id]?.flatItem,flat=!!(B.item||B.cross||fi||B.shape==='torch'),g=new THREE.Group();
   const geo=!flat?cubeGeo(id):id===SHIELD?shieldGeo():TOOLS[id]?toolGeo(id):id===BOW?tileRelief(B.t[0],()=>1.6,'bow'):extrudedGeo(fi&&ICON_T[id]>=0?ICON_T[id]:B.t[1]);
-  const m=new THREE.Mesh(geo,id===SHIELD?shieldMat:heldMat),s=flat?(id===SHIELD?(fp?.8:.7):id===BOW?(fp?.88:1):id===ARROW?(fp?.8:.8):(fp?.52:.6)):(fp?.95:1);
+  const m=new THREE.Mesh(geo,id===SHIELD?shieldMat:heldMat),s=flat?(id===SHIELD?(fp?.8:.7):id===BOW?(fp?.88:1):id===ARROW?(fp?.8:.8):(fp?.52:id===RUBY?.36:.6)):(fp?.95:1);   // rubi: menor na 3ª pessoa (o desenho dele ocupa quase o quadro todo)
   g.userData.mesh=m;g.userData.tile=-1;
   m.scale.setScalar(s);const gp=gripOf(id);m.position.set(-gp[0]*s,-gp[1]*s,0);g.add(m);
   return{g,flat};
