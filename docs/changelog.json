@@ -1,5 +1,12 @@
 [
  {
+  "version": "0.84.2",
+  "notes": [
+   "Geodo de cristal ultra raro: mais ou menos 1 a cada 640 chunks (antes era 1 a cada 20)",
+   "Os cristais do geodo (aglomerados, brotos, cristal brotante e cristal bruto) só saem com picareta de ferro pra cima — ferro, cristal, escama celeste ou Leviatã"
+  ]
+ },
+ {
   "version": "0.84.1",
   "notes": [
    "Besouro pálido no Jardim pálido: casco cor de osso com a emenda escura, chifrinho e olhos laranja que brilham no escuro; se você bater ele morde; solta fio e farinha de osso",

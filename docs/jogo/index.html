@@ -303,7 +303,7 @@ body.title .hud,body.title #cross,body.title #modeTag,body.title #compass,body.t
     <button class="mc" id="tOpts">Opções…</button>
     <button class="mc" id="tHelp">Como jogar</button>
   </div>
-  <div class="tfoot"><span>Losttry CT · versão 0.84.1</span><span>Em desenvolvimento</span></div>
+  <div class="tfoot"><span>Losttry CT · versão 0.84.2</span><span>Em desenvolvimento</span></div>
 </div>
 
 <!-- ESCOLHER MUNDO -->
@@ -2105,7 +2105,7 @@ hard([OBSIDIAN],50,'pick',3);
 hard([MOSS,GLOW_MOSS,ASH],.5,'shovel');hard([CALCITE],.75,'pick',0);hard([DRIPSTONE],1.5,'pick',0);hard([BONE_BLOCK],2,'pick',0);
 hard([AMBER,AMBER_FOSSIL],.8,'pick');hard([ARAUCARIA_LOG],2,'axe');hard([ARAUCARIA_LEAVES],.2,'sword');hard([GLOW_CAP],.2,'axe');
 hard([GIANT_FERN,HORSETAIL,GLOW_SHROOM,GLOW_VINE,ARAUCARIA_SAPLING],0);hard([CRYSTAL_CLUSTER],1.5,'pick',0);
-hard([RAW_CRYSTAL],1.5,'pick',1);hard([FOSSIL],2,'pick',0);
+hard([RAW_CRYSTAL],1.5,'pick',2);hard([FOSSIL],2,'pick',0);
 hard([CLOUD],.3);hard([SKY_STONE],1.5,'pick',0);hard([SKY_GRASS,STAR_GRASS,GOLDEN_GRASS],.6,'shovel');hard([STAR_LOG],2,'axe');
 hard([STAR_LEAVES,CLOUD_LEAVES,GOLDEN_LEAVES],.2,'sword');hard([AURORA_CRYSTAL],1.5,'pick',0);hard([BEANSTALK],.5,'axe');
 hard([ICE,PACKED_ICE],.5,'pick');hard([GLASS,GLOWSTONE],.3);hard([LANTERN],.5,'pick');
@@ -3518,7 +3518,7 @@ function underground(pb,cx,cz,P,cols){
     for(let y=S0+1;y<=S0+8;y++){const i=P(x,y,z);if(pb[i]!==AIR)continue;const dn=pb[P(x,y-1,z)];if(dn===AIR)break;pb[i]=LAVA}}
   // geodos: casca de basalto, calcita e cristal; oco por dentro, com aglomerados no chão
   for(let gz=cz-1;gz<=cz+1;gz++)for(let gx=cx-1;gx<=cx+1;gx++){
-    if(hash2(gx,gz,1311)>.05)continue;
+    if(hash2(gx,gz,1311)>.0018)continue;   // geodo de cristal: ultra raro (mais ou menos 1 a cada 550 chunks)
     const r=4.2+hash2(gx,gz,1312)*2.6,wx=gx*CS+3+hash2(gx,gz,1313)*10,wz=gz*CS+3+hash2(gx,gz,1314)*10;
     const top=terrain(Math.floor(wx),Math.floor(wz)).h,wy=S0+8+Math.floor(hash2(gx,gz,1315)*Math.max(1,Math.min(34,top-22)));
     if(wy+r>S0+top-4)continue;
@@ -4705,6 +4705,7 @@ RECIPES.push({shape:['L L','WLW','WWW'],key:{L:LEATHER,W:WOOL},out:[FUR_COAT,1]}
 for(const[id,[x,z]]of LOG_AX){for(const v of[x,z]){HARD[v]=HARD[id];TOOL_FOR[v]=TOOL_FOR[id];NEED[v]=NEED[id];FUEL[v]=FUEL[id];TAGS['#log'].add(v)}}
 for(const W of WOODS){const a=LOG_AX.get(W.log),b=LOG_AX.get(W.slog);if(a&&b){W.strip.set(a[0],b[0]);W.strip.set(a[1],b[1]);for(const v of[...a,...b])WOOD_OF.set(v,W)}}
 prepRecipes();   // as receitas que entraram depois da primeira preparação (palmeira, banana, casaco, escamas, madeiras) também precisam do preparo
+hard([CRYSTAL_CLUSTER,CLUSTER_D,BUDDING,...BUDS,...BUDS_D],1.5,'pick',2);   // geodo de cristal: só picareta de ferro pra cima tira os cristais
 
 </script>
 <script src="three.min.js"></script>

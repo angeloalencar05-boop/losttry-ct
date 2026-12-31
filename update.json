@@ -1,6 +1,17 @@
 {
  "versions": [
   {
+   "version": "0.84.2",
+   "date": "2026-12-31",
+   "notes": [
+    "Geodo de cristal ultra raro: mais ou menos 1 a cada 640 chunks (antes era 1 a cada 20)",
+    "Os cristais do geodo (aglomerados, brotos, cristal brotante e cristal bruto) só saem com picareta de ferro pra cima — ferro, cristal, escama celeste ou Leviatã"
+   ],
+   "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.84.2-jogo.zip",
+   "sha256": "468629b2295563b2b8596072d1fd26a3ebb3f5b4244254559e42f1787985f4a5",
+   "size": 844009
+  },
+  {
    "version": "0.84.1",
    "date": "2026-12-31",
    "notes": [
@@ -12,21 +23,6 @@
    "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.84.1-jogo.zip",
    "sha256": "423abb9bcd1aaef9b433e828a5a560871179169ff941e8ddab0810a0aeff5a3f",
    "size": 844159
-  },
-  {
-   "version": "0.84",
-   "date": "2026-12-31",
-   "notes": [
-    "Multijogador: o mundo do amigo agora fica igual ao do anfitrião — a cópia que fica no seu computador guardava mudanças antigas que apareciam por cima; agora blocos, baús, bichos e itens vêm sempre do anfitrião (o seu inventário continua seu)",
-    "Estruturas novas na superfície: Torre de vigia em ruínas (florestas e campos) e Farol listrado na praia, com a casa do faroleiro embaixo da escada",
-    "Embaixo da terra: Masmorras de pedra com musgo e teias, e Minas abandonadas com corredores escorados de madeira",
-    "No mar: Navios naufragados e Ruínas submersas de tijolo e prismarinho, com baús",
-    "No céu: Templo das Nuvens nas ilhas; no mundo oco: Fortaleza de basalto com 4 torres e a torre de comando",
-    "Modo Comando: /localizar também acha estruturas (farol, masmorra, mina, navio, ruínas, templo, fortaleza…)"
-   ],
-   "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.84-jogo.zip",
-   "sha256": "2c51b4db7e65912e894d63609fe69d875fe82716fa982e569291843f894bdef7",
-   "size": 840745
   }
  ]
 }
