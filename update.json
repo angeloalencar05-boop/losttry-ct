@@ -1,6 +1,21 @@
 {
  "versions": [
   {
+   "version": "0.84",
+   "date": "2026-12-31",
+   "notes": [
+    "Multijogador: o mundo do amigo agora fica igual ao do anfitrião — a cópia que fica no seu computador guardava mudanças antigas que apareciam por cima; agora blocos, baús, bichos e itens vêm sempre do anfitrião (o seu inventário continua seu)",
+    "Estruturas novas na superfície: Torre de vigia em ruínas (florestas e campos) e Farol listrado na praia, com a casa do faroleiro embaixo da escada",
+    "Embaixo da terra: Masmorras de pedra com musgo e teias, e Minas abandonadas com corredores escorados de madeira",
+    "No mar: Navios naufragados e Ruínas submersas de tijolo e prismarinho, com baús",
+    "No céu: Templo das Nuvens nas ilhas; no mundo oco: Fortaleza de basalto com 4 torres e a torre de comando",
+    "Modo Comando: /localizar também acha estruturas (farol, masmorra, mina, navio, ruínas, templo, fortaleza…)"
+   ],
+   "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.84-jogo.zip",
+   "sha256": "2c51b4db7e65912e894d63609fe69d875fe82716fa982e569291843f894bdef7",
+   "size": 840745
+  },
+  {
    "version": "0.83.6",
    "date": "2026-12-31",
    "notes": [
@@ -9,19 +24,6 @@
    "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.83.6-jogo.zip",
    "sha256": "ec1f0d8985e742c1fb46442e13ec8eed4771d66c5b5e75f86b07524601be6f78",
    "size": 836603
-  },
-  {
-   "version": "0.83.5",
-   "date": "2026-12-31",
-   "notes": [
-    "Chat (T ou /) funciona em qualquer mundo, também jogando sozinho",
-    "Tab abre a lista de jogadores e o chat de voz em qualquer mundo; sozinho ela avisa que a voz liga quando alguém entra no seu mundo (Pausa → Abrir pela internet/LAN)",
-    "No celular, os botões Chat e Voz aparecem sempre",
-    "Botão de silenciar cada jogador aparece para todos na lista"
-   ],
-   "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.83.5-jogo.zip",
-   "sha256": "bad74ff95c6a2bfc9bbd201942c47585047c01e26bea640439e6f1da5b1c32ad",
-   "size": 836402
   }
  ]
 }

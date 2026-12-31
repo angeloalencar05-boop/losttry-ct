@@ -1,5 +1,16 @@
 [
  {
+  "version": "0.84",
+  "notes": [
+   "Multijogador: o mundo do amigo agora fica igual ao do anfitrião — a cópia que fica no seu computador guardava mudanças antigas que apareciam por cima; agora blocos, baús, bichos e itens vêm sempre do anfitrião (o seu inventário continua seu)",
+   "Estruturas novas na superfície: Torre de vigia em ruínas (florestas e campos) e Farol listrado na praia, com a casa do faroleiro embaixo da escada",
+   "Embaixo da terra: Masmorras de pedra com musgo e teias, e Minas abandonadas com corredores escorados de madeira",
+   "No mar: Navios naufragados e Ruínas submersas de tijolo e prismarinho, com baús",
+   "No céu: Templo das Nuvens nas ilhas; no mundo oco: Fortaleza de basalto com 4 torres e a torre de comando",
+   "Modo Comando: /localizar também acha estruturas (farol, masmorra, mina, navio, ruínas, templo, fortaleza…)"
+  ]
+ },
+ {
   "version": "0.83.6",
   "notes": [
    "Multijogador: quando o anfitrião sai (ou a ligação com ele cai), quem estava no mundo dele volta para o menu com um aviso, em vez de ficar sozinho numa sala vazia sem chat e sem voz"

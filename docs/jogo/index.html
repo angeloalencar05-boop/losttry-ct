@@ -303,7 +303,7 @@ body.title .hud,body.title #cross,body.title #modeTag,body.title #compass,body.t
     <button class="mc" id="tOpts">Opções…</button>
     <button class="mc" id="tHelp">Como jogar</button>
   </div>
-  <div class="tfoot"><span>Losttry CT · versão 0.83.6</span><span>Em desenvolvimento</span></div>
+  <div class="tfoot"><span>Losttry CT · versão 0.84</span><span>Em desenvolvimento</span></div>
 </div>
 
 <!-- ESCOLHER MUNDO -->
@@ -3912,6 +3912,80 @@ function stCitadel(){const V=[],put=(x,y,z,b)=>V.push([x,y,z,b]),N=29,C=14;
   for(let k=0;k<8;k+=2){const a=k/8*Math.PI*2,b=(k+1)/8*Math.PI*2;for(let t=0;t<=1;t+=.1){const x=Math.round(C+Math.cos(a+(b-a)*t)*11),z=Math.round(C+Math.sin(a+(b-a)*t)*11);put(x,10,z,CALCITE)}}
   put(C,2,C,AIR);return{V,meta:{altar:[C,1,C],boss:'golem_tempestade'}}}
 // tipo: grade, chance, biomas, molde, tipo de baú
+// =====================================================================
+// ESTRUTURAS NOVAS — superfície, subterrâneo, mar e mundo oco/céu (todas vêm da semente: todo mundo vê igual)
+// =====================================================================
+// Torre de vigia em ruínas: pedra com musgo, topo quebrado, escada de mão por dentro e um baú lá em cima
+function stWatch(){const V=[],put=(x,y,z,b)=>V.push([x,y,z,b]),H=13;
+  for(let y=0;y<=H;y++)for(let x=0;x<7;x++)for(let z=0;z<7;z++){const wall=x===0||x===6||z===0||z===6,cor=(x===0||x===6)&&(z===0||z===6);
+    const broken=y>8&&hash2(x*7+z,y,91)<(y-8)*.18;if(y===0){put(x,0,z,COBBLE);continue}
+    if(wall&&!broken){const m=hash2(x,y*13+z,93)<.38;put(x,y,z,cor?STONE_BRICKS:m?MOSSY_COBBLE:COBBLE)}else if(!wall)put(x,y,z,AIR)}
+  for(let y=1;y<=4;y++)put(3,y,0,AIR);                                                                      // porta
+  for(let y=1;y<=9;y++)put(3,y,5,LADDER+2);for(const y of[5,9])for(let x=1;x<6;x++)for(let z=1;z<6;z++)if(!(x===3&&z===5))put(x,y,z,PLANKS);
+  for(const[x,z]of[[1,2],[5,2]])put(x,10,z,AIR);put(1,10,1,CHEST);put(5,6,1,BARREL[1]);put(2,6,4,LANTERN);put(4,10,4,TORCH);
+  for(let x=0;x<7;x++)for(let z=0;z<7;z++)if(hash2(x,z,95)<.25)put(x,1,z===0?0:z,x>0&&x<6&&z>0&&z<6?COBWEB:COBBLE);
+  return{V,meta:{}}}
+// Farol: torre listrada de branco e vermelho na praia, com a luz no alto e uma casinha do faroleiro
+function stLighthouse(){const V=[],put=(x,y,z,b)=>V.push([x,y,z,b]),C=3,R=3.2,H=18,WH=WOOL_C[0],RD=WOOL_C[14];
+  for(let x=0;x<7;x++)for(let z=0;z<7;z++){const d=Math.hypot(x-C,z-C);if(d>R)continue;put(x,0,z,STONE_BRICKS);
+    for(let y=1;y<=H;y++){if(d>R-1.1)put(x,y,z,y%6<3?RD:WH);else put(x,y,z,AIR)}}
+  for(let y=1;y<=H-1;y++)put(C,y,C+2,LADDER+2);for(let y=1;y<=3;y++)put(C,y,0,AIR);
+  for(let x=0;x<7;x++)for(let z=0;z<7;z++){if(Math.hypot(x-C,z-C)<=R+.4)put(x,H+1,z,STONE_BRICKS)}
+  for(let x=1;x<6;x++)for(let z=1;z<6;z++){const e=x===1||x===5||z===1||z===5;put(x,H+2,z,e?GLASS:AIR);put(x,H+3,z,e?GLASS:AIR)}
+  put(C,H+2,C,SEA_LANTERN);put(C,H+3,C,SEA_LANTERN);for(let x=1;x<6;x++)for(let z=1;z<6;z++)put(x,H+4,z,RD);put(C,H+5,C,RD);
+  put(C+1,1,C-1,CHEST);put(C-1,1,C-1,BARREL[1]);put(C-1,1,C+1,LANTERN);   // embaixo da escada: o baú do faroleiro
+  return{V,meta:{}}}
+// Masmorra (embaixo da terra): sala de pedra com musgo, teias, baús e uma passagem que some no escuro
+function stDungeon(){const V=[],put=(x,y,z,b)=>V.push([x,y,z,b]),W=11,D=9,H=5;
+  for(let x=0;x<W;x++)for(let z=0;z<D;z++)for(let y=0;y<=H;y++){const e=x===0||x===W-1||z===0||z===D-1||y===0||y===H;
+    put(x,y,z,e?(hash2(x+y*3,z,97)<.45?MOSSY_COBBLE:COBBLE):AIR)}
+  for(let x=1;x<W-1;x++)for(let z=1;z<D-1;z++)if(hash2(x,z,98)<.12)put(x,H-1,z,COBWEB);
+  put(1,1,1,CHEST);put(W-2,1,D-2,CHEST);put(5,1,4,LANTERN);put(1,1,D-2,BARREL[1]);for(const[x,z]of[[3,2],[7,6],[8,2]])put(x,1,z,COBWEB);
+  for(let z=D-1;z<D+6;z++)for(let y=1;y<=3;y++){put(5,y,z,AIR);put(4,y,z,y===3?COBBLE:z===D-1?COBBLE:MOSSY_COBBLE);put(6,y,z,y===3?COBBLE:COBBLE)}   // corredor
+  for(let z=D-1;z<D+6;z++){put(5,0,z,COBBLE);put(5,4,z,COBBLE)}
+  return{V,meta:{}}}
+// Mina abandonada: corredores em cruz escorados com madeira, tochas velhas, teias e baús nos cantos
+function stMine(){const V=[],put=(x,y,z,b)=>V.push([x,y,z,b]),L=29,M=14;
+  const hall=(ax,az,bx,bz)=>{for(let x=ax;x<=bx;x++)for(let z=az;z<=bz;z++){put(x,0,z,PLANKS);for(let y=1;y<=3;y++)put(x,y,z,AIR)}};
+  hall(0,M-1,L-1,M+1);hall(M-1,0,M+1,L-1);hall(M-3,M-3,M+3,M+3);                               // cruz e salão do meio
+  for(let k=2;k<L;k+=4){for(const[x,z,ax]of[[k,M,'x'],[M,k,'z']]){if(Math.abs(k-M)<4)continue;const a=ax==='x';
+      for(let y=1;y<=2;y++){put(a?x:M-1,y,a?M-1:z,W_OAK.fence);put(a?x:M+1,y,a?M+1:z,W_OAK.fence)}for(let w=-1;w<=1;w++)put(a?x:M+w,3,a?M+w:z,PLANKS)}}
+  for(const[x,z]of[[4,M],[L-5,M],[M,4],[M,L-5],[M,M]])put(x,1,z+(x===M&&z===M?0:0),TORCH);
+  for(let i=0;i<L;i+=3)for(const[x,z]of[[i,M+1],[M-1,i]])if(hash2(x,z,99)<.3)put(x,3,z,COBWEB);
+  put(M-3,1,M-3,CHEST);put(M+3,1,M+3,CHEST);put(0,1,M,BARREL[1]);put(M+3,1,M-3,CRAFTING_TABLE);
+  return{V,meta:{}}}
+// Navio naufragado: casco de madeira tombado no fundo do mar, mastro quebrado e o baú do capitão
+function stShip(){const V=[],put=(x,y,z,b)=>V.push([x,y,z,b]),L=17,Wd=6;
+  for(let z=0;z<L;z++){const t=z/(L-1),half=Math.max(1,Math.round((Wd/2)*Math.sin(Math.PI*Math.min(1,t*1.15))));const x0=3-half,x1=2+half;
+    for(let x=x0;x<=x1+1;x++){put(x,0,z,PLANKS);for(let y=1;y<=4;y++){const side=x===x0||x===x1+1;if(side&&!(hash2(x,z*5+y,101)<.2))put(x,y,z,y===4?OAK_LOG:PLANKS);else if(!side)put(x,y,z,AIR)}}
+    if(z>2&&z<L-2&&z%4!==0)for(let x=x0+1;x<=x1;x++)put(x,4,z,PLANKS)}
+  for(let y=5;y<=10;y++)put(3,y,8,OAK_LOG);for(let x=1;x<=5;x++)put(x,9,8,OAK_LOG);           // mastro com a verga
+  put(3,1,13,CHEST);put(2,1,3,CHEST);put(4,1,5,BARREL[1]);put(3,3,13,LANTERN);
+  return{V,meta:{}}}
+// Ruínas submersas: colunas e arcos de tijolo com prismarinho, um pátio com lanterna do mar e baús
+function stSeaRuin(){const V=[],put=(x,y,z,b)=>V.push([x,y,z,b]),S=13;
+  for(let x=0;x<S;x++)for(let z=0;z<S;z++){put(x,0,z,hash2(x,z,103)<.3?PRISMARINE:STONE_BRICKS);for(let y=1;y<=6;y++)put(x,y,z,AIR)}
+  for(const[x,z]of[[1,1],[1,11],[11,1],[11,11],[6,1],[1,6],[11,6],[6,11]]){const h=3+Math.floor(hash2(x,z,104)*4);for(let y=1;y<=h;y++)put(x,y,z,y===h?PRISMARINE:MOSSY_COBBLE)}
+  for(let x=1;x<=11;x++){if(hash2(x,0,105)<.7)put(x,5,1,STONE_BRICKS);if(hash2(x,1,105)<.6)put(x,5,11,STONE_BRICKS)}
+  put(6,1,6,SEA_LANTERN);put(4,1,6,CHEST);put(8,1,6,CHEST);for(let x=5;x<=7;x++)for(let z=5;z<=7;z++)if(!(x===6&&z===6))put(x,0,z,PRISMARINE);
+  return{V,meta:{}}}
+// Templo das Nuvens (céu): plataforma de nuvem com colunas de pedra-celeste, telhado dourado e um baú no altar
+function stCloudTemple(){const V=[],put=(x,y,z,b)=>V.push([x,y,z,b]),S=13;
+  for(let x=0;x<S;x++)for(let z=0;z<S;z++){if(Math.hypot(x-6,z-6)>6.6)continue;put(x,0,z,CLOUD);put(x,1,z,(x+z)%2?SKY_STONE:CLOUD);for(let y=2;y<=8;y++)put(x,y,z,AIR)}
+  for(const[x,z]of[[2,2],[2,10],[10,2],[10,10],[6,1],[6,11],[1,6],[11,6]])for(let y=2;y<=6;y++)put(x,y,z,SKY_STONE);
+  for(let x=1;x<12;x++)for(let z=1;z<12;z++){const d=Math.max(Math.abs(x-6),Math.abs(z-6));if(d<=5)put(x,7+(5-d>3?1:0),z,d===5?GOLD_BLOCK:SKY_STONE)}
+  put(6,2,6,GOLD_BLOCK);put(6,3,6,CHEST);put(4,2,6,LANTERN);put(8,2,6,LANTERN);
+  return{V,meta:{}}}
+// Fortaleza do Mundo Oco: muralha de basalto com 4 torres, pátio, ponte e o tesouro na torre de comando
+function stFortress(){const V=[],put=(x,y,z,b)=>V.push([x,y,z,b]),S=23,H=7;
+  for(let x=0;x<S;x++)for(let z=0;z<S;z++){put(x,0,z,BASALT);const e=x===0||x===S-1||z===0||z===S-1;for(let y=1;y<=H;y++)put(x,y,z,e?(y===H&&(x+z)%2?AIR:BASALT):AIR)}
+  for(const[cx,cz]of[[2,2],[2,S-3],[S-3,2],[S-3,S-3]])for(let x=cx-2;x<=cx+2;x++)for(let z=cz-2;z<=cz+2;z++){const e=Math.abs(x-cx)===2||Math.abs(z-cz)===2;
+    for(let y=1;y<=H+4;y++)put(x,y,z,e?(y===H+4&&(x+z)%2?AIR:BASALT):AIR);put(x,H+3,z,e?BASALT:PLANKS)}
+  for(let y=1;y<=4;y++)for(const x of[10,11,12])put(x,y,0,AIR);                                           // portão
+  const k=11;for(let x=k-3;x<=k+3;x++)for(let z=k-3;z<=k+3;z++){const e=Math.abs(x-k)===3||Math.abs(z-k)===3;for(let y=1;y<=H+6;y++)put(x,y,z,e?BASALT:AIR);put(x,H+6,z,BASALT)}
+  for(let y=1;y<=3;y++)put(k,y,k-3,AIR);for(let y=1;y<=H+5;y++)put(k,y,k+2,LADDER+2);for(let x=k-2;x<=k+2;x++)for(let z=k-2;z<=k+2;z++)if(!(x===k&&z===k+2))put(x,H+2,z,PLANKS);
+  put(k-2,H+3,k-2,CHEST);put(k+2,H+3,k-2,CHEST);put(k,H+3,k,LANTERN);put(k-2,1,k-2,BARREL[1]);put(k+2,1,k+2,CRAFTING_TABLE);put(4,1,11,LANTERN);put(18,1,11,LANTERN);
+  return{V,meta:{}}}
 const STRUCTS=[
   {k:'sun',S:240,ch:.55,bio:new Set(['desert']),make:()=>vilTemplate('st_sun',stSun),loot:'sol'},
   {k:'moss',S:220,ch:.6,bio:new Set(['jungle','bamboo_jungle']),make:()=>vilTemplate('st_moss',stMoss),loot:'musgo'},
@@ -3919,18 +3993,31 @@ const STRUCTS=[
   {k:'coliseu',S:520,ch:.55,tol:6,bio:new Set(['plains','desert','savanna','badlands','caatinga','cerrado','meadow','sunflower_plains']),make:()=>vilTemplate('st_coliseu',stColiseum),loot:'sol'},
   {k:'caldeira',S:360,ch:.6,tol:6,layer:'h',bio:new Set(['h_magma','h_crimson','h_steppe']),make:()=>vilTemplate('st_caldeira',stCaldera),loot:'sol'},
   {k:'cidadela',S:KCELL,ch:.2,tol:5,layer:'k',bio:new Set(['k_open','k_meadow','k_cloud','k_gold','k_star','k_aurora']),make:()=>vilTemplate('st_cidadela',stCitadel),loot:'sol'},
-  {k:'bandit',S:320,ch:.55,bio:new Set(['plains','savanna','cerrado','taiga','meadow','sunflower_plains','flower_field']),make:()=>vilTemplate('st_bandit',stBandit),loot:'bandido'}];
+  {k:'bandit',S:320,ch:.55,bio:new Set(['plains','savanna','cerrado','taiga','meadow','sunflower_plains','flower_field']),make:()=>vilTemplate('st_bandit',stBandit),loot:'bandido'},
+  // novas (o fim da lista pode crescer; as de cima não mudam de lugar)
+  {k:'vigia',S:200,ch:.45,bio:new Set(['plains','forest','birch_forest','taiga','meadow','flower_forest','dark_forest','savanna','cerrado','araucaria_forest']),make:()=>vilTemplate('st_vigia',stWatch),loot:'bandido'},
+  {k:'farol',S:220,ch:.7,tol:5,coast:1,bio:new Set(['beach','stony_shore','snowy_beach']),make:()=>vilTemplate('st_farol',stLighthouse),loot:'treasure'},
+  {k:'masmorra',S:130,ch:.5,layer:'u',bio:null,make:()=>vilTemplate('st_masmorra',stDungeon),loot:'sol'},
+  {k:'mina',S:300,ch:.35,layer:'u',bio:null,make:()=>vilTemplate('st_mina',stMine),loot:'bandido'},
+  {k:'navio',S:220,ch:.55,layer:'o',bio:new Set(['ocean','deep_ocean','warm_ocean','frozen_ocean']),make:()=>vilTemplate('st_navio',stShip),loot:'treasure'},
+  {k:'ruina_mar',S:260,ch:.5,layer:'o',bio:new Set(['ocean','deep_ocean','warm_ocean']),make:()=>vilTemplate('st_ruina_mar',stSeaRuin),loot:'ruin'},
+  {k:'templo_nuvem',S:KCELL,ch:.22,tol:5,layer:'k',sd2:1,bio:new Set(['k_open','k_meadow','k_cloud','k_gold','k_star','k_aurora','k_frost']),make:()=>vilTemplate('st_templo_nuvem',stCloudTemple),loot:'sol'},
+  {k:'fortaleza',S:420,ch:.5,tol:7,layer:'h',bio:new Set(['h_magma','h_crimson','h_warped','h_steppe','h_fossil']),make:()=>vilTemplate('st_fortaleza',stFortress),loot:'sol'}];
 const stCache=new Map();
 function structAt(T,gx,gz){if(dimOf(gx*T.S))return null;const k=T.k+gx+','+gz;if(stCache.has(k))return stCache.get(k);let Q=null;const sd=4300+T.k.length*17+T.k.charCodeAt(0);
   if(hash2(gx,gz,sd)<T.ch){const ox=gx*T.S+24+Math.floor(hash2(gx,gz,sd+1)*(T.S-60)),oz=gz*T.S+24+Math.floor(hash2(gx,gz,sd+2)*(T.S-60));
     const v=hash2(gx,gz,sd+3)<.5?1:0,Tp=T.make({v}),r=Math.floor(hash2(gx,gz,sd+4)*4),w=r%2?Tp.d:Tp.w,d=r%2?Tp.w:Tp.d;
     const LY=T.layer||'s';let OX=ox,OZ=oz;
+    if(T.coast){let ok=false;for(let t=0;t<24&&!ok;t++){const x=gx*T.S+12+Math.floor(hash2(gx,gz,sd+10+t)*(T.S-24)),z=gz*T.S+12+Math.floor(hash2(gx,gz,sd+40+t)*(T.S-24)),q=column(x,z);
+      if(T.bio.has(BIOMES[q.b]?.key)&&q.h>=SEA+1){OX=x-(w>>1);OZ=z-(d>>1);ok=true}}if(!ok){stCache.set(k,null);return null}}   // farol: procura um pedaço de praia na área
     if(LY==='k'){const I=islandOf(gx,gz);if(!I||I.r<26){stCache.set(k,null);return null}OX=Math.round(I.x)-(w>>1);OZ=Math.round(I.z)-(d>>1)}
     const P=[[OX,OZ],[OX+w-1,OZ],[OX,OZ+d-1],[OX+w-1,OZ+d-1],[OX+(w>>1),OZ+(d>>1)]].map(([x,z])=>column(x,z));
-    const top=q=>LY==='h'?(q.shaft||q.hc-(q.stal||0)-q.hf<26||q.hf<=HSEA+1?null:q.hf):LY==='k'?(q.kb>=0&&q.kd<.85?q.kTop:null):(q.h>=SEA+1&&!q.rav&&!q.shaft?S0+q.h:null);
-    const c=P[4],bk=BIOMES[LY==='h'?c.hb:LY==='k'?c.kb:c.b]?.key,tol=T.tol||(T.k==='bandit'?7:4),H=P.map(top);
-    if(bk&&T.bio.has(bk)&&H.every(h=>h!=null&&Math.abs(h-H[4])<=tol)&&(LY!=='s'||!vilZone(OX+(w>>1),OZ+(d>>1)))){
-      const S=[...H].sort((a,b)=>a-b);Q={k:T.k,T:Tp,ox:OX,oz:OZ,w,d,lw:Tp.w,ld:Tp.d,r,yb:LY==='k'?H[4]:S[2],v,loot:T.loot,layer:LY}}}
+    const top=q=>LY==='h'?(q.shaft||q.hc-(q.stal||0)-q.hf<26||q.hf<=HSEA+1?null:q.hf):LY==='k'?(q.kb>=0&&q.kd<.85?q.kTop:null):LY==='u'?(q.h>=SEA+1&&!q.shaft&&q.h>30?S0+q.h-24:null):LY==='o'?(q.h<SEA-4&&!q.rav?S0+q.h:null):(q.h>=SEA+1&&!q.rav&&!q.shaft?S0+q.h:null);
+    const c=P[4],bk=BIOMES[LY==='h'?c.hb:LY==='k'?c.kb:c.b]?.key,tol=LY==='u'?99:T.tol||(T.k==='bandit'?7:LY==='o'?6:4),H=P.map(top);
+    if(LY==='k'&&T.sd2&&structAt(STRUCTS.find(q=>q.k==='cidadela'),gx,gz)){stCache.set(k,null);return null}   // uma por ilha
+    const okH=T.coast?H[4]!=null&&H.every(h=>h==null||Math.abs(h-H[4])<=tol):H.every(h=>h!=null&&Math.abs(h-H[4])<=tol);   // farol: pode ter o pé na água
+    if(bk&&(!T.bio||T.bio.has(bk))&&okH&&(LY!=='s'||!vilZone(OX+(w>>1),OZ+(d>>1)))){
+      const S=[...H].sort((a,b)=>a-b);Q={k:T.k,T:Tp,ox:OX,oz:OZ,w,d,lw:Tp.w,ld:Tp.d,r,yb:LY==='k'||T.coast?H[4]:LY==='u'?Math.max(12,S[0]):S[2],v,loot:T.loot,layer:LY}}}
   stCache.set(k,Q);if(stCache.size>256)stCache.delete(stCache.keys().next().value);return Q}
 function structsNear(x0,z0,x1,z1){const out=[];for(const T of STRUCTS){for(let gx=Math.floor((x0-T.S)/T.S);gx<=Math.floor(x1/T.S);gx++)for(let gz=Math.floor((z0-T.S)/T.S);gz<=Math.floor(z1/T.S);gz++){
   const Q=structAt(T,gx,gz);if(Q&&Q.ox<=x1&&Q.ox+Q.w>=x0&&Q.oz<=z1&&Q.oz+Q.d>=z0)out.push(Q)}}return out}
@@ -3938,6 +4025,8 @@ const MAGMA_FILL=BASALT;
 function structPass(set,ox,oz){for(const Q of structsNear(ox,oz,ox+CS-1,oz+CS-1)){const T=Q.T,top=Q.yb+T.h+2;
   for(let wx=Math.max(Q.ox,ox);wx<Math.min(Q.ox+Q.w,ox+CS);wx++)for(let wz=Math.max(Q.oz,oz);wz<Math.min(Q.oz+Q.d,oz+CS);wz++){
     const x=wx-ox,z=wz-oz,[lx,lz]=vilLocal(Q,wx,wz),L=T.C.get(lx+','+lz);if(!L)continue;const CC=column(wx,wz),LY=Q.layer||'s';
+    if(LY==='u'){for(const[y,id]of L)set(x,Q.yb+y,z,vilRot(id,Q.r),true);continue}   // embaixo da terra: só o molde (o vazio dele vira ar)
+    if(LY==='o'){for(const[y,id]of L)set(x,Q.yb+y,z,id===AIR?WATER:vilRot(id,Q.r),true);continue}   // no fundo do mar: o vazio vira água
     if(LY!=='s'){const h=LY==='h'?CC.hf:(CC.kTop>0?CC.kTop:-1);const fl=LY==='h'?MAGMA_FILL:SKY_STONE;if(h>0)for(let y=h+1;y<Q.yb;y++)set(x,y,z,fl,true);
       for(let y=Q.yb+1;y<=Math.max(Q.yb+T.h+2,h);y++)set(x,y,z,AIR,true);for(const[y,id]of L)set(x,Q.yb+y,z,vilRot(id,Q.r),true);continue}
     const h=S0+CC.h,floor=L.some(q=>q[0]===0);
@@ -3946,7 +4035,7 @@ function structPass(set,ox,oz){for(const Q of structsNear(ox,oz,ox+CS-1,oz+CS-1)
     for(let y=Q.yb+1;y<=Math.max(top,h);y++)set(x,y,z,AIR,true);
     if(!floor)set(x,Q.yb,z,cTop,true);
     for(const[y,id]of L)set(x,Q.yb+y,z,vilRot(id,Q.r),true)}}}
-function structZone(wx,wz){const m=5;for(const Q of structsNear(wx-m,wz-m,wx+m,wz+m))if(wx>=Q.ox-m&&wx<Q.ox+Q.w+m&&wz>=Q.oz-m&&wz<Q.oz+Q.d+m)return true;return false}
+function structZone(wx,wz){const m=5;for(const Q of structsNear(wx-m,wz-m,wx+m,wz+m))if(Q.layer!=='u'&&wx>=Q.ox-m&&wx<Q.ox+Q.w+m&&wz>=Q.oz-m&&wz<Q.oz+Q.d+m)return true;return false}
 // de que estrutura é um baú gerado (para escolher o que vem dentro)
 function structLootAt(x,y,z){for(const Q of structsNear(x,z,x,z))if(y>=Q.yb-20&&y<=Q.yb+Q.T.h)return Q.loot;return null}
 function generate(cx,cz,editList,nbEdits){
@@ -15325,8 +15414,11 @@ async function mpEnter(raw){const st=$('mpStat')||{set textContent(v){mpToast(v)
   if(!H){st.textContent='Ninguém abriu essa sala. Confira o código (o anfitrião precisa estar com o jogo aberto)';await mpLeave();return}
   if((DESK||net)&&H.presence.w!==code){mpCode=H.presence.w;await R.presence({w:mpCode})}
   const h=H.presence.host;if(h.v&&h.v!==MP_VER)setTimeout(()=>mpLine('err',[document.createTextNode(`O anfitrião está na versão ${String(h.v).slice(0,12)} e você na ${MP_VER}: algumas coisas podem ficar diferentes`)]),3000);
-  const seed=String(h.seed).slice(0,32),gen=[1,2].includes(h.gen)?h.gen:2,mode=['survival','creative'].includes(h.mode)?h.mode:'survival',key=String(h.name||'')+'|'+seed;
+  const seed=String(h.seed).slice(0,120),gen=[1,2].includes(h.gen)?h.gen:2,mode=['survival','creative'].includes(h.mode)?h.mode:'survival',key=String(h.name||'')+'|'+seed;
   let w=worlds.find(w=>w.mpJoin===key||w.mpJoin===code&&w.seed===seed);
+  // a cópia daqui do mundo do amigo guarda só o seu jogador (inventário, vida...): blocos, baús, bichos e itens vêm sempre do anfitrião
+  // (antes, mudanças antigas desta cópia ficavam por cima e o mundo aparecia diferente do dele)
+  if(w&&w.data){const D={...w.data};for(const k of['edits','saplings','furn','camp','items','mobs','chests','disc','time'])delete D[k];if(D.esq)D.esq={...D.esq,carts:undefined,vil:undefined,cat:undefined,lava:undefined,wx:undefined,cmd:undefined};w.data=D}
   if(!w){w={id:newId(),name:uniqueName('Com amigos · '+String(h.name||'').slice(0,24)),seed,gen,mode,cycle:true,created:Date.now(),played:Date.now(),playMs:0,thumb:'',data:null,mpJoin:key};worlds.push(w)}
   selW=w;persist();mpHost=false;enterWorld(w);mpUI()}
 // convite aceito pela Steam (o jogo abre a sala sozinho)
@@ -16266,7 +16358,12 @@ cmd(['vida','health'],'/vida <0 a 20>','Deixa a vida num valor',a=>{VIT.hp=Math.
 cmd(['fome','food'],'/fome <0 a 20>','Deixa a fome num valor',a=>{VIT.food=Math.max(0,Math.min(20,+a[0]||20));drawVitals();cmdOut('Fome: '+VIT.food)});
 cmd(['semente','seed'],'/semente','Mostra a semente do mundo',()=>cmdOut('Semente: '+(curW?curW.seed:'?')));
 cmd(['renascer','spawnpoint'],'/renascer','Você passa a renascer aqui',()=>{spawnPt=[pos.x,pos.y,pos.z];cmdOut('Ponto de renascer marcado aqui')});
-cmd(['localizar','locate'],'/localizar <bioma>','Procura o bioma mais perto (até 3 mil blocos)',a=>{const q=cmdNorm(a.join(' '));if(!q)return cmdErr('Uso: /localizar deserto');
+const CMD_ST={vigia:'Torre de vigia',farol:'Farol',masmorra:'Masmorra',mina:'Mina abandonada',navio:'Navio naufragado',ruina_mar:'Ruínas submersas',templo_nuvem:'Templo das Nuvens',fortaleza:'Fortaleza do Mundo Oco',
+  sun:'Templo do Sol',moss:'Santuário de Musgo',igloo:'Iglu',coliseu:'Coliseu',caldeira:'Caldeira',cidadela:'Cidadela das Nuvens',bandit:'Forte dos Bandidos'};
+cmd(['localizar','locate'],'/localizar <bioma ou estrutura>','Procura o bioma ou a estrutura mais perto (até 3 mil blocos): deserto, farol, masmorra, mina, navio, fortaleza…',a=>{const q=cmdNorm(a.join(' '));if(!q)return cmdErr('Uso: /localizar deserto');
+  {const sk=Object.keys(CMD_ST).find(k=>k===q||cmdNorm(CMD_ST[k])===q||cmdNorm(CMD_ST[k]).includes(q));if(sk){const T=STRUCTS.find(t=>t.k===sk);let best=null,bd=1e9;
+    const gx0=Math.floor(pos.x/T.S),gz0=Math.floor(pos.z/T.S),R=Math.ceil(3000/T.S);for(let gx=gx0-R;gx<=gx0+R;gx++)for(let gz=gz0-R;gz<=gz0+R;gz++){const Q=structAt(T,gx,gz);if(!Q)continue;const d=Math.hypot(Q.ox+Q.w/2-pos.x,Q.oz+Q.d/2-pos.z);if(d<bd){bd=d;best=Q}}
+    return best?cmdOut(`${CMD_ST[sk]}: em ${Math.round(best.ox+best.w/2)} ${best.yb} ${Math.round(best.oz+best.d/2)} (a ${Math.round(bd)} blocos)`):cmdErr('Não encontrei '+CMD_ST[sk]+' por perto')}}   // estruturas também
   const B=BIOMES.find(b=>b.key===q||cmdNorm(b.name)===q)||BIOMES.find(b=>b.key.includes(q)||cmdNorm(b.name).includes(q));if(!B)return cmdErr('Bioma não encontrado: '+a.join(' '));
   const hollow=!!B.fog&&!B.sky,sky=!!B.sky;for(let r=16;r<=3000;r+=16){const n=Math.max(8,Math.round(r*.4));for(let i=0;i<n;i++){const ang=i/n*Math.PI*2,x=Math.floor(pos.x+Math.cos(ang)*r),z=Math.floor(pos.z+Math.sin(ang)*r),c=colCached(x,z);
     if((hollow?c.hb:sky?c.kb:c.b)===B.id)return cmdOut(`${B.name}: perto de ${x} ${z} (a ${r} blocos)`)}}cmdErr('Não encontrei '+B.name+' por perto')});
