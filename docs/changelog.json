@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.88.1",
+    "notes": [
+      "Tear de peles: agora dá para desenhar com corante na roupa (botão ✎), pixel por pixel, numa grade 16×16 por cima da cor da peça. Cada cor nova gasta 1 corante",
+      "O capacete de pele de urso virou um boné, com copa, botão e aba",
+      "Os desenhos aparecem para os outros jogadores no multijogador"
+    ]
+  },
+  {
     "version": "0.88",
     "notes": [
       "Ursos: marrom nas florestas e na taiga, branco na neve. Neutros: só atacam se você bater, e batem forte. Soltam pele de urso",
