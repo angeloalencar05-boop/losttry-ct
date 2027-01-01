@@ -1,5 +1,17 @@
 [
  {
+  "version": "0.96",
+  "notes": [
+   "Trilhos: a rampa agora é uma subida lisa, com os trilhos contínuos (antes aparecia picotada)",
+   "Leviatã corrigido: ataca em qualquer água funda e sobe até a superfície para morder quem está nadando ou de barco",
+   "Lava e água: a água que escorre agora esfria a lava (pedregulho na lava que escorre, obsidiana na fonte) e solta vapor",
+   "Fogo dura bem menos e espalha menos; ele não é mais bloco de quebrar: um soco apaga na hora",
+   "Coroa do Rei Ossudo e Coroa do Rei Espantalho vão na cabeça: a do Ossudo dá agilidade (corre 25% mais e pula mais alto); a do Espantalho faz os blocos arremessados explodirem ao bater",
+   "Chefes mais fáceis de acertar (área de acerto maior)",
+   "Menos trancos ao andar: os pedaços novos do mundo entram aos poucos"
+  ]
+ },
+ {
   "version": "0.95.2",
   "notes": [
    "A lanterna ficou maior na mão (primeira e terceira pessoa) e como item no chão"

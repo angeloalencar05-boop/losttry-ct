@@ -303,7 +303,7 @@ body.title .hud,body.title #cross,body.title #modeTag,body.title #compass,body.t
     <button class="mc" id="tOpts">Opções…</button>
     <button class="mc" id="tHelp">Como jogar</button>
   </div>
-  <div class="tfoot"><span>Losttry CT · versão 0.95.2</span><span>Em desenvolvimento</span></div>
+  <div class="tfoot"><span>Losttry CT · versão 0.96</span><span>Em desenvolvimento</span></div>
 </div>
 
 <!-- ESCOLHER MUNDO -->
@@ -2144,6 +2144,7 @@ const VSLAB=new Map();{const end=NEXT;for(let s=256;s<end;s++){const F=FAM[s];if
     BLOCKS[id].t=B.t.slice();if(B.tf)BLOCKS[id].tf=B.tf.slice();MODEL[id]=rotAll([[0,0,8,16,16,16]],f);ids.push(id);BASE[id]=f?ids[0]:0;FAM[id].base=ids[0]}
   VSLAB.set(s,ids[0])}}
 const PUMPKIN_CROWN=IT('pumpkin_crown','Coroa do Rei Espantalho',{r:3});   // troféu do Rei Espantalho
+ARMOR[TROPHY_CROWN]={slot:0,mat:27,pts:2,dur:500};ARMOR[PUMPKIN_CROWN]={slot:0,mat:28,pts:2,dur:500};STACK1.add(TROPHY_CROWN);STACK1.add(PUMPKIN_CROWN);   // coroas dos chefes: vão na cabeça
 for(let id=1;id<NEXT;id++)if(BLOCKS[id]?.shape==='lantern')DYN[id]=DYN_LANT;   // todas as lanternas ganham corrente
 LANT_CT=T('lantern_chain');LANT_BT=T('lantern_body');LANT_KT=T('lantern_cap');   // as texturas entram no atlas já na carga
 for(const id of CART_ITEM)STACK1.add(id);
@@ -4459,6 +4460,13 @@ function buildMesh(cx,cz,pb,pl,W,O,ya=0,yb=CH-1){
   function emitModel(o,B,b,x,y,z){
     if(NOMESH[b])return;   // placa: desenhada à parte
     const L=boxesOf(b,(dx,dy,dz)=>bk(x+dx,y+dy,z+dz),false),Lup=lt(x,y+1,z),Lme=lt(x,y,z),LM=(a,c)=>(Math.max(a>>4,c>>4)<<4)|Math.max(a&15,c&15);
+    {const F=FAM[b];if(F&&F.kind==='rail'&&F.s>=2&&F.s<=5){   // rampa de trilho: uma chapa inclinada só (os dois lados), com a textura inteira e contínua
+      const[dx,dz]=FDIR[{2:1,3:3,4:0,5:2}[F.s]],tile=B.t[0],Lv=LM(lt(x,y+1,z),Lme),s=(Lv>>4)/15,bl=Math.max(Lv&15,B.light)/15,fu=FUV[3],P3=[0,0,0];
+      for(const k of[3,2]){const f=FACES[k],base=o.p.length/3;
+        for(const cc of f.c){const cx=cc[0],cz=cc[2],yy=.06+((cx-.5)*dx+(cz-.5)*dz+.5);P3[0]=cx;P3[1]=yy;P3[2]=cz;const pu=P3[fu.ua],pv=P3[fu.va];
+          vtx(o,ox+x+cx,y+yy,oz+z+cz,tile,fu.uf?1-pu:pu,fu.vf?1-pv:pv,s,bl,FACES[3].l,0,k===3?1:-1,0)}
+        o.i.push(base,base+1,base+2,base+2,base+1,base+3)}
+      return}}
     for(const bx of L){for(let a=0;a<3;a++){_lo[a]=bx[a]/16;_hi[a]=bx[a+3]/16}
       for(let k=0;k<6;k++){const f=FACES[k],na=k>>1,plus=k&1,edge=plus?_hi[na]>=1:_lo[na]<=0,d=f.d;
         const n=bk(x+d[0],y+d[1],z+d[2]);if(edge&&OPAQUE[n])continue;
@@ -7470,13 +7478,13 @@ function updateChunks(){
   const pcx=Math.floor(pos.x/CS),pcz=Math.floor(pos.z/CS),R=viewDist;
   for(const[k,c]of chunks)if(Math.max(Math.abs(c.cx-pcx),Math.abs(c.cz-pcz))>R+1)unloadChunk(k);
   const t0=performance.now();
-  while(ready.length&&performance.now()-t0<5){
+  let added=0;while(ready.length&&performance.now()-t0<3&&added<2){   // chunk novo: no máximo 2 por quadro e 3 ms (evita trancos ao andar)
     const m=ready.shift(),k=key(m.cx,m.cz);
     if(m.seed!==seedText||(m.gen||1)!==GEN)continue;
     if(!pending.has(k))continue;
     pending.delete(k);
     if(Math.max(Math.abs(m.cx-pcx),Math.abs(m.cz-pcz))>R+1||chunks.has(k))continue;
-    addChunk(m);
+    addChunk(m);added++;
   }
   // malhas que mudaram por causa da luz (tocha nova, chunk vizinho chegou...)
   if(dirty.size){for(const c of dirty)remeshLater(c);dirty.clear()}
@@ -7662,7 +7670,7 @@ function raycast(){
   let tx=first(sx,o.x,x,dx),ty=first(sy,o.y,y,dy),tz=first(sz,o.z,z,dz),nx=0,ny=0,nz=0,t=0;
   while(t<=CFG.reach){
     const b=getBlock(x,y,z);
-    if(b!==AIR&&(!isWater(b)||WLOG[b])&&LAVA_K[b]<0&&!(INVIS.has(b)&&BASE[b]!==curId()&&b!==curId())){
+    if(b!==AIR&&b!==FIRE&&(!isWater(b)||WLOG[b])&&LAVA_K[b]<0&&!(INVIS.has(b)&&BASE[b]!==curId()&&b!==curId())){   // o fogo não é alvo: a mira passa por ele
       if(isModel(b)){const h=rayBoxes(o,dir,x,y,z,b);
         if(h&&h.t<=CFG.reach){const n=[0,0,0];n[h.a]=h.s;return{x,y,z,nx:n[0],ny:n[1],nz:n[2],b,hy:o.y+dir.y*h.t-y}}}
       else return{x,y,z,nx,ny,nz,b,hy:o.y+dir.y*t-y}}
@@ -8425,6 +8433,7 @@ sOv.addEventListener('pointerover',e=>{
   Object.assign(USE,{[FISHING_ROD]:' · clique na água para lançar; quando a boia afundar, clique de novo para puxar',[BOOK_QUILL]:' · clique para escrever · assine para virar livro escrito',
     [WRITTEN_BOOK]:' · clique para ler · no atril, qualquer um lê',[LECTERN[0]]:' · ponha um livro em cima para todos lerem',[CONDUIT]:' · na água, cercado de prismarinho (16 ou mais), dá fôlego e visão; completo (42) ataca monstros',
     [GLOW_FRAME]:' · como a moldura, mas o item brilha no escuro',[HEART_SEA]:' · o coração do conduto',[NAUTILUS]:' · oito em volta do coração do mar fazem o conduto'});
+  Object.assign(USE,{[TROPHY_CROWN]:' · na cabeça: <b>agilidade</b> — corre 25% mais rápido e pula mais alto',[PUMPKIN_CROWN]:' · na cabeça: os blocos que você <b>arremessa</b> explodem ao bater'});   // coroas dos chefes
   Object.assign(USE,{[KELP]:' · plante no fundo d\'água: cresce até perto da superfície · na fornalha vira alga seca',[SEAGRASS]:' · plante no fundo d\'água (colha com tesoura)',[PUFFERFISH]:' · cuidado: comer dá veneno e enjoo',[TURTLE_HELMET]:' · escafandro: com ele na cabeça você respira debaixo d\'água (gasta durabilidade)',[SEA_LANTERN]:' · luz forte que não apaga na água',[INK_SAC]:' · corante preto',[SCUTE]:' · a tartaruga solta de vez em quando · faz o casco e conserta ele'});
   Object.assign(USE,{[WATER_BOTTLE]:' · beba (segure o botão direito) · enche caldeirão',[ITEM_FRAME]:' · na parede, chão ou teto: mostra e gira um item',[PAINTING]:' · na parede: escolhe uma pintura que caiba',[SPYGLASS]:' · segure o botão direito para olhar longe',
     [COAL_BLOCK]:' · queima 10 vezes mais que o carvão',[BLUE_ICE]:' · o barco desliza muito rápido'});
@@ -8941,7 +8950,7 @@ addEventListener('wheel',e=>{if(locked()&&!paused){if(grab)wheelHand(e.deltaY);e
 let drag=null;
 host.addEventListener('pointerdown',e=>{
   if(paused||uiOpen())return;
-  if(locked()){if(spec())return;if(grab&&e.button===0)return;if(e.button===0){if(aimCart){hitCart(aimCart);return}if(aimBoat){hitBoat(aimBoat);return}if(aimWall){if(aimWall.F)hitFrame(aimWall.F);else{swingArm();removePainting(aimWall.P,true)}return}if(spearJab())return;if(mpMelee())return;if(aimMob){attackMob(aimMob.m);return}if(surv()){mining=true;swingArm()}else breakBlock()}else if(e.button===2){rightHeld=true;if(aimBoat&&useBoat(aimBoat))return;if(aimWall){if(aimWall.F)useFrame(aimWall.F);return}if(!tryGrab())placeBlock()}return}
+  if(locked()){if(spec())return;if(grab&&e.button===0)return;if(e.button===0){if(aimCart){hitCart(aimCart);return}if(aimBoat){hitBoat(aimBoat);return}if(aimWall){if(aimWall.F)hitFrame(aimWall.F);else{swingArm();removePainting(aimWall.P,true)}return}if(spearJab())return;if(mpMelee())return;if(aimMob){attackMob(aimMob.m);return}if(fireOut())return;if(surv()){mining=true;swingArm()}else breakBlock()}else if(e.button===2){rightHeld=true;if(aimBoat&&useBoat(aimBoat))return;if(aimWall){if(aimWall.F)useFrame(aimWall.F);return}if(!tryGrab())placeBlock()}return}
   if(!touch)lockMouse();
   if(drag&&e.pointerType!=='mouse')return;   // segundo dedo no mundo: o primeiro continua mandando
   drag={id:e.pointerId,x:e.clientX,y:e.clientY,t0:e.timeStamp,mv:0,tch:e.pointerType!=='mouse'};host.setPointerCapture(e.pointerId);
@@ -10683,8 +10692,8 @@ function separate(dt){
 // ---- mira do jogador em mobs (raio contra a caixa de cada um) ----
 function mobRay(o,d,maxT){
   let best=null,bt=maxT;
-  for(const m of mobs){if(m.dead)continue;const[w,h]=m.t.size,r=w/2;
-    const mn=[m.p.x-r,m.p.y,m.p.z-r],mx=[m.p.x+r,m.p.y+h,m.p.z+r],oo=[o.x,o.y,o.z],dd=[d.x,d.y,d.z];let t0=0,t1=bt;
+  for(const m of mobs){if(m.dead)continue;const[w,h]=m.t.size,big=m.t.boss,r=big?(m.t.hitR??w*.8+.8):w/2,dn=big?(m.t.hitDn??.3):0;   // chefe: mira mais fácil (o corpo é maior que a caixa)
+    const mn=[m.p.x-r,m.p.y-dn,m.p.z-r],mx=[m.p.x+r,m.p.y+h*(big?1.1:1),m.p.z+r],oo=[o.x,o.y,o.z],dd=[d.x,d.y,d.z];let t0=0,t1=bt;
     for(let a=0;a<3;a++){if(Math.abs(dd[a])<1e-9){if(oo[a]<mn[a]||oo[a]>mx[a]){t0=1e9;break}continue}
       let ta=(mn[a]-oo[a])/dd[a],tb=(mx[a]-oo[a])/dd[a];if(ta>tb)[ta,tb]=[tb,ta];t0=Math.max(t0,ta);t1=Math.min(t1,tb);if(t0>t1)break}
     if(t0<=t1&&t0<bt){bt=t0;best=m}}
@@ -10846,11 +10855,15 @@ function equipFromHand(){
 }
 // visual da armadura no boneco (casca um pouco maior que a peça)
 const AR_RGB=[[150,96,56],[214,124,82],[206,206,212],[244,204,64],[96,226,236],[86,140,66],[122,82,52],[118,170,240],[22,36,84],[170,24,46]];
-for(let c=0;c<17;c++)AR_RGB[10+c]=c?COLORS[c-1][3]:[104,72,46];   // pele de urso: natural e as 16 cores do tear   // ... o casco de tartaruga, o casaco de pele, a escama celeste e a escama de Leviatã
+for(let c=0;c<17;c++)AR_RGB[10+c]=c?COLORS[c-1][3]:[104,72,46];AR_RGB[27]=[226,214,186];AR_RGB[28]=[230,128,32];   // coroas: osso e abóbora   // pele de urso: natural e as 16 cores do tear   // ... o casco de tartaruga, o casaco de pele, a escama celeste e a escama de Leviatã
 const armorTexs=AR_RGB.map((c,m)=>{const cv=document.createElement('canvas');cv.width=cv.height=16;const g=cv.getContext('2d'),im=g.createImageData(16,16);
   for(let y=0;y<16;y++)for(let x=0;x<16;x++){const o=(y*16+x)*4,edge=x===0||y===0||x===15||y===15,n=hsh(x,y,m+40);
     const k=edge?.62:(m===2||m===3||m===4||m===9)&&(x+y)%9===0?1.25:.92+n*.16,c2=m===0&&n<.12?c.map(q=>q*.8):m===5&&(x%5===0||y%5===0)?[52,86,40]:m===5&&((x/5|0)+(y/5|0))%2?[104,158,80]:m===6&&(y<3||y>12||x===7||x===8)?[232,222,200]:m===6&&n<.25?[98,64,40]:m===7&&(x+y)%4===0?[236,232,190]:m===7&&(x-y+16)%4===0?[86,128,214]:m===8?((y%4===0)?[12,20,52]:c):c;   // escama de Leviatã: fileiras de escamas azul-escuras   // casaco: couro com gola, barra e fecho de lã clara
-    if(m>=10){const tr=m>10&&(y<2||y>13),cc=tr?[214,196,160]:c,st=(x*7+(y*3>>1))%5===0,kk=edge?.68:st?.8:n<.3?1.08:.96;   // pelo: fios mais escuros; nas tingidas, barra de pelo claro em cima e embaixo
+    if(m===27){const sp=(x+y*3)%7===0;im.data[o]=edge?150:sp?170:220;im.data[o+1]=edge?140:sp?158:208;im.data[o+2]=edge?118:sp?132:180;im.data[o+3]=255;   // osso com rachaduras
+      if(!edge&&(x===7||x===8)&&(y===7||y===8)){im.data[o]=255;im.data[o+1]=120;im.data[o+2]=60;im.data[o+3]=150}continue}                                   // brasa no meio (brilha)
+    if(m===28){const lf=y<4,rib=x%3===0;const cc=lf?[86,150,52]:rib?[190,94,20]:[232,132,34];im.data[o]=cc[0]*(edge?.7:1);im.data[o+1]=cc[1]*(edge?.7:1);im.data[o+2]=cc[2]*(edge?.7:1);im.data[o+3]=255;
+      if(!edge&&(x===7||x===8)&&(y===8||y===9)){im.data[o]=255;im.data[o+1]=220;im.data[o+2]=110;im.data[o+3]=150}continue}                                  // gomos de abóbora, folhas em cima e uma joia acesa
+    if(m>=10&&m<=26){const tr=m>10&&(y<2||y>13),cc=tr?[214,196,160]:c,st=(x*7+(y*3>>1))%5===0,kk=edge?.68:st?.8:n<.3?1.08:.96;   // pelo: fios mais escuros; nas tingidas, barra de pelo claro em cima e embaixo
       im.data[o]=Math.min(255,cc[0]*kk);im.data[o+1]=Math.min(255,cc[1]*kk);im.data[o+2]=Math.min(255,cc[2]*kk);im.data[o+3]=255;continue}
     const lit=m===8&&!edge&&y%4!==0&&((x+(y>>2)*3)%6===0||(x===7||x===8)&&y%4===2);   // escama de Leviatã: veios ciano que brilham
     if(lit){im.data[o]=90;im.data[o+1]=236;im.data[o+2]=255;im.data[o+3]=150;continue}
@@ -10884,7 +10897,11 @@ const DIVE_SHELL=[
 const GLASS_MAT=new THREE.MeshBasicMaterial({color:0xa6dcea,transparent:true,opacity:.3,depthWrite:false});
 // boné de pele de urso: copa redonda, botão em cima e aba para a frente
 const CAP_SHELL=[['head',[9,3.4,9],[0,7.6,0]],['head',[7,1,7],[0,9.6,0]],['head',[1.6,.7,1.6],[0,10.4,0]],['head',[8.4,.8,5],[0,6.5,-6.6]],['head',[9,1.4,0],[0,6.6,4.6]]];
-const arPieces=(slot,mt)=>slot===0&&mt===5?DIVE_SHELL:slot===0&&mt>=10?CAP_SHELL:AR_SHELL[slot];
+// coroas dos chefes: aro em volta da cabeça e pontas em cima (a do Rei Ossudo com pontas de osso; a do Rei Espantalho com ramos mais curtos e uma joia)
+const CROWN_SHELL=(mt)=>{const L=[['head',[9.6,2,0],[0,8.9,-4.8]],['head',[9.6,2,0],[0,8.9,4.8]],['head',[0,2,9.6],[4.8,8.9,0]],['head',[0,2,9.6],[-4.8,8.9,0]]],h=mt===27?3:2.2;
+  for(const x of[-3.4,0,3.4]){L.push(['head',[1.4,h,0],[x,9.9+h/2,-4.8]],['head',[1.4,h,0],[x,9.9+h/2,4.8]])}for(const z of[-2,2]){L.push(['head',[0,h*.8,1.4],[4.8,9.9+h*.4,z]],['head',[0,h*.8,1.4],[-4.8,9.9+h*.4,z]])}
+  return L};
+const arPieces=(slot,mt)=>slot===0&&mt===5?DIVE_SHELL:slot===0&&mt>=27?CROWN_SHELL(mt):slot===0&&mt>=10?CAP_SHELL:AR_SHELL[slot];
 const _patMats=new Map();
 function arMatFor(mt,h,fog=true){if(!h||!PAT_REG.has(h))return fog?AR_MATS3[mt]:AR_MATS1[mt];const k=mt+':'+h+':'+(fog?1:0);let M=_patMats.get(k);
   if(!M){const src=armorTexs[mt].image,cv=document.createElement('canvas');cv.width=cv.height=16;const g=cv.getContext('2d');g.drawImage(src,0,0);const im=g.getImageData(0,0,16,16),t=PAT_REG.get(h);
@@ -11377,7 +11394,7 @@ function throwGrab(){
   const sp=(5+15*c)/Math.sqrt(Math.max(1,effW(g.wt)));
   if(surv()){VIT.st=Math.max(0,VIT.st-g.wt*6*(.3+c));VIT.stDelay=1.2;exhaust(.05*g.wt)}
   grab=null;grabGhost.visible=false;handCur.hidden=true;$('cross').style.visibility='';swingArm();
-  if(g.kind==='block'){flyBlocks.push({b:g.b,data:g.data,mesh:g.mesh,p:g.mesh.position.clone(),v:dir.clone().multiplyScalar(sp).add(g.hv.clone().multiplyScalar(.3)),wt:g.wt,spin:new THREE.Vector3(Math.random()*6-3,Math.random()*6-3,Math.random()*6-3),life:12})}
+  if(g.kind==='block'){flyBlocks.push({boom:armor[0]?.id===PUMPKIN_CROWN,b:g.b,data:g.data,mesh:g.mesh,p:g.mesh.position.clone(),v:dir.clone().multiplyScalar(sp).add(g.hv.clone().multiplyScalar(.3)),wt:g.wt,spin:new THREE.Vector3(Math.random()*6-3,Math.random()*6-3,Math.random()*6-3),life:12})}
   else if(g.kind==='item'){g.it.held=false;g.it.v.copy(dir).multiplyScalar(sp*1.1);g.it.delay=g.it.age+1;if(g.it.remote)mpItemPullEnd(g.it,g.it.v)}
   else if(g.kind==='player')mpPullEnd(g,dir.clone().multiplyScalar(sp));
   else{const m=g.m;if(m.remote)mpMobPullEnd(m,g.drag?null:dir.clone().multiplyScalar(sp));m.held=false;if(g.drag){m.v.x+=dir.x*3;m.v.z+=dir.z*3}else{m.v.copy(dir).multiplyScalar(sp);m.thrown=1;m.maxFall=0;m.lastH=sp;m.onGround=false}
@@ -11425,9 +11442,10 @@ function updateGrab(dt){
     const sp=f.v.length(),n=Math.max(1,Math.ceil(sp*dt/.2));let land=null;
     for(let s=0;s<n&&!land;s++){const prev=f.p.clone();f.p.addScaledVector(f.v,dt/n);
       const h=mobRay(prev,_gv.copy(f.v).normalize(),sp*dt/n+.4);
-      if(h&&sp>4){hurtMob(h.m,Math.max(1,Math.round(sp*f.wt*.3)),prev,.8);f.v.multiplyScalar(.25)}
+      if(h&&sp>4){hurtMob(h.m,Math.max(1,Math.round(sp*f.wt*.3)),prev,.8);f.v.multiplyScalar(.25);if(f.boom)land=prev}
       if(SOLID[getBlock(Math.floor(f.p.x),Math.floor(f.p.y),Math.floor(f.p.z))])land=prev;
       else if(f.v.y<=0&&SOLID[getBlock(Math.floor(f.p.x),Math.floor(f.p.y-.5),Math.floor(f.p.z))]&&sp<3)land=f.p.clone()}
+    if((land||f.life<=0)&&f.boom){const q=land||f.p;scene.remove(f.mesh);f.mesh.material.dispose();flyBlocks.splice(i,1);explode(q.x,q.y,q.z,2.8);continue}   // com a Coroa do Rei Espantalho: explode no impacto
     if(land||f.life<=0){const q=land||f.p,c=placeCellNear(Math.floor(q.x),Math.floor(q.y),Math.floor(q.z));scene.remove(f.mesh);f.mesh.material.dispose();
       if(!(c&&putBlock(f.b,f.data,c)))looseBlock(f.b,f.data,q.x,q.y,q.z);flyBlocks.splice(i,1);continue}
     f.mesh.position.copy(f.p);f.mesh.rotation.x+=f.spin.x*dt;f.mesh.rotation.y+=f.spin.y*dt;f.mesh.rotation.z+=f.spin.z*dt;litMesh(f.mesh,f.p)}
@@ -12694,17 +12712,22 @@ const FLAM=new Map();
     else if(/coal_block/.test(k))put(id,5,5)}}
 const fireAge=new Map(),FN6=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
 const flamNear=(x,y,z)=>{let e=0;for(const[dx,dy,dz]of FN6){const f=FLAM.get(getBlock(x+dx,y+dy,z+dz));if(f&&f[0]>e)e=f[0]}return e};
+// apagar o fogo com a mão: bater no bloco em que ele está (ou no ar onde ele está) apaga na hora, sem quebrar nada
+function fireOut(){const L=[];if(target){L.push([target.x+target.nx,target.y+target.ny,target.z+target.nz],[target.x,target.y+1,target.z])}
+  for(let t=.5;t<=CFG.reach;t+=.35){const x=Math.floor(eyeV.x+lookV.x*t),y=Math.floor(eyeV.y+lookV.y*t),z=Math.floor(eyeV.z+lookV.z*t);if(getBlock(x,y,z)===FIRE){L.unshift([x,y,z]);break}if(SOLID[getBlock(x,y,z)])break}
+  for(const[x,y,z]of L)if(getBlock(x,y,z)===FIRE){setBlock(x,y,z,AIR);fireAge.delete(x+','+y+','+z);swingArm();try{fizz(x,y,z)}catch(_){}for(let i=0;i<8;i++)fxAdd(x+.5,y+.3,z+.5,(Math.random()-.5),1.5+Math.random(),(Math.random()-.5),.5,.5,.5,.5,.7,-1);return true}
+  return false}
 function fireTick(x,y,z,T){if(!cmdRule('fogo'))return;const k=x+','+y+','+z,age=(fireAge.get(k)||0)+T;fireAge.set(k,age);
   const below=getBlock(x,y-1,z),near=flamNear(x,y,z);
   if(isWater(getBlock(x,y+1,z))||FN6.some(([dx,dy,dz])=>isWater(getBlock(x+dx,y+dy,z+dz)))||(!SOLID[below]&&!near)){setBlock(x,y,z,AIR);fireAge.delete(k);return}   // água ou sem apoio: apaga
-  if(!near&&!FLAM.has(below)?age>8&&Math.random()<T/10:age>45&&Math.random()<T/25){setBlock(x,y,z,AIR);fireAge.delete(k);return}   // queima pelo menos uns 8 s; com combustível, bem mais
+  if(!near&&!FLAM.has(below)?age>1.5&&Math.random()<T/1.2:age>6&&Math.random()<T/3.5){setBlock(x,y,z,AIR);fireAge.delete(k);return}   // sem combustível some em uns 4 s; com combustível, uns 14 s
   // consome o que está encostado: vira fogo (ou some)
   for(const[dx,dy,dz]of FN6){const bx=x+dx,by=y+dy,bz=z+dz,f=FLAM.get(getBlock(bx,by,bz));if(!f)continue;
-    if(Math.random()<T*f[1]/(dy===-1?220:150)){setBlock(bx,by,bz,Math.random()<.65?FIRE:AIR)}}
+    if(Math.random()<T*f[1]/(dy===-1?330:230)){setBlock(bx,by,bz,Math.random()<.5?FIRE:AIR)}}
   // pula para o ar ao lado de coisas inflamáveis (mais fácil para cima, como no clássico)
   for(let i=0;i<3;i++){const dx=Math.floor(Math.random()*3)-1,dz=Math.floor(Math.random()*3)-1,dy=Math.floor(Math.random()*4)-1;if(!dx&&!dy&&!dz)continue;
     const ax=x+dx,ay=y+dy,az=z+dz;if(getBlock(ax,ay,az)!==AIR)continue;const e=flamNear(ax,ay,az);
-    if(e&&Math.random()<T*e/(dy>0?40:70)*(dy>1?.5:1))setBlock(ax,ay,az,FIRE)}}
+    if(e&&Math.random()<T*e/(dy>0?70:120)*(dy>1?.5:1))setBlock(ax,ay,az,FIRE)}}
 
 // ---- espada: o braço inteiro faz o golpe (gira no ombro) e a espada só acompanha no punho ----
 // três golpes que se alternam: corte da direita para a esquerda, corte de cima na diagonal e estocada
@@ -15690,7 +15713,7 @@ const BOSS_DROP={rei_ossudo:TROPHY_CROWN,dragao_magma:TROPHY_SCALE,golem_tempest
     const c=S.paint(k,f,x,y,w,h,n);if(k==='head'&&f==='F'&&y>=2&&y<=4&&c&&c[0]+c[1]+c[2]<180)return GLOW([255,70,40],1);   // olhos em brasa
     return c},loot:[]})}
 // ---- Dragão de Magma: maior, com espinhos de lava nas costas, chifres compridos, asas de membrana rachada e olhos de fogo ----
-mobType('dragao_magma',{name:'Dragão de Magma',art:'o',cat:'hostile',layer:'h',size:[3.9,3],hp:460,speed:6.5,anim:'bird',flying:true,scale:3,sense:64,glowPx:true,boss:{col:'#ff7a30'},
+mobType('dragao_magma',{name:'Dragão de Magma',art:'o',cat:'hostile',layer:'h',size:[3.9,3],hitR:4,hitDn:1,hp:460,speed:6.5,anim:'bird',flying:true,scale:3,sense:64,glowPx:true,boss:{col:'#ff7a30'},
   parts:[{k:'body',s:[10,8,22],piv:[0,10,0],off:[0,0,0]},{k:'neck',s:[5,5,10],piv:[0,12,-10],off:[0,1,-5],rot:[.35,0,0]},{k:'head',s:[7,6,11],piv:[0,15,-19],off:[0,0,-4]},
     {k:'jaw',s:[6,2,9],piv:[0,0,0],off:[0,-3.5,-4],parent:'head'},{k:'hornL',s:[2,2,9],piv:[0,0,0],off:[-2.5,3.5,4],parent:'head',rot:[.55,-.2,0]},{k:'hornR',s:[2,2,9],piv:[0,0,0],off:[2.5,3.5,4],parent:'head',rot:[.55,.2,0]},
     {k:'wingR',s:[32,1,18],piv:[5,13,-2],off:[16,0,3]},{k:'wingL',s:[32,1,18],piv:[-5,13,-2],off:[-16,0,3]},
@@ -15717,7 +15740,7 @@ mobType('dragao_magma',{name:'Dragão de Magma',art:'o',cat:'hostile',layer:'h',
 // ---- comportamento ----
 // ---- Leviatã: monstro gigante do mar fundo (camada de água do mundo oco) ----
 // corpo de serpente em cinco partes que ondulam, cabeça com crista de chifres, placas nas costas que brilham em ciano e olhos amarelos
-mobType('leviata',{name:'Leviatã',art:'o',cat:'hostile',layer:'w',aquatic:true,glowPx:true,size:[5,4],hp:650,speed:7,anim:'levi',scale:2.6,sense:70,kb:30,boss:{col:'#3ad6e8'},
+mobType('leviata',{name:'Leviatã',art:'o',cat:'hostile',layer:'w',aquatic:true,glowPx:true,size:[5,4],hitR:5.2,hitDn:1.5,hp:650,speed:7,anim:'levi',scale:2.6,sense:70,kb:30,boss:{col:'#3ad6e8'},
   parts:[{k:'body',s:[20,18,22],piv:[0,10,0],off:[0,0,0]},
     {k:'head',s:[16,13,18],piv:[0,12,-11],off:[0,0,-9]},{k:'jaw',s:[14,4,15],piv:[0,-5,-3],off:[0,-2,-7],parent:'head'},
     {k:'crestA',s:[2,9,10],piv:[0,6,-2],off:[0,4,1],parent:'head',rot:[-.5,0,0]},{k:'hornR',s:[2,2,10],piv:[6,5,-1],off:[0,0,5],parent:'head',rot:[.45,.35,0]},{k:'hornL',s:[2,2,10],piv:[-6,5,-1],off:[0,0,5],parent:'head',rot:[.45,-.35,0]},
@@ -15780,9 +15803,12 @@ function dragonAI(m,dt,d,pt){const H=m.home||(m.home=[m.p.x,m.p.y,m.p.z]);m.circ
 // com menos da metade da vida fica furioso e faz um redemoinho que puxa você ----
 const LEVB=[];let levMat=null;
 function leviSea(m){const d=dimOf(m.p.x);return d<0?DIM_FL[-d]:HSEA}
-function leviAI(m,dt,pt){m.ab=m.ab??0;m.ab2=m.ab2??2;const H=m.home||(m.home=[m.p.x,m.p.y,m.p.z]),sl=leviSea(m),col=colCached(Math.floor(m.p.x),Math.floor(m.p.z)),lo=col.hf+3,hi=sl-3;
-  m.ab3=(m.ab3||8)-dt;const rage=m.hp<m.t.hp*.5,dx=pos.x-m.p.x,dy=pos.y+1-(m.p.y+2),dz=pos.z-m.p.z,d=Math.hypot(dx,dy,dz),wet=isWater(getBlock(Math.floor(pos.x),Math.floor(pos.y+1),Math.floor(pos.z)));
-  const hunt=pt&&d<60&&(wet||d<14);m.circ=(m.circ||Math.random()*6.28)+dt*(hunt?.9:.35);
+// a água de verdade em volta do Leviatã: de onde até onde ela vai nesta coluna (serve no mar do mundo oco, no abismo e em qualquer água funda)
+function leviWater(m){const bx=Math.floor(m.p.x),bz=Math.floor(m.p.z),y0=Math.floor(m.p.y+1);if(!isWater(getBlock(bx,y0,bz)))return null;
+  let top=y0,bot=y0;while(top<CH-1&&top-y0<60&&isWater(getBlock(bx,top+1,bz)))top++;while(bot>1&&y0-bot<60&&isWater(getBlock(bx,bot-1,bz)))bot--;return[bot,top]}
+function leviAI(m,dt,pt){m.ab=m.ab??0;m.ab2=m.ab2??2;const H=m.home||(m.home=[m.p.x,m.p.y,m.p.z]),WL=leviWater(m),sl=WL?WL[1]+1:leviSea(m),col=colCached(Math.floor(m.p.x),Math.floor(m.p.z)),hi=sl-1.6,lo=Math.min(hi,WL?WL[0]+1.5:col.hf+3);   // sobe até logo abaixo da superfície para pegar quem está nadando ou no barco
+  m.ab3=(m.ab3||8)-dt;const rage=m.hp<m.t.hp*.5,dx=pos.x-m.p.x,dy=pos.y+1-(m.p.y+2),dz=pos.z-m.p.z,d=Math.hypot(dx,dy,dz),wb=(yy)=>isWater(getBlock(Math.floor(pos.x),Math.floor(yy),Math.floor(pos.z))),wet=wb(pos.y+1)||wb(pos.y+.2)||wb(pos.y-.6)||!!riding;   // na água, boiando ou de barco
+  const hunt=pt&&d<64&&(wet||d<18);m.circ=(m.circ||Math.random()*6.28)+dt*(hunt?.9:.35);
   let tx=H[0]+Math.cos(m.circ)*16,ty=H[1]+6+Math.sin(m.circ*1.7)*3,tz=H[2]+Math.sin(m.circ)*16,sp=5;
   if(hunt){m.lg=(m.lg??3)-dt;if(m.lg<=0&&!(m.charge>0)){m.lunge=1.8;m.lg=rage?3.5:5.5}m.lunge=Math.max(0,(m.lunge||0)-dt);   // de tempos em tempos avança para morder
     const keep=m.lunge>0?1.5:m.charge>0?14:9,k=d>keep?1:-.6;tx=m.p.x+dx*k+Math.cos(m.circ)*4;ty=pos.y+1;tz=m.p.z+dz*k+Math.sin(m.circ)*4;sp=(rage?9.5:7.5)*(m.charge>0?.35:m.lunge>0?1.6:1)}
@@ -15792,7 +15818,8 @@ function leviAI(m,dt,pt){m.ab=m.ab??0;m.ab2=m.ab2??2;const H=m.home||(m.home=[m.
   const face=hunt&&(m.charge>0||d<16)?Math.atan2(-dx,-dz):Math.atan2(-m.v.x,-m.v.z);m.yaw=m.body=m.yaw+wrapA(face-m.yaw)*Math.min(1,dt*3);
   m.onGround=false;m.inWater=true;m.walk+=dt*(1.5+Math.hypot(m.v.x,m.v.z)*.25);m.amp=Math.min(1,Math.hypot(m.v.x,m.v.z)/6);
   if(hunt){
-    if(d<6.5&&m.ab<=0){m.ab=rage?1.1:1.6;m.jawT=.45;hurtPlayer(rage?12:9,'mob',{x:m.p.x,z:m.p.z,t:m.t,m});vel.x+=dx/(d||1)*9;vel.z+=dz/(d||1)*9;vel.y=Math.max(vel.y,5)}   // mordida
+    const hd=(()=>{const h=leviHead(m);return Math.hypot(h[0]-pos.x,h[1]-pos.y-1,h[2]-pos.z)})();
+    if((d<6.5||hd<4.2)&&m.ab<=0){m.ab=rage?1.1:1.6;m.jawT=.45;hurtPlayer(rage?12:9,'mob',{x:m.p.x,z:m.p.z,t:m.t,m});vel.x+=dx/(d||1)*9;vel.z+=dz/(d||1)*9;vel.y=Math.max(vel.y,5)}   // mordida
     if(m.charge>0){m.charge-=dt;m.jawT=.3;if(Math.random()<dt*30){const h=leviHead(m);fxAdd(h[0]+(Math.random()-.5)*2,h[1]+(Math.random()-.5)*2,h[2]+(Math.random()-.5)*2,(h[0]-pos.x)*-.2,(h[1]-pos.y)*-.2,(h[2]-pos.z)*-.2,.5,.95,1,.25,.4,0)}
       if(m.charge<=0){const h=leviHead(m);leviBeam(h[0],h[1],h[2],pos.x,pos.y+1,pos.z);m.ab2=rage?4:6.5}}
     else if(m.ab2<=0&&d<38&&d>5){m.charge=1.2;m.ab2=99;toast('O Leviatã está juntando água na boca!',1100)}
@@ -17044,7 +17071,7 @@ bossDied=function(m){if(m.dvMin){m.bossDone=1;return}return _bossDiedDvMin(m)};
 // solta: Coroa do Rei Espantalho, muita pólvora de abóbora e as coisas de sempre dos chefes
 // =====================================================================
 const RE_LEG=quadLegs(2,22,3,1.6,22).map(q=>({...q,rot:[q.k.includes('F')?.14:-.14,0,q.k.endsWith('R')?.12:-.12]}));   // pernas de pau longas
-mobType('rei_espantalho',{name:'Rei Espantalho',art:'o',cat:'hostile',layer:'c',size:[2.6,13.3],hp:380,speed:2.6,anim:'quad',scale:3.5,sense:44,glowPx:true,kb:14,
+mobType('rei_espantalho',{name:'Rei Espantalho',art:'o',cat:'hostile',layer:'c',size:[2.6,13.3],hitR:2.6,hp:380,speed:2.6,anim:'quad',scale:3.5,sense:44,glowPx:true,kb:14,
   attack:{dmg:9,cd:1.3,reach:4.2},boss:{col:'#ff8a20'},texW:128,
   parts:[...RE_LEG,
     {k:'skirt',s:[10,3,6],piv:[0,23,0],off:[0,0,0]},
@@ -17126,6 +17153,7 @@ animMob=function(m,dt){_animMobRe(m,dt);if(m.t.key!=='rei_espantalho'||!m.g?.P)r
   if(P.scy)P.scy.piv.rotation.x=P.scy.base[0]+(wind?-.5:Math.sin(t*1.3)*.08)+(run?.6:0);
   if(P.head){P.head.piv.rotation.z=Math.sin(t*1.1)*.05;P.head.piv.rotation.x=wind?-.15:0}
   for(let i=0;i<6;i++){const c=P['cr'+i];if(c)c.piv.rotation.y=Math.sin(t*1.5+i)*.15}}
+
 
 const _orgM=new THREE.Matrix4();
 // =====================================================================
@@ -17293,6 +17321,9 @@ function lavaSched(x,y,z,d=LAVA_TICK){if(y<0||y>=CH)return;const k=x+','+y+','+z
 function lavaPoke(x,y,z){if(isLava(getBlock(x,y,z)))lavaSched(x,y,z);for(const[dx,dy,dz]of FN6)if(isLava(getBlock(x+dx,y+dy,z+dz)))lavaSched(x+dx,y+dy,z+dz)}
 const _setBlockLava=setBlock;
 setBlock=function(x,y,z,b){const r=_setBlockLava(x,y,z,b);if(r!==false)lavaPoke(x,y,z);return r};
+// a água que escorre (fluids) grava em lote: a lava vizinha também precisa saber, senão água e lava ficam lado a lado sem virar pedra
+const _setBlocksLava=setBlocks;
+setBlocks=function(list){const r=_setBlocksLava(list);if(list&&list.length<6000)for(const q of list)if(isWater(q[3]))lavaPoke(q[0],q[1],q[2]);return r};
 // as mesmas regras da água (fluids.js), com a lava: fonte espalha 7 blocos, cai em cascata, procura a descida mais perto,
 // seca sem fonte e duas fontes vizinhas criam outra
 const llv=b=>LAVA_K[b],lid=l=>LAVA_LV[l];
@@ -17320,11 +17351,12 @@ function lavaStep(x,y,z){let b=getBlock(x,y,z),L=llv(b);if(L<0)return;
   if(llv(bl)>=0&&L!==0)return;
   const next=L===8?1:L+1;if(next>7)return;
   for(const d of lFlowDirs(x,y,z)){const[dx,dz]=FDIR[d],nx=x+dx,nz=z+dz,n=getBlock(nx,y,nz);
-    if(isWater(n)&&!WLOG[n]){setBlock(nx,y,nz,COBBLE);fizz(nx,y,nz);continue}
+    if(isWater(n)&&!WLOG[n]){if(L!==0){setBlock(x,y,z,COBBLE);fizz(x,y,z);return}continue}   // escorrendo para a água: a própria lava esfria e vira pedregulho (a água não vira pedra)
     if(lCanFill(n,next))lavaSet(nx,y,nz,lid(next))}
   // queima: o que é inflamável encostado na lava pega fogo
   for(const[dx,dy,dz]of FN6){const n=getBlock(x+dx,y+dy,z+dz);if(FLAM.has(n)&&Math.random()<.35){setBlock(x+dx,y+dy,z+dz,FIRE)}}}
-function fizz(x,y,z){try{const ac=audio?.(),v=volAt?.(x,y,z,16)||0;if(!ac||v<=0)return;const t=ac.currentTime,n=ac.createBufferSource(),buf=ac.createBuffer(1,ac.sampleRate*.4,ac.sampleRate),d=buf.getChannelData(0);
+function fizz(x,y,z){for(let i=0;i<10;i++)fxAdd(x+.2+Math.random()*.6,y+.8+Math.random()*.4,z+.2+Math.random()*.6,(Math.random()-.5)*.6,1.2+Math.random()*1.4,(Math.random()-.5)*.6,.85,.85,.88,.55+Math.random()*.4,1+Math.random(),-1);   // vapor subindo
+  try{const ac=audio?.(),v=volAt?.(x,y,z,16)||0;if(!ac||v<=0)return;const t=ac.currentTime,n=ac.createBufferSource(),buf=ac.createBuffer(1,ac.sampleRate*.4,ac.sampleRate),d=buf.getChannelData(0);
   for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2);n.buffer=buf;const g=ac.createGain(),f=ac.createBiquadFilter();f.type='highpass';f.frequency.value=1800;g.gain.value=.25*v;n.connect(f).connect(g).connect(ac.destination);n.start(t)}catch(_){}}
 // fogo: de vez em quando a lava acende o que é inflamável perto dela
 let lavaFireT=0;
@@ -18084,6 +18116,7 @@ function step(dt){
   if(pose==='crouch'||pose==='crawl')sp=Math.min(sp,CFG.walk*.32);   // agachado ou rastejando: devagar
   if(inWater&&!flying)sp*=pose==='swim'?1.05:.55;
   if(!flying&&VIT.fx.speed)sp*=1.35+.25*((VIT.fxL?.speed||1)-1);                    // efeito de rapidez
+  if(!flying&&armor[0]?.id===TROPHY_CROWN)sp*=1.25;                                  // Coroa do Rei Ossudo: agilidade
   if(!flying&&VIT.fx.slow)sp*=Math.max(.15,1-.15*(VIT.fxL?.slow||1));                // lentidão
   sp=encSpeed(sp,pose);                                                          // passos aquáticos e passo furtivo
   const onHoney=!flying&&onGround&&getBlock(Math.floor(pos.x),Math.floor(pos.y-.05),Math.floor(pos.z))===HONEY_BLOCK;if(onHoney)sp*=.4;   // o mel gruda nos pés
@@ -18106,7 +18139,7 @@ function step(dt){
   else if(climbing){vel.y=jump||iz>.3?3.6:shift?0:-1.6;vel.x*=.6;vel.z*=.6}       // sobe com Espaço/frente, Shift segura
   else if(pose==='swim'){const ty=lookV.y*sp*Math.max(0,iz)+(jump?2:0);vel.y+=(ty-vel.y)*Math.min(1,6*dt)}   // nado rápido: segue a mira (mergulha olhando para baixo)
   else if(inWater){vel.y+=CFG.gravity*.25*dt;vel.y*=Math.pow(.15,dt);if(jump)vel.y=Math.min(vel.y+30*dt,3.2)}
-  else{vel.y+=CFG.gravity*dt*(VIT.fx.slowfall&&vel.y<0?.12:1);if(jump&&onGround){vel.y=CFG.jump*(VIT.fx.jump?1.18+.12*(VIT.fxL?.jump||1):1)*(onHoney?.55:1);exhaust(.05)}}
+  else{vel.y+=CFG.gravity*dt*(VIT.fx.slowfall&&vel.y<0?.12:1);if(jump&&onGround){vel.y=CFG.jump*(VIT.fx.jump?1.18+.12*(VIT.fxL?.jump||1):1)*(armor[0]?.id===TROPHY_CROWN?1.22:1)*(onHoney?.55:1);exhaust(.05)}}
   vel.y=Math.max(vel.y,VIT.fx.slowfall?-3.2:-50);if(inWeb&&!VIT.fx.weave)vel.y=Math.max(-1,Math.min(vel.y,1.2));
   onGround=false;
   const[mx,mz]=edgeGuard(vel.x*dt,vel.z*dt);if(mx!==vel.x*dt)vel.x=0;if(mz!==vel.z*dt)vel.z=0;   // agachado não cai da beirada
