@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "0.94.2",
+      "date": "2027-01-01",
+      "notes": [
+        "Móveis funcionando com a mão vazia e no Criativo/Comando: bancada, cadeira, sofá, abajur, cortina, pia; armário, cômoda, geladeira e lixeira abrem em qualquer modo."
+      ],
+      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.94.2-jogo.zip",
+      "sha256": "ab821652dfea79f57c8d36cdba3e359d5b56abfca4c04c382ca1362b972309aa",
+      "size": 895571
+    },
+    {
       "version": "0.94.1",
       "date": "2027-01-01",
       "notes": [
@@ -9,16 +19,6 @@
       "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.94.1-jogo.zip",
       "sha256": "7875632dc87787e9c5f3c99b3958081184128aeaedd71548da413c3d521ed84d",
       "size": 895310
-    },
-    {
-      "version": "0.94",
-      "date": "2027-01-01",
-      "notes": [
-        "Devorador: seis braços, levanta e solta bichos e jogadores, nunca some, persegue em qualquer camada cavando até você, come cada vez mais rápido na forma final e caça o jogador mais forte."
-      ],
-      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.94-jogo.zip",
-      "sha256": "74ee142a38f86fa46b333990c1500f47aa7aa514662e97c0644b17560fc2081d",
-      "size": 895229
     }
   ]
 }

@@ -1,5 +1,13 @@
 [
  {
+  "version": "0.94.2",
+  "notes": [
+   "Móveis funcionam com a mão vazia: bancada de marcenaria, cadeira, sofá, abajur, cortina e pia não são mais levantados ao clicar (com Shift você ainda pode pegar e mudar de lugar)",
+   "Armário, cômoda, geladeira e lixeira abrem também no Criativo e no modo Comando",
+   "O tear de pele e o cortador de pedra também não são mais levantados com a mão vazia"
+  ]
+ },
+ {
   "version": "0.94.1",
   "notes": [
    "A barra de vida dos chefes some quando você abre a pausa, o inventário, o mapa, baús, bancadas ou outras telas, e volta ao fechar",

@@ -303,7 +303,7 @@ body.title .hud,body.title #cross,body.title #modeTag,body.title #compass,body.t
     <button class="mc" id="tOpts">Opções…</button>
     <button class="mc" id="tHelp">Como jogar</button>
   </div>
-  <div class="tfoot"><span>Losttry CT · versão 0.94.1</span><span>Em desenvolvimento</span></div>
+  <div class="tfoot"><span>Losttry CT · versão 0.94.2</span><span>Em desenvolvimento</span></div>
 </div>
 
 <!-- ESCOLHER MUNDO -->
@@ -10768,7 +10768,7 @@ const slotsFor=k=>{if(k.startsWith('boat:'))return CHEST_N;if(k.startsWith('bund
 const chestOf=k=>{if(!chests.has(k)){chests.set(k,new Array(slotsFor(k)).fill(null));fillGenChest(k)}return chests.get(k)};   // baú do mundo: sorteia o tesouro na primeira vez
 function openChest(k){
   if(paused||mapOpen||sOpen)return;
-  if(!surv()){toast('No modo Criativo o baú fica fechado: os blocos estão todos no inventário (E)',2200);return}
+  if(!surv()&&!mvStoreAt(k)){toast('No modo Criativo o baú fica fechado: os blocos estão todos no inventário (E)',2200);return}   // armário, cômoda, geladeira e lixeira abrem em qualquer modo
   {const[x,y,z]=k.split(',').map(Number);$('chestBox').querySelector('h3').textContent=k.startsWith('brew:')?'Suporte de poções':k.startsWith('cart:')?'Carrinho':k.startsWith('bundle:')?'Saco':k.startsWith('boat:')?'Baú do barco':FAM[getBlock(x,y,z)]?.kind==='barrel'?'Barril':BLOCKS[BASE[getBlock(x,y,z)]||getBlock(x,y,z)]?.name||'Baú'}
   chestKey=k;chestOf(k);furnKey=null;craftN=2;refreshCraft();sOpen=true;sOv.hidden=false;drawSInv();
   sTip.innerHTML='Arraste itens entre o <b>baú</b> e a mochila. Shift+clique manda direto para o outro lado.';releaseMouse();
@@ -11263,7 +11263,7 @@ function tryGrab(){
       if(B.unbreakable||isWater(b)||K==='door'||K==='bedpart')return false;
       // blocos que se usam (mesa, fornalha, baú, cama, alçapão, portão): clique abre; Shift + clique pega
       const sneak=keys.ShiftLeft||keys.ShiftRight;
-      if(!sneak&&(b===CRAFTING_TABLE||IS_FURN[b]||IS_CHEST[b]||IS_BED[b]||K==='trapdoor'||K==='gate'||K==='bulb'||K==='composter'||K==='campfire'||K==='pot'||K==='cake'||K==='candlecake'||SIGNISH[b]||IS_SHELF[b]||IS_ANVIL[b]>=0||IS_GRIND[b]||IS_CBOOK[b]||IS_DPOT[b]||K==='cauldron'))return false;
+      if(!sneak&&(b===CRAFTING_TABLE||mvUsable(b)||IS_FURN[b]||IS_CHEST[b]||IS_BED[b]||K==='trapdoor'||K==='gate'||K==='bulb'||K==='composter'||K==='campfire'||K==='pot'||K==='cake'||K==='candlecake'||SIGNISH[b]||IS_SHELF[b]||IS_ANVIL[b]>=0||IS_GRIND[b]||IS_CBOOK[b]||IS_DPOT[b]||K==='cauldron'))return false;
       const wt=blockWeight(b);
       if(S&&wt>GRAB_MAX){toast(`<b>${esc(B.name)}</b> é pesado demais para levantar`,1500);return true}
       const k=x+','+y+','+z,data={chest:chests.get(k),furn:furnaces.get(k),sap:saplings.get(k),bed:bedPt&&bedPt[0]===x&&bedPt[1]===y&&bedPt[2]===z};
@@ -15453,6 +15453,9 @@ function moveisUse(t){const b=t.b;
       toast(id===BUCKET?'Encheu o balde na pia':'Encheu o frasco na pia',1000);return true}
     toast('A pia enche <b>balde</b> e <b>frasco de vidro</b> com água',1300);return true}
   return false}
+// móveis que se usam com o clique direito (com a mão vazia também: não são levantados, a não ser com Shift)
+function mvUsable(b){return MV_BENCH.includes(b)||MV_SEAT.has(b)||b===MV_LAMP||b===MV_LAMP_ON||MV_CURT.includes(b)||MV_CURT_O.includes(b)||MV_SINK.includes(b)||b===FUR_LOOM||b===STONECUTTER}
+function mvStoreAt(k){if(typeof k!=='string'||!/^-?\d/.test(k))return false;const[x,y,z]=k.split(',').map(Number),b=getBlock(x,y,z);return MV_CAB.includes(b)||MV_DRAW.includes(b)||b===MV_TRASH||b===FRIDGE||FRIDGE_F.includes(b)}
 const _utilUseMv=utilUse;
 utilUse=function(t){return moveisUse(t)||_utilUseMv(t)};
 // ---- lixeira: o que fica dentro some quando você fecha a tampa ----
