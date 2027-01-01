@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "0.99",
+      "date": "2027-01-01",
+      "notes": [
+        "Espreitador no escuro profundo do mundo oco, Olho do Espreitador que teletransporta, estrelas azuis no Devorador."
+      ],
+      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.99-jogo.zip",
+      "sha256": "f2f558b4a047ae7a8a86eacc2b7e95e548958ae913620b91428257ebe8a196ea",
+      "size": 928056
+    },
+    {
       "version": "0.98",
       "date": "2027-01-01",
       "notes": [
@@ -9,16 +19,6 @@
       "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.98-jogo.zip",
       "sha256": "bd25f6b9e8ce290026acdc198c28ce09a6b30f271f97de8dfa6aee0600c5610c",
       "size": 923384
-    },
-    {
-      "version": "0.97.2",
-      "date": "2027-01-01",
-      "notes": [
-        "O Devorador na forma definitiva agora tem três feixes, um em cada cabeça."
-      ],
-      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.97.2-jogo.zip",
-      "sha256": "4a85e93c85261b7fc5b93ba227ed3011976025a768f2fedd7eb26ce702258d4f",
-      "size": 917443
     }
   ]
 }

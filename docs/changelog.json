@@ -1,5 +1,15 @@
 [
  {
+  "version": "0.99",
+  "notes": [
+   "Espreitador: mob novo do escuro profundo (o bioma de sculk do mundo oco). Alto, preto e roxo bem escuro, com um olho só e tentáculos no queixo e nas costas",
+   "Ele é neutro: olhe no olho dele e ele grita, treme e vem atrás de você se teletransportando. Com a Coroa do Rei Espantalho ou uma abóbora esculpida na cabeça ele não percebe",
+   "Foge da água se teletransportando, muda de lugar sozinho e às vezes carrega um bloco do chão por aí (e larga em outro lugar)",
+   "Solta o Olho do Espreitador: arremesse com o clique direito e você é levado até onde ele cair",
+   "Devorador: estrelas azuis, e os olhos das cabeças do lado agora são roxos como o da cabeça do meio"
+  ]
+ },
+ {
   "version": "0.98",
   "notes": [
    "Sinalizador: 5 vidros, a Estrela das Memórias e 3 obsidianas. Solta um feixe de luz que se vê de longe e, diferente do Minecraft, aponta para onde você quiser: clique direito nele e mire. Shift + clique direito volta a luz para cima",
