@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "0.93.3",
+      "date": "2027-01-01",
+      "notes": [
+        "Bomba Potente (1% de dano) e nova Bomba Formidável (8 potentes + pólvora de abóbora): no núcleo exposto mata o Devorador na hora; coberto, 2%."
+      ],
+      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.93.3-jogo.zip",
+      "sha256": "b3fb362feb1cbcdabc070178094133bc4c96a69dfa78bd0590ab2bce77510e12",
+      "size": 890566
+    },
+    {
       "version": "0.93.2",
       "date": "2027-01-01",
       "notes": [
@@ -9,16 +19,6 @@
       "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.93.2-jogo.zip",
       "sha256": "69c098ac17580a5b9ecd4be9aef4a24f14de1a1298b013efd7b35cd27a1573ee",
       "size": 889146
-    },
-    {
-      "version": "0.93.1",
-      "date": "2027-01-01",
-      "notes": [
-        "Devorador de Memórias com visual novo: três bocas com olhos dentro, corpo de costelas com o altar no meio, pele e tentáculos na fase 2 e olhos pelo corpo na fase 3. Cresce 2x e 3x."
-      ],
-      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.93.1-jogo.zip",
-      "sha256": "d332dd4c7133c244004f7bd08834b5a1532120c118a6dc9e1c86224539b420b0",
-      "size": 887160
     }
   ]
 }

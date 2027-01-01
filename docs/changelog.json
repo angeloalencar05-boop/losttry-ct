@@ -1,5 +1,14 @@
 [
  {
+  "version": "0.93.3",
+  "notes": [
+   "A bomba antiga agora se chama Bomba Potente e tira só 1% da vida do Devorador",
+   "Nova Bomba Formidável: 8 Bombas Potentes em volta de 1 pólvora de abóbora",
+   "Se a Bomba Formidável acertar o núcleo (o altar entre as costelas) enquanto ele está exposto, nas fases 1 e 2, o Devorador morre na hora",
+   "Se errar o núcleo, ou se ele já estiver coberto (fase 3 em diante), ela tira só 2%"
+  ]
+ },
+ {
   "version": "0.93.2",
   "notes": [
    "Os blocos que o Devorador puxa voam com a forma e a textura de verdade, e alguns ficam girando em volta dele",
