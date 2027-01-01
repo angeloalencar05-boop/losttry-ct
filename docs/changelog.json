@@ -1,5 +1,12 @@
 [
  {
+  "version": "0.93.4",
+  "notes": [
+   "A Bomba Formidável virou um bloco: casca escura com cintas de bronze e um núcleo violeta aceso",
+   "Clique direito arremessa; agachado (Shift + clique direito) coloca o bloco no chão"
+  ]
+ },
+ {
   "version": "0.93.3",
   "notes": [
    "A bomba antiga agora se chama Bomba Potente e tira só 1% da vida do Devorador",
