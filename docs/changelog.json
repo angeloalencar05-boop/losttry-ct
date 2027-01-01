@@ -1,5 +1,14 @@
 [
  {
+  "version": "0.97",
+  "notes": [
+   "Conquistas: 35 conquistas em árvore em três abas (Início, Aventura e Chefes). Abra com a tecla L ou no menu de pausa. Cada mundo guarda as suas",
+   "Trilha sonora original de suspense e terror para o Devorador: só toca quando ele está à vista e fica mais intensa a cada fase",
+   "Derrota do Devorador: ele fica parado no ar, sobe girando, grita, solta feixes de luz e explode num clarão antes de soltar o Coração das Memórias",
+   "Devorador bem mais leve: come no máximo 70 blocos por segundo, grava tudo de uma vez por quadro, chama enxames menores e não faz sombra nas formas gigantes"
+  ]
+ },
+ {
   "version": "0.96",
   "notes": [
    "Trilhos: a rampa agora é uma subida lisa, com os trilhos contínuos (antes aparecia picotada)",

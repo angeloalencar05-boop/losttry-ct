@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "0.97",
+      "date": "2027-01-01",
+      "notes": [
+        "Conquistas em árvore (tecla L), trilha sonora de terror do Devorador, animação de derrota dele e Devorador sem travar."
+      ],
+      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.97-jogo.zip",
+      "sha256": "07f2913f434116df0312dc6a973a80be70b9fa557be92c5479e4bbf9fa58573f",
+      "size": 916633
+    },
+    {
       "version": "0.96",
       "date": "2027-01-01",
       "notes": [
@@ -9,16 +19,6 @@
       "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.96-jogo.zip",
       "sha256": "ef2b2f0c4307bf19ea6f329680f0ff190ce821f3d88d54477e5b5709bd508414",
       "size": 905207
-    },
-    {
-      "version": "0.95.2",
-      "date": "2027-01-01",
-      "notes": [
-        "A lanterna ficou maior na mão e no chão."
-      ],
-      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.95.2-jogo.zip",
-      "sha256": "492c187a10305a846d1ddaf6ac652108d50abcae02692e4ded12ac1ed4a038fd",
-      "size": 903065
     }
   ]
 }
