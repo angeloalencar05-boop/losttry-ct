@@ -1,5 +1,13 @@
 [
  {
+  "version": "0.94.3",
+  "notes": [
+   "Lajes verticais: cada uma das 61 lajes ganhou uma versão em pé, encostada no lado para onde você olha",
+   "Receita: 3 lajes empilhadas na vertical dão 3 lajes verticais; uma laje vertical volta a ser laje; também saem no cortador de pedra",
+   "Os blocos do bioma de sculk agora são roxos, com veios violeta que brilham"
+  ]
+ },
+ {
   "version": "0.94.2",
   "notes": [
    "Móveis funcionam com a mão vazia: bancada de marcenaria, cadeira, sofá, abajur, cortina e pia não são mais levantados ao clicar (com Shift você ainda pode pegar e mudar de lugar)",

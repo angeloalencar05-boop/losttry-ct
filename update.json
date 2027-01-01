@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "0.94.3",
+      "date": "2027-01-01",
+      "notes": [
+        "Lajes verticais para todas as 61 lajes (3 lajes em coluna = 3 verticais) e sculk roxo."
+      ],
+      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.94.3-jogo.zip",
+      "sha256": "c434c15a41ebe6f14b996ff37598687700eaa4133fa6b90fbc764bedfe5caab3",
+      "size": 896918
+    },
+    {
       "version": "0.94.2",
       "date": "2027-01-01",
       "notes": [
@@ -9,16 +19,6 @@
       "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.94.2-jogo.zip",
       "sha256": "ab821652dfea79f57c8d36cdba3e359d5b56abfca4c04c382ca1362b972309aa",
       "size": 895571
-    },
-    {
-      "version": "0.94.1",
-      "date": "2027-01-01",
-      "notes": [
-        "A barra de vida dos chefes some ao abrir pausa, inventário, mapa, baús e outras telas."
-      ],
-      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.94.1-jogo.zip",
-      "sha256": "7875632dc87787e9c5f3c99b3958081184128aeaedd71548da413c3d521ed84d",
-      "size": 895310
     }
   ]
 }
