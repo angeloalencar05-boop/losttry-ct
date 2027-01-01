@@ -1,5 +1,11 @@
 [
  {
+  "version": "0.95.2",
+  "notes": [
+   "A lanterna ficou maior na mão (primeira e terceira pessoa) e como item no chão"
+  ]
+ },
+ {
   "version": "0.95.1",
   "notes": [
    "Corrigido: o jogo travava ao quebrar ou pegar a lanterna"

@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "0.95.2",
+      "date": "2027-01-01",
+      "notes": [
+        "A lanterna ficou maior na mão e no chão."
+      ],
+      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.95.2-jogo.zip",
+      "sha256": "492c187a10305a846d1ddaf6ac652108d50abcae02692e4ded12ac1ed4a038fd",
+      "size": 903065
+    },
+    {
       "version": "0.95.1",
       "date": "2027-01-01",
       "notes": [
@@ -9,16 +19,6 @@
       "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.95.1-jogo.zip",
       "sha256": "f52d14cb6efd890530556133d8b9dcfd939b31289ae30becdc9bdff09a2d49c7",
       "size": 903014
-    },
-    {
-      "version": "0.95",
-      "date": "2027-01-01",
-      "notes": [
-        "Rei Espantalho (chefe novo, enorme e esguio), Devorador chama enxames e chefes, rubi ultra raro, lanterna nova com corrente."
-      ],
-      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.95-jogo.zip",
-      "sha256": "bf9e4bee4fc094e4b49b9088a8182f9156fe1638453446afd5e1f838e02a3882",
-      "size": 903059
     }
   ]
 }
