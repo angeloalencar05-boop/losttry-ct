@@ -1,5 +1,14 @@
 [
  {
+  "version": "0.93.2",
+  "notes": [
+   "Os blocos que o Devorador puxa voam com a forma e a textura de verdade, e alguns ficam girando em volta dele",
+   "Nova fase 4 (4 vezes maior): pedaços do mundo que ele comeu grudam no corpo, nascem mais 6 tentáculos longos e chifres nas cabeças",
+   "Nova fase 5, a forma final (5 vezes maior): coroa de cacos acesos, olhos vermelhos enormes e uma nuvem escura em volta",
+   "Ele evolui comendo (150, 400, 750 e 1200 blocos) ou perdendo vida"
+  ]
+ },
+ {
   "version": "0.93.1",
   "notes": [
    "Devorador de Memórias com visual novo: três cabeças que são bocas que abrem e fecham, com um olho lá dentro",
