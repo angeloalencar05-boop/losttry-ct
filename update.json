@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "0.98",
+      "date": "2027-01-01",
+      "notes": [
+        "Sinalizador que aponta a luz, Estrela das Memórias, Devorador mais lento que persegue comendo o caminho, tentáculos nas costas e estrelas."
+      ],
+      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.98-jogo.zip",
+      "sha256": "bd25f6b9e8ce290026acdc198c28ce09a6b30f271f97de8dfa6aee0600c5610c",
+      "size": 923384
+    },
+    {
       "version": "0.97.2",
       "date": "2027-01-01",
       "notes": [
@@ -9,16 +19,6 @@
       "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.97.2-jogo.zip",
       "sha256": "4a85e93c85261b7fc5b93ba227ed3011976025a768f2fedd7eb26ce702258d4f",
       "size": 917443
-    },
-    {
-      "version": "0.97.1",
-      "date": "2027-01-01",
-      "notes": [
-        "O Devorador voltou a devorar e a passar de fase, e os buracos que ele abre aparecem sempre, sem travar."
-      ],
-      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.97.1-jogo.zip",
-      "sha256": "892f67f45d416e5f103209737bad00ff513c45ba3412e10082113cca53d04245",
-      "size": 917418
     }
   ]
 }

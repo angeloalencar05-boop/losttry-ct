@@ -1,5 +1,18 @@
 [
  {
+  "version": "0.98",
+  "notes": [
+   "Sinalizador: 5 vidros, a Estrela das Memórias e 3 obsidianas. Solta um feixe de luz que se vê de longe e, diferente do Minecraft, aponta para onde você quiser: clique direito nele e mire. Shift + clique direito volta a luz para cima",
+   "O Devorador de Memórias solta a Estrela das Memórias ao morrer",
+   "Devorador persegue como um jogador: não aparece mais do nada perto de você. Vem voando e comendo tudo no caminho, mesmo longe, onde o mundo não está carregado, e atravessa as camadas cavando. De tempos em tempos um aviso diz a que distância ele está",
+   "Devorador mais lento: anda no ritmo de um jogador correndo e voa mais devagar em volta de você",
+   "Come mais devagar nas primeiras fases; a velocidade alta ficou só para as formas finais",
+   "O terceiro feixe também puxa blocos, e cada bloco sobe até a boca da cabeça do feixe que o puxou",
+   "Tentáculos nas costas em todas as formas, e estrelas douradas no lugar das peças roxas de cima",
+   "Nova conquista: Luz apontada. As conquistas agora só contam no Sobrevivência"
+  ]
+ },
+ {
   "version": "0.97.2",
   "notes": [
    "Forma definitiva do Devorador: agora sai um feixe de cada uma das três cabeças, e os das laterais abrem um pouco para os lados. Os três sugam blocos e puxam o jogador"
