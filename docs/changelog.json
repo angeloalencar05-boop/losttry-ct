@@ -1,5 +1,14 @@
 [
  {
+  "version": "0.93.1",
+  "notes": [
+   "Devorador de Memórias com visual novo: três cabeças que são bocas que abrem e fecham, com um olho lá dentro",
+   "Fase 1: corpo de costelas com o altar dos chefes preso entre elas, do tamanho do Dragão de Magma",
+   "Fase 2: pele cobre parte dos ossos, nascem tentáculos que se mexem, e ele fica duas vezes maior",
+   "Fase 3: as costelas e o altar somem numa massa cheia de olhos que piscam, e ele fica três vezes maior"
+  ]
+ },
+ {
   "version": "0.93",
   "notes": [
    "Novo chefe final: Devorador de Memórias. Ele come os blocos em volta, cresce e evolui em 3 fases",

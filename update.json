@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "0.93.1",
+      "date": "2027-01-01",
+      "notes": [
+        "Devorador de Memórias com visual novo: três bocas com olhos dentro, corpo de costelas com o altar no meio, pele e tentáculos na fase 2 e olhos pelo corpo na fase 3. Cresce 2x e 3x."
+      ],
+      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.93.1-jogo.zip",
+      "sha256": "d332dd4c7133c244004f7bd08834b5a1532120c118a6dc9e1c86224539b420b0",
+      "size": 887160
+    },
+    {
       "version": "0.93",
       "date": "2027-01-01",
       "notes": [
@@ -9,16 +19,6 @@
       "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.93-jogo.zip",
       "sha256": "4fa958230d48a0ab791e95baf6ac20b6e0332c38cff4819df7622cfc6e19212d",
       "size": 885145
-    },
-    {
-      "version": "0.92.4",
-      "date": "2026-12-31",
-      "notes": [
-        "Espantalho com pernas mais curtas e mais fechadas."
-      ],
-      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.92.4-jogo.zip",
-      "sha256": "95c99b36aaad688409573ca54110e644836057efc7573a96e65be26a2912c6b5",
-      "size": 878168
     }
   ]
 }
