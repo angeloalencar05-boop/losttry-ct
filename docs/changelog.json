@@ -1,5 +1,11 @@
 [
  {
+  "version": "0.99.2",
+  "notes": [
+   "Máscara de pele de urso agora é uma placa reta cobrindo o rosto: no tear, desenhe o que quiser nela (o desenho ocupa a frente inteira), além de tingir com as 16 cores"
+  ]
+ },
+ {
   "version": "0.99.1",
   "notes": [
    "Máscara de pele de urso: a variante do boné, com cara de urso (orelhas, olhos vazados e focinho). Faça no tear de peles com 6 peles de urso",

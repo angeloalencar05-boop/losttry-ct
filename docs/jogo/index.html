@@ -303,7 +303,7 @@ body.title .hud,body.title #cross,body.title #modeTag,body.title #compass,body.t
     <button class="mc" id="tOpts">Opções…</button>
     <button class="mc" id="tHelp">Como jogar</button>
   </div>
-  <div class="tfoot"><span>Losttry CT · versão 0.99.1</span><span>Em desenvolvimento</span></div>
+  <div class="tfoot"><span>Losttry CT · versão 0.99.2</span><span>Em desenvolvimento</span></div>
 </div>
 
 <!-- ESCOLHER MUNDO -->
@@ -2149,7 +2149,7 @@ ARMOR[TROPHY_CROWN]={slot:0,mat:27,pts:2,dur:500};ARMOR[PUMPKIN_CROWN]={slot:0,m
 const MEMORY_STAR=IT('memory_star','Estrela das Memórias',{r:4});STACK1.add(MEMORY_STAR);
 const BEACON=vdef('beacon','Sinalizador',['beacon_top','beacon_side','beacon_bottom'],{light:15,r:3},null);TICK[BEACON]=1;   // marcado para achar os sinalizadores de cada pedaço do mundo
 const STALKER_EYE=IT('stalker_eye','Olho do Espreitador',{r:2});   // solto pelo Espreitador: arremessado, teletransporta você
-// máscara de pele de urso: a variante do boné — cara de urso com orelhas e focinho. Feita no tear com 6 peles; tinge e desenha como as outras peças (BEAR_ARMOR[c][4])
+// máscara de pele de urso: a variante do boné — uma placa reta no rosto, para desenhar o que quiser no tear. Feita no tear com 6 peles; tinge e desenha como as outras peças (BEAR_ARMOR[c][4])
 LOOM_COST.push(6);
 for(let c=0;c<17;c++){const mt=10+c,col=c?COLORS[c-1]:null;const id=vdef('armor_mask_'+mt,'Máscara de pele de urso'+(col?' ('+col[1]+')':''),'armor_mask_'+mt,{item:true,r:1,...(c?{hidden:true}:{})},null);
   ARMOR[id]={slot:0,mat:mt,pts:2,dur:AR_BASE[0]*20,mask:1};BEAR_ARMOR[c].push(id);BEAR_OF.set(id,[c,4])}
@@ -4925,8 +4925,8 @@ const TOOL_SHAPES=[];   // partes de cada ferramenta (1 cabo, 2 cabeça, 3 fio, 
     const top=Math.floor((16-sh2.length)/2);
     return sprite((x,y)=>{const row=sh2[y-top];if(!row)return null;const ch=row[x];return ch==='#'?(mt===8?[40,150,190]:dk):ch==='h'?hi:ch==='c'?(mt===8&&((x+(y>>1)*3)%6===0||x===7||x===8&&y%3===0)?[90,236,255]:(x+y)%5===0?dk.map((q,i)=>(q+c[i])/2):c):null})};   // escama de Leviatã: contorno e veios ciano
   for(let mt=0;mt<5;mt++)for(let s=0;s<4;s++)PAINT_EXTRA[`armor_${s}_${mt}`]=()=>armorIcon(s,mt);
-  // máscara de pele de urso: cara de urso com orelhas, olhos vazados e focinho
-  const MASK_IC=["................", "..###......###..", ".#hc#......#ch#.", ".#cc########cc#.", "..#hcccccccch#..", "..#c..cccc..c#..", "..#c..cccc..c#..", "..#cccccccccc#..", "..#ccc####ccc#..", "...#cc#..#cc#...", "...#ccc##ccc#...", "....#cccccc#....", ".....######.....", "................"];
+  // máscara de pele de urso: placa reta com a tira dos lados
+  const MASK_IC=["................", "................", "..############..", ".#hccccccccccc#.", ".#cccccccccccc#.", ".#cccccccccccc#.", ".#cccccccccccc#.", "##cccccccccccc##", ".#cccccccccccc#.", ".#cccccccccccc#.", ".#cccccccccccc#.", "..#cccccccccc#..", "...##########...", "................"];
   const maskIcon=mt=>{const c=AR_C[mt],dk=c.map(q=>q*.62),hi=c.map(q=>Math.min(255,q*1.25)),top=1;return sprite((x,y)=>{const row=MASK_IC[y-top];if(!row)return null;const ch=row[x];return ch==='#'?dk:ch==='h'?hi:ch==='c'?((x+y)%5===0?dk.map((q,i)=>(q+c[i])/2):c):null})};
   for(let m=10;m<27;m++)PAINT_EXTRA[`armor_mask_${m}`]=()=>maskIcon(m);
   PAINT_EXTRA.fur_coat=()=>armorIcon(1,6);for(let s=0;s<4;s++){PAINT_EXTRA[`armor_${s}_7`]=()=>armorIcon(s,7);PAINT_EXTRA[`armor_${s}_8`]=()=>armorIcon(s,8);PAINT_EXTRA[`armor_${s}_9`]=()=>armorIcon(s,9);for(let m=10;m<27;m++)PAINT_EXTRA[`armor_${s}_${m}`]=()=>armorIcon(s,m)}
@@ -8462,7 +8462,7 @@ sOv.addEventListener('pointerover',e=>{
     [WRITTEN_BOOK]:' · clique para ler · no atril, qualquer um lê',[LECTERN[0]]:' · ponha um livro em cima para todos lerem',[CONDUIT]:' · na água, cercado de prismarinho (16 ou mais), dá fôlego e visão; completo (42) ataca monstros',
     [GLOW_FRAME]:' · como a moldura, mas o item brilha no escuro',[HEART_SEA]:' · o coração do conduto',[NAUTILUS]:' · oito em volta do coração do mar fazem o conduto'});
   Object.assign(USE,{[MEMORY_STAR]:' · o Devorador de Memórias solta ao morrer · com 5 vidros e 3 obsidianas faz o <b>sinalizador</b>',[BEACON]:' · clique direito nele e depois mire: a luz aponta para onde você quiser · Shift + clique direito: luz para cima',[STALKER_EYE]:' · arremesse (clique direito): você é levado até onde ele cair'});
-  for(const c of BEAR_ARMOR)USE[c[4]]=' · na cabeça, no lugar do boné · protege do frio e do calor como as outras peças · no tear: tinja e desenhe nela';
+  for(const c of BEAR_ARMOR)USE[c[4]]=' · uma placa reta no rosto: no tear, tinja e desenhe o que quiser nela (o desenho cobre a frente inteira) · protege do frio e do calor como as outras peças';
   Object.assign(USE,{[TROPHY_CROWN]:' · na cabeça: <b>agilidade</b> — corre 25% mais rápido e pula mais alto',[PUMPKIN_CROWN]:' · na cabeça: os blocos que você <b>arremessa</b> explodem ao bater'});   // coroas dos chefes
   Object.assign(USE,{[KELP]:' · plante no fundo d\'água: cresce até perto da superfície · na fornalha vira alga seca',[SEAGRASS]:' · plante no fundo d\'água (colha com tesoura)',[PUFFERFISH]:' · cuidado: comer dá veneno e enjoo',[TURTLE_HELMET]:' · escafandro: com ele na cabeça você respira debaixo d\'água (gasta durabilidade)',[SEA_LANTERN]:' · luz forte que não apaga na água',[INK_SAC]:' · corante preto',[SCUTE]:' · a tartaruga solta de vez em quando · faz o casco e conserta ele'});
   Object.assign(USE,{[WATER_BOTTLE]:' · beba (segure o botão direito) · enche caldeirão',[ITEM_FRAME]:' · na parede, chão ou teto: mostra e gira um item',[PAINTING]:' · na parede: escolhe uma pintura que caiba',[SPYGLASS]:' · segure o botão direito para olhar longe',
@@ -10932,11 +10932,8 @@ const CAP_SHELL=[['head',[9,3.4,9],[0,7.6,0]],['head',[7,1,7],[0,9.6,0]],['head'
 const CROWN_SHELL=(mt)=>{const L=[['head',[9.6,2,0],[0,8.9,-4.8]],['head',[9.6,2,0],[0,8.9,4.8]],['head',[0,2,9.6],[4.8,8.9,0]],['head',[0,2,9.6],[-4.8,8.9,0]]],h=mt===27?3:2.2;
   for(const x of[-3.4,0,3.4]){L.push(['head',[1.4,h,0],[x,9.9+h/2,-4.8]],['head',[1.4,h,0],[x,9.9+h/2,4.8]])}for(const z of[-2,2]){L.push(['head',[0,h*.8,1.4],[4.8,9.9+h*.4,z]],['head',[0,h*.8,1.4],[-4.8,9.9+h*.4,z]])}
   return L};
-// máscara de pele de urso: placa no rosto com os olhos vazados, focinho com nariz, duas orelhas redondas e tira em volta da cabeça
-const MASK_SHELL=[['head',[9.2,2.2,0],[0,7.1,-4.75]],['head',[9.2,3.8,0],[0,2.4,-4.75]],['head',[1.4,1.8,0],[0,5.15,-4.75]],['head',[1.8,1.8,0],[3.7,5.15,-4.75]],['head',[1.8,1.8,0],[-3.7,5.15,-4.75]],   // rosto (olhos à mostra)
-  ['head',[4.4,2.6,2],[0,3,-5.9]],['head',[2,1.1,.8],[0,3.9,-7.1]],                                                  // focinho e nariz
-  ['head',[2.6,2.6,1.4],[-3.5,9.3,-3]],['head',[2.6,2.6,1.4],[3.5,9.3,-3]],['head',[9.2,.9,5.4],[0,8.6,-2]],            // orelhas e o pelo em cima da testa
-  ['head',[0,1.8,8.2],[4.75,6,-.2]],['head',[0,1.8,8.2],[-4.75,6,-.2]],['head',[9.2,1.8,0],[0,6,4.75]]];                // tira em volta da cabeça
+// máscara de pele de urso: uma placa reta cobrindo o rosto inteiro (a tela para o desenho do tear) e uma tira fina em volta da cabeça (sem desenho)
+const MASK_SHELL=[['head',[9.2,8.8,0],[0,4.1,-4.75]],['head',[0,1.6,8.4],[4.75,5.6,-.3],0,1],['head',[0,1.6,8.4],[-4.75,5.6,-.3],0,1],['head',[9.2,1.6,0],[0,5.6,4.75],0,1]];
 const arPieces=(slot,mt,id)=>id&&ARMOR[id]?.mask?MASK_SHELL:slot===0&&mt===5?DIVE_SHELL:slot===0&&mt>=27?CROWN_SHELL(mt):slot===0&&mt>=10?CAP_SHELL:AR_SHELL[slot];
 const _patMats=new Map();
 function arMatFor(mt,h,fog=true){if(!h||!PAT_REG.has(h))return fog?AR_MATS3[mt]:AR_MATS1[mt];const k=mt+':'+h+':'+(fog?1:0);let M=_patMats.get(k);
@@ -10945,7 +10942,7 @@ function arMatFor(mt,h,fog=true){if(!h||!PAT_REG.has(h))return fog?AR_MATS3[mt]:
     g.putImageData(im,0,0);const tx=new THREE.CanvasTexture(cv);tx.magFilter=tx.minFilter=THREE.NearestFilter;tx.generateMipmaps=false;
     M=new THREE.ShaderMaterial({uniforms:{map:{value:tx},uLight:chLight,fogColor:U.fogColor,fogNear:fog?U.fogNear:{value:1e8},fogFar:fog?U.fogFar:{value:2e8}},vertexShader:CH_VS,fragmentShader:AR_FS});_patMats.set(k,M)}
   return M}
-function arMesh(e,mt,h=0){const[,s,o,glass]=e,m=new THREE.Mesh(shell(s),glass?GLASS_MAT:arMatFor(mt,h));m.position.set(o[0]/16,o[1]/16,o[2]/16);return m}
+function arMesh(e,mt,h=0){const[,s,o,glass,noPat]=e,m=new THREE.Mesh(shell(s),glass?GLASS_MAT:arMatFor(mt,noPat?0:h));m.position.set(o[0]/16,o[1]/16,o[2]/16);return m}
 const shellGeo=new Map();
 function shell(s){const k=s.join(',');if(!shellGeo.has(k))shellGeo.set(k,partGeo({s,rects:[[0,0,16,16],[0,0,16,16],[0,0,16,16],[0,0,16,16],[0,0,16,16],[0,0,16,16]]},16,16,.6/16));return shellGeo.get(k)}
 let armorMeshes=[];

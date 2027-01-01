@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "0.99.2",
+      "date": "2027-01-01",
+      "notes": [
+        "Máscara de pele de urso reta, para desenhar o que quiser no tear."
+      ],
+      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.99.2-jogo.zip",
+      "sha256": "5a28806eda22e96639ec7cbe82399c82c4482fe3dc9b886a21a63a9e240e5aa1",
+      "size": 928850
+    },
+    {
       "version": "0.99.1",
       "date": "2027-01-01",
       "notes": [
@@ -9,16 +19,6 @@
       "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.99.1-jogo.zip",
       "sha256": "5618e8e554a7150568ddf5b63d786a13ec813eaaed7521f5de5f06650a62c001",
       "size": 928972
-    },
-    {
-      "version": "0.99",
-      "date": "2027-01-01",
-      "notes": [
-        "Espreitador no escuro profundo do mundo oco, Olho do Espreitador que teletransporta, estrelas azuis no Devorador."
-      ],
-      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.99-jogo.zip",
-      "sha256": "f2f558b4a047ae7a8a86eacc2b7e95e548958ae913620b91428257ebe8a196ea",
-      "size": 928056
     }
   ]
 }
