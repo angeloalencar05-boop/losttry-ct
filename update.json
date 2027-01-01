@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "0.99.3",
+      "date": "2027-01-01",
+      "notes": [
+        "Inventário do Criativo igual ao do Minecraft, animação de voo nova e correção de itens que sumiam ao recarregar."
+      ],
+      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.99.3-jogo.zip",
+      "sha256": "13716beaecc5c758e162ae3c5faf2208b81e6b09f15b471904debee48a4a25e8",
+      "size": 931353
+    },
+    {
       "version": "0.99.2",
       "date": "2027-01-01",
       "notes": [
@@ -9,16 +19,6 @@
       "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.99.2-jogo.zip",
       "sha256": "5a28806eda22e96639ec7cbe82399c82c4482fe3dc9b886a21a63a9e240e5aa1",
       "size": 928850
-    },
-    {
-      "version": "0.99.1",
-      "date": "2027-01-01",
-      "notes": [
-        "Máscara de pele de urso: feita no tear com 6 peles, com cores e desenhos."
-      ],
-      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.99.1-jogo.zip",
-      "sha256": "5618e8e554a7150568ddf5b63d786a13ec813eaaed7521f5de5f06650a62c001",
-      "size": 928972
     }
   ]
 }

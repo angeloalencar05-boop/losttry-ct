@@ -1,5 +1,15 @@
 [
  {
+  "version": "0.99.3",
+  "notes": [
+   "Inventário do Criativo como o do Minecraft: é o mesmo inventário do Sobrevivência (mochila, barra, armadura e mão secundária), e o que você pega no Criativo continua lá ao trocar de modo",
+   "No Criativo, a tela do inventário mostra o catálogo com todos os itens, em abas (Blocos, Natureza, Itens, Ferramentas e armaduras, Comida) e com busca. Clique dá uma pilha, clique direito dá 1, e soltar um item no catálogo apaga",
+   "Criativo: botão do meio do mouse pega o bloco que você está olhando para a barra",
+   "Animação de voo nova: parado, o personagem flutua com os braços soltos; indo para a frente, inclina; voando rápido, fica quase deitado no ar com um braço à frente; de lado, inclina para o lado; descendo, encolhe os joelhos",
+   "Correção: roupas tingidas e outros itens especiais guardados na mochila não somem mais ao recarregar o mundo"
+  ]
+ },
+ {
   "version": "0.99.2",
   "notes": [
    "Máscara de pele de urso agora é uma placa reta cobrindo o rosto: no tear, desenhe o que quiser nela (o desenho ocupa a frente inteira), além de tingir com as 16 cores"
