@@ -303,7 +303,7 @@ body.title .hud,body.title #cross,body.title #modeTag,body.title #compass,body.t
     <button class="mc" id="tOpts">Opções…</button>
     <button class="mc" id="tHelp">Como jogar</button>
   </div>
-  <div class="tfoot"><span>Losttry CT · versão 0.97</span><span>Em desenvolvimento</span></div>
+  <div class="tfoot"><span>Losttry CT · versão 0.97.1</span><span>Em desenvolvimento</span></div>
 </div>
 
 <!-- ESCOLHER MUNDO -->
@@ -7463,7 +7463,7 @@ function request(cx,cz){
 function onWorker(w,m){
   w.busy--;
   if(m.type==='chunk'){w.keys.delete(key(m.cx,m.cz));ready.push(m)}
-  else if(m.type==='mesh'){const c=chunks.get(key(m.cx,m.cz));if(c&&c.ver===m.ver&&m.seed===seedText&&(m.gen||1)===GEN){setMeshes(c,m.g);c.round=!!m.round}}
+  else if(m.type==='mesh'){const c=chunks.get(key(m.cx,m.cz));if(c)c.gotVer=Math.max(c.gotVer||0,m.ver);if(c&&c.ver===m.ver&&m.seed===seedText&&(m.gen||1)===GEN){setMeshes(c,m.g);c.round=!!m.round}}
   else if(m.type==='tile'){w.keys.delete('t'+key(m.cx,m.cz));tilePending--;if(m.seed===seedText&&(m.gen||1)===GEN)setTile(key(m.cx,m.cz),m.tile)}
 }
 function addChunk(m){
@@ -16833,12 +16833,29 @@ const DVD=[];let dvMatCache=null;
 // o que ele come num quadro sai de uma vez só (cada pedaço do mundo refaz a malha uma vez, e não a cada bloco)
 const DV_EATQ=[],DV_EATS=new Set();
 function dvEatCell(x,y,z){DV_EATQ.push([x,y,z,AIR]);DV_EATS.add(x+','+y+','+z)}
-function dvEatFlush(){if(!DV_EATQ.length)return;const L=DV_EATQ.splice(0);DV_EATS.clear();setBlocks(L);
+// grava os blocos comidos sem refazer a malha na hora: os chunks mexidos vão para os workers (fora do quadro) algumas vezes por segundo
+const DV_DIRTY=new Set();let dvDirtyT=0;
+function dvSetLazy(L){for(const[x,y,z,b]of L){const c=chunkOf(x,z);if(!c)continue;const lx=x-c.cx*CS,lz=z-c.cz*CS,k=key(c.cx,c.cz),i=idx(lx,y,lz),ob=c.data[i];if(ob===b)continue;
+    c.data[i]=b;if(!edits.has(k))edits.set(k,new Map());edits.get(k).set(i,b);tickTrack(c,i,b);
+    relight(x,y,z);markDirty(c,lx,lz);DV_DIRTY.add(c);
+    const ex=lx===0?-1:lx===CS-1?1:0,ez=lz===0?-1:lz===CS-1?1:0;for(const[dx,dz]of[[ex,0],[0,ez],[ex,ez]]){if(!dx&&!dz)continue;const n=chunks.get(key(c.cx+dx,c.cz+dz));if(n)DV_DIRTY.add(n)}}
+  for(const c of DV_DIRTY)dirty.delete(c)}
+// um chunk só volta para o worker quando a malha anterior já voltou (senão a nova chega velha, é descartada e o buraco nunca aparece)
+function dvDirtyTick(dt){if(!DV_DIRTY.size)return;for(const c of DV_DIRTY)dirty.delete(c);if((dvDirtyT-=dt)>0)return;dvDirtyT=.2;const now=performance.now();
+  for(const c of DV_DIRTY){if(!chunks.has(key(c.cx,c.cz))){DV_DIRTY.delete(c);continue}
+    if(c.dvSent&&(c.gotVer||0)<c.dvSent&&now-c.dvSentT<3000)continue;   // ainda refazendo: espera
+    DV_DIRTY.delete(c);remeshLater(c);c.dvSent=c.ver;c.dvSentT=now;if(!workers.length)c.gotVer=c.ver;
+    try{setTile(key(c.cx,c.cz),chunkTile(c.cx,c.cz,c.data,explored.get(key(c.cx,c.cz))))}catch(_){}}}
+function dvEatFlush(){if(!DV_EATQ.length)return;const L=DV_EATQ.splice(0);DV_EATS.clear();dvSetLazy(L);
   for(const[x,y,z]of L){try{fluidPoke(x,y,z)}catch(_){}if(typeof mpRoom!=='undefined'&&mpRoom&&!mpApplying)mpQ.push(x,y,z,AIR)}}
 function dvEatOne(m){const g=dvGrow(m),R=Math.min(28,3+g*4),BP=m.dvBP;
   for(let t=0;t<8;t++){const q=BP&&BP.length&&Math.random()<.7?BP[(Math.random()*BP.length)|0]:null;   // fase 6: os feixes sugam o chão embaixo deles
-    const x=Math.floor(q?q.x+(Math.random()-.5)*6:m.p.x+(Math.random()*2-1)*R),y=Math.floor(q?q.y-Math.random()*3:m.p.y+(Math.random()*1.5-1.1)*R),z=Math.floor(q?q.z+(Math.random()-.5)*6:m.p.z+(Math.random()*2-1)*R);
-    if(y<1||y>=CH)continue;const b=getBlock(x,y,z);if(!b||FLUID_LVL[b]>=0||BLOCKS[b]?.unbreakable||IS_CHEST[b]||IS_FURN[b]||b===BOSS_ALTAR||SIGNISH[b]||IS_SHELF[b]||FAM[b]?.kind==='campfire'||DV_EATS.has(x+','+y+','+z))continue;
+    // quase sempre morde um ponto só, na frente da boca (abre uma cratera de verdade); às vezes arranca algo em volta
+    const fo=!q&&Math.random()<.8,Rf=2+g*1.3,cx=fo?m.p.x-Math.sin(m.yaw)*g*2.2:m.p.x,cz=fo?m.p.z-Math.cos(m.yaw)*g*2.2:m.p.z,an=Math.random()*6.28,rr=Math.sqrt(Math.random())*(fo?Rf:R);
+    const x=Math.floor(q?q.x+(Math.random()-.5)*6:cx+Math.cos(an)*rr),z=Math.floor(q?q.z+(Math.random()-.5)*6:cz+Math.sin(an)*rr);
+    // desce pela coluna até o primeiro bloco: ele arranca a superfície (não erra mais mordendo o ar)
+    let y=Math.min(CH-1,Math.floor((q?q.y:m.p.y)+2)),y0=Math.max(1,Math.floor((q?q.y:m.p.y)-R*1.8-4)),b=0;
+    for(;y>=y0;y--){b=getBlock(x,y,z);if(b&&!(FLUID_LVL[b]>=0))break}if(y<y0)continue;if(!b||FLUID_LVL[b]>=0||BLOCKS[b]?.unbreakable||IS_CHEST[b]||IS_FURN[b]||b===BOSS_ALTAR||SIGNISH[b]||IS_SHELF[b]||FAM[b]?.kind==='campfire'||DV_EATS.has(x+','+y+','+z))continue;
     dvEatCell(x,y,z);if(DVD.length<30){const mesh=dvBlockMesh(b);if(mesh){mesh.position.set(x+.5,y+.5,z+.5);scene.add(mesh)}
       DVD.push({m,mesh,id:b,p:new THREE.Vector3(x+.5,y+.5,z+.5),t:0,a:Math.random()*6.28,r:mesh?[Math.random()*4-2,Math.random()*4-2]:0})}else dvFed(m,b);return true}
   return false}
@@ -16911,7 +16928,7 @@ function dvAI(m,dt){m.age+=dt;m.hurtT=Math.max(0,m.hurtT-dt);m.cd=Math.max(0,m.c
   // come o mundo (na forma definitiva não cresce mais: só come cada vez mais rápido)
   const extra=ph>=6?Math.max(0,(m.dvMass||0)-DV_MASS[6]):0;
   // quantos blocos por segundo: cresce com a fase; na forma definitiva acelera com o que já comeu, mas com teto (senão o jogo trava)
-  const rate=ph>=6?Math.min(70,26+extra/120):[0,3,6,12,15,19][ph];m.eatAcc=(m.eatAcc||0)+rate*dt;let n=Math.min(6,Math.floor(m.eatAcc));m.eatAcc-=n;while(n-->0)dvEatOne(m);
+  const rate=ph>=6?Math.min(80,40+extra/100):[0,5,8,20,28,36][ph];m.eatAcc=(m.eatAcc||0)+rate*dt;let n=Math.min(6,Math.floor(m.eatAcc));m.eatAcc-=n;while(n-->0)dvEatOne(m);
   if(buried||(pt&&m.p.y>pos.y+6&&vy<-.5)){m.digAcc=(m.digAcc||0)+(buried?24:6)*dt;let k=Math.min(4,Math.floor(m.digAcc));m.digAcc-=k;while(k-->0)dvEatBelow(m)}   // cava para baixo até chegar em você
   // núcleo coberto: levanta os bichos e os jogadores em volta e depois solta
   if(ph>=3){if(!(m.dvLiftT>0)&&(m.liftCd=(m.liftCd??7)-dt)<=0){m.liftCd=[0,0,0,11,10,9,8][ph];m.dvLiftT=2.4;const LR=dvLiftR(m);
@@ -17086,7 +17103,7 @@ function dvDieAnim(m,dt,t){const P=m.g.P,g=dvGrow(m),S=(m.t.scale||1)*g;m.g.inne
   G.position.set(m.p.x,m.p.y+dvCY(m),m.p.z);G.rotation.y+=dt*.5;
   for(const r of G.userData.rays){const L=(8+t*7)*g*.5,w=(.35+Math.sin(t*12+r.id)*.12)*g;r.scale.set(w,L,w);r.position.copy(r.userData.d).multiplyScalar(L/2);r.quaternion.setFromUnitVectors(_up,r.userData.d);r.userData.d.applyAxisAngle(_up,r.userData.sp*dt)}
   if(Math.random()<.8)fxAdd(m.p.x+(Math.random()-.5)*S,m.p.y+dvCY(m)+(Math.random()-.5)*S,m.p.z+(Math.random()-.5)*S,(Math.random()-.5)*6,Math.random()*5,(Math.random()-.5)*6,.8,.5,1,.6,.9,6)}
-function devoradorTick(dt){for(const m of mobs)if(m.t.key==='devorador'&&m.g?.dvRays&&(m.dvDieDone||!mobs.includes(m)))dvRaysClear(m);dvEatFlush();if(state==='game')for(const o of mobs){if(o.dvFallY==null)continue;o.dvFallT=(o.dvFallT||0)+dt;   // bicho solto do alto: leva dano quando cai
+function devoradorTick(dt){for(const m of mobs)if(m.t.key==='devorador'&&m.g?.dvRays&&(m.dvDieDone||!mobs.includes(m)))dvRaysClear(m);dvEatFlush();dvDirtyTick(dt);if(state==='game')for(const o of mobs){if(o.dvFallY==null)continue;o.dvFallT=(o.dvFallT||0)+dt;   // bicho solto do alto: leva dano quando cai
     if(o.onGround&&o.dvFallT>.3){const h=o.dvFallY-o.p.y-3;if(h>0&&!o.dead)hurtMob(o,Math.round(h),{x:o.p.x,z:o.p.z},0);o.dvFallY=null;o.dvFallT=0}else if(o.dvFallT>10){o.dvFallY=null;o.dvFallT=0}}
 if(state!=='game'){if(DVR.length||DVD.length)dvDebrisClear();for(const B of DVBM)scene.remove(B.mesh);DVBM.length=0;return}
   for(let i=DVBM.length-1;i>=0;i--)if(DVBM[i].m.dead||!mobs.includes(DVBM[i].m)){scene.remove(DVBM[i].mesh);DVBM.splice(i,1)}

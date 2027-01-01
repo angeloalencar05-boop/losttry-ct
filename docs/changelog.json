@@ -1,5 +1,14 @@
 [
  {
+  "version": "0.97.1",
+  "notes": [
+   "Devorador voltou a devorar: ele morde a superfície na frente da boca e abre uma cratera de verdade, em vez de errar mordendo o ar",
+   "Ele come mais rápido em cada fase, então as fases chegam de novo (a forma definitiva vem em uns dois minutos comendo)",
+   "Os buracos que ele abre aparecem sempre: antes, com o jogo ocupado, a malha nova chegava atrasada, era descartada e o buraco não aparecia",
+   "Menos travamento: os blocos comidos são refeitos fora do quadro, algumas vezes por segundo, em vez de na hora"
+  ]
+ },
+ {
   "version": "0.97",
   "notes": [
    "Conquistas: 35 conquistas em árvore em três abas (Início, Aventura e Chefes). Abra com a tecla L ou no menu de pausa. Cada mundo guarda as suas",
