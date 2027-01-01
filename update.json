@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "0.94",
+      "date": "2027-01-01",
+      "notes": [
+        "Devorador: seis braços, levanta e solta bichos e jogadores, nunca some, persegue em qualquer camada cavando até você, come cada vez mais rápido na forma final e caça o jogador mais forte."
+      ],
+      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.94-jogo.zip",
+      "sha256": "74ee142a38f86fa46b333990c1500f47aa7aa514662e97c0644b17560fc2081d",
+      "size": 895229
+    },
+    {
       "version": "0.93.5",
       "date": "2027-01-01",
       "notes": [
@@ -9,16 +19,6 @@
       "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.93.5-jogo.zip",
       "sha256": "df7d941feb9b1df54ccbdd72abac5d4d63021552049ee611dcc9335612620186",
       "size": 893405
-    },
-    {
-      "version": "0.93.4",
-      "date": "2027-01-01",
-      "notes": [
-        "A Bomba Formidável agora é um bloco arremessável: clique direito arremessa, Shift + clique direito coloca no chão."
-      ],
-      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.93.4-jogo.zip",
-      "sha256": "b295fe93823dfd117eab5f072dc7f31e5342c43f7fb26c7cb473097e07532c03",
-      "size": 890911
     }
   ]
 }

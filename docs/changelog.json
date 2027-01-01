@@ -1,5 +1,16 @@
 [
  {
+  "version": "0.94",
+  "notes": [
+   "Devorador: a forma definitiva agora tem seis braços grandes",
+   "Com o núcleo coberto (fase 3 em diante), ele levanta os bichos e os jogadores em volta e depois solta do alto",
+   "Ele nunca some: não desaparece de longe e fica salvo com o mundo, com a fase e tudo o que comeu",
+   "Ele persegue você em qualquer lugar. Se você estiver em outra camada, como o mundo oco, ele aparece nela e vem comendo o chão para baixo até chegar",
+   "Na forma definitiva ele não cresce mais, mas come cada vez mais rápido",
+   "No multijogador, ele persegue o jogador com mais experiência e mais blocos no inventário"
+  ]
+ },
+ {
   "version": "0.93.5",
   "notes": [
    "Nova fase 6, a forma definitiva do Devorador (10 vezes maior), feita a partir do desenho",
