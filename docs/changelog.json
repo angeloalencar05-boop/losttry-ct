@@ -1,5 +1,12 @@
 [
  {
+  "version": "0.99.1",
+  "notes": [
+   "Máscara de pele de urso: a variante do boné, com cara de urso (orelhas, olhos vazados e focinho). Faça no tear de peles com 6 peles de urso",
+   "No tear, a máscara se tinge com as 16 cores e aceita desenho com corante, como as outras peças de pele de urso. Protege do frio e do calor como elas"
+  ]
+ },
+ {
   "version": "0.99",
   "notes": [
    "Espreitador: mob novo do escuro profundo (o bioma de sculk do mundo oco). Alto, preto e roxo bem escuro, com um olho só e tentáculos no queixo e nas costas",

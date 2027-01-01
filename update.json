@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "0.99.1",
+      "date": "2027-01-01",
+      "notes": [
+        "Máscara de pele de urso: feita no tear com 6 peles, com cores e desenhos."
+      ],
+      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.99.1-jogo.zip",
+      "sha256": "5618e8e554a7150568ddf5b63d786a13ec813eaaed7521f5de5f06650a62c001",
+      "size": 928972
+    },
+    {
       "version": "0.99",
       "date": "2027-01-01",
       "notes": [
@@ -9,16 +19,6 @@
       "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.99-jogo.zip",
       "sha256": "f2f558b4a047ae7a8a86eacc2b7e95e548958ae913620b91428257ebe8a196ea",
       "size": 928056
-    },
-    {
-      "version": "0.98",
-      "date": "2027-01-01",
-      "notes": [
-        "Sinalizador que aponta a luz, Estrela das Memórias, Devorador mais lento que persegue comendo o caminho, tentáculos nas costas e estrelas."
-      ],
-      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.98-jogo.zip",
-      "sha256": "bd25f6b9e8ce290026acdc198c28ce09a6b30f271f97de8dfa6aee0600c5610c",
-      "size": 923384
     }
   ]
 }
