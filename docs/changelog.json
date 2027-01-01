@@ -1,419 +1,429 @@
 [
-  {
-    "version": "0.92.4",
-    "notes": [
-      "Espantalho: pernas de madeira mais curtas e um pouco mais fechadas"
-    ]
-  },
-  {
-    "version": "0.92.3",
-    "notes": [
-      "Espantalho: as quatro pernas de madeira agora abrem para fora, com as pontas bem afastadas umas das outras"
-    ]
-  },
-  {
-    "version": "0.92.2",
-    "notes": [
-      "Espantalho com quatro pernas de madeira abertas (como um cavalete), com a corda amarrada em cima, embaixo da saia de palha"
-    ]
-  },
-  {
-    "version": "0.92.1",
-    "notes": [
-      "Espantalho mais baixo: em vez de pernas, um poste de madeira com a corda amarrada e uma saia de palha. Agora ele anda pulando no poste"
-    ]
-  },
-  {
-    "version": "0.92",
-    "notes": [
-      "O Inchado virou o Espantalho: cabeça de abóbora entalhada com chapéu de palha, camisa xadrez remendada, braços abertos na trave e mãos de palha. A cara fica apagada e os olhos e a boca piscam acesos quando ele vai explodir",
-      "Espantalhos de cada bioma: do deserto (roupa desbotada), gelado (coberto de neve, a explosão deixa lento) e de esporos (mofado, a explosão envenena). Também soltam sementes de abóbora e trigo",
-      "Correção: os espantalhos (antes inchados) do deserto, da neve e da selva nunca explodiam"
-    ]
-  },
-  {
-    "version": "0.91.2",
-    "notes": [
-      "Pia nova: torneira de bica alta com dois registros, e a cuba com água aparece (antes ficava escondida pelo gabinete)"
-    ]
-  },
-  {
-    "version": "0.91.1",
-    "notes": [
-      "Sentar de verdade: antes o boneco ficava ajoelhado. Agora, na cadeira e no sofá, as coxas ficam no assento e as canelas descem; no barco e a cavalo, as pernas vão esticadas para a frente, como no Minecraft",
-      "Geladeira: a porta fica só na frente, virada para quem coloca (antes aparecia dos 4 lados)",
-      "Cadeira, bancada de marcenaria, pia e cortina: as partes que passavam da altura de um bloco saíam cortadas; agora tudo cabe no bloco"
-    ]
-  },
-  {
-    "version": "0.91",
-    "notes": [
-      "Atualização de móveis (leva 1): Bancada de marcenaria (2 ferros, bancada de trabalho e tábua) — clique nela e escolha o móvel; os verdes você já pode fazer",
-      "Cadeira e sofá: clique para sentar (Shift ou Espaço levanta) · Mesa · Armário (27 espaços) e cômoda (18) guardam coisas",
-      "Fogão: cozinha comida mais rápido (como o defumador) e acende as bocas · Pia: enche balde e frasco de vidro com água, sem acabar",
-      "Abajur: clique para acender e apagar · Cortina: clique para abrir e fechar · Lixeira: o que você jogar dentro some quando fechar a tampa",
-      "A geladeira também sai da bancada de marcenaria"
-    ]
-  },
-  {
-    "version": "0.90",
-    "notes": [
-      "Validade dos alimentos (no Sobrevivência): cada comida tem prazo e depois vira comida estragada. A barrinha embaixo do ícone mostra quanto falta (verde → amarelo → marrom). Carne e peixe crus duram pouco, assados um pouco mais, pão e legumes bem mais; maçã dourada, alga seca e mel nunca estragam",
-      "Geladeira (8 ferros + gelo compacto): guarda 27 itens e conserva a comida umas 8 vezes mais",
-      "Comida estragada vira adubo (3 → 1 farinha de osso)",
-      "O pompoleiro agora também vira mascote (trigo, sementes ou dente-de-leão) e vai pulando atrás de você"
-    ]
-  },
-  {
-    "version": "0.89.2",
-    "notes": [
-      "Multijogador pela internet: o mesmo mundo abre sempre com o mesmo código. Se o anfitrião sair e voltar, os amigos entram de novo com o código de antes",
-      "Menos travadas no multijogador: os blocos mudados de uma vez (água, explosões, catástrofes) vão aos poucos para os amigos, e a lista completa de itens no chão leva só os 120 mais perto",
-      "A barra de vida do chefe some quando você volta para o menu no meio da luta"
-    ]
-  },
-  {
-    "version": "0.89.1",
-    "notes": [
-      "Multijogador mais leve: os bichos não domados voltam a sumir quando ficam longe (na 0.89 eles se acumulavam e o anfitrião mandava todos para os amigos). Domados, montarias e mascotes continuam guardados",
-      "A lista completa de bichos que o anfitrião manda a cada segundo agora leva só os 110 mais perto dos jogadores"
-    ]
-  },
-  {
-    "version": "0.89",
-    "notes": [
-      "Panda no bambuzal (às vezes na selva): manso, mas dá um tapa se você bater; solta bambu e às vezes pele de urso",
-      "Mascotes como cachorros: o lobo-guará e o uivagelo (osso ou carne crua), a raposa-estelar (frutas ou frango cru) e o rugidor (carne ou peixe cru) agora podem ser domados. Seguem, sentam e defendem você",
-      "Nas Opções: ligar ou desligar os comandos no mundo aberto",
-      "Loot dos baús equilibrado: masmorras e minas (que são muitas) dão menos coisas raras; navios e faróis ganharam baú próprio; o tesouro enterrado e as estruturas raras continuam as melhores. Rubi bem raro em alguns baús",
-      "Correção: bichos mansos e domados sumiam quando você se afastava (cavalos e mascotes inclusive)"
-    ]
-  },
-  {
-    "version": "0.88.1",
-    "notes": [
-      "Tear de peles: agora dá para desenhar com corante na roupa (botão ✎), pixel por pixel, numa grade 16×16 por cima da cor da peça. Cada cor nova gasta 1 corante",
-      "O capacete de pele de urso virou um boné, com copa, botão e aba",
-      "Os desenhos aparecem para os outros jogadores no multijogador"
-    ]
-  },
-  {
-    "version": "0.88",
-    "notes": [
-      "Ursos: marrom nas florestas e na taiga, branco na neve. Neutros: só atacam se você bater, e batem forte. Soltam pele de urso",
-      "Tear de peles (couro, linha e tábuas): faz capacete, peitoral, calças e botas de pele de urso e tinge cada peça com corante (16 cores, ou lava de volta para a cor natural)",
-      "Roupas de pele de urso protegem do frio e do calor extremos"
-    ]
-  },
-  {
-    "version": "0.87.1",
-    "notes": [
-      "Novo modo secreto: Comando de Sobrevivência — clique três vezes em Sobrevivência ao criar um mundo. É o Sobrevivência (vida, fome, coletar blocos) com todos os comandos e as regras do mundo"
-    ]
-  },
-  {
-    "version": "0.87",
-    "notes": [
-      "Mobs regionais (leva 1): cada região tem um bicho manso e um bravo, inventados para o Losttry",
-      "Planícies: Pompoleiro e Cardeiro · Florestas: Musgato e Galhudo · Taiga: Pinhalce e Uivagelo · Deserto: Dunícolo e Ferroada · Selva: Folhinho e Rugidor",
-      "Mascotes: Musgato (frutas-vermelhas, maçã) e Folhinho (banana, coco) — seguem você, defendem e sentam",
-      "Montarias: Pinhalce e Dunícolo — dome com comida, ponha a sela e monte com G",
-      "Cada bicho solta um item próprio, com receitas (lã, flechas, tochas, couro, linha, gelo compacto…)"
-    ]
-  },
-  {
-    "version": "0.86.3",
-    "notes": [
-      "O casco de tartaruga (escafandro) agora deixa você respirar debaixo d'água enquanto estiver na cabeça; gasta 1 de durabilidade a cada 2 s submerso (uns 9 minutos no total)"
-    ]
-  },
-  {
-    "version": "0.86.2",
-    "notes": [
-      "O rubi na mão ficou menor na terceira pessoa (em você, nos outros jogadores e nos NPCs)"
-    ]
-  },
-  {
-    "version": "0.86.1",
-    "notes": [
-      "Novo ícone do rubi: pedra oitavada lapidada",
-      "O casco de tartaruga agora tem a aparência de um escafandro clássico: cúpula, vigia de vidro, vigias dos lados e gola"
-    ]
-  },
-  {
-    "version": "0.86",
-    "notes": [
-      "Novo minério de rubi: raríssimo, só no fundo da superfície e na crosta do mundo oco (precisa de picareta de cristal)",
-      "Equipamento de rubi: armadura e ferramentas um pouco mais fortes que as de cristal",
-      "O Rei Ossudo agora solta de 2 a 4 rubis",
-      "Correção: o golpe rápido da lança celeste e da de Leviatã não dava dano"
-    ]
-  },
-  {
-    "version": "0.85.1",
-    "notes": [
-      "Equipamento de escama de Leviatã: armadura e ferramentas azul-escuras com detalhes ciano que brilham, feitas com escamas de Leviatã",
-      "O Leviatã agora solta de 6 a 10 escamas",
-      "A armadura de escama de Leviatã brilha no escuro"
-    ]
-  },
-  {
-    "version": "0.85",
-    "notes": [
-      "Chefes maiores e mais ameaçadores: o Rei Ossudo ganhou coroa com pontas de rubi, manto roxo rasgado, ombreiras com espinhos e olhos em brasa; o Dragão de Magma ficou maior, com espinhos de lava nas costas e na cauda, chifres compridos e asas rachadas que brilham; o Golem da Tempestade virou um gigante de pedra com rachaduras de raio, núcleo brilhante no peito e coroa e ombros de cristal",
-      "Todos rugem quando você chega e ficam FURIOSOS com metade da vida: atacam mais rápido e mais forte",
-      "Rei Ossudo: pisão com onda de choque e espetos de osso que saem do chão nas marcas brancas (furioso: mais espetos)",
-      "Dragão de Magma: sopro de fogo de perto, chuva de bolas de fogo nas marcas laranja e, furioso, três bolas de fogo em leque",
-      "Golem da Tempestade: soco no chão que joga longe e, furioso, raios caindo em volta de você"
-    ]
-  },
-  {
-    "version": "0.84.2",
-    "notes": [
-      "Geodo de cristal ultra raro: mais ou menos 1 a cada 640 chunks (antes era 1 a cada 20)",
-      "Os cristais do geodo (aglomerados, brotos, cristal brotante e cristal bruto) só saem com picareta de ferro pra cima — ferro, cristal, escama celeste ou Leviatã"
-    ]
-  },
-  {
-    "version": "0.84.1",
-    "notes": [
-      "Besouro pálido no Jardim pálido: casco cor de osso com a emenda escura, chifrinho e olhos laranja que brilham no escuro; se você bater ele morde; solta fio e farinha de osso",
-      "Câmera: os pulos do mouse para um lado aleatório (um engasgo que o navegador manda, principalmente logo depois de prender o mouse) agora são ignorados",
-      "Ferramentas de madeira com a cor da tábua usada: picareta, machado, pá, espada, enxada e lança de bétula, abeto, acácia, selva, cerejeira, carvalho-escuro, mangue, carvalho-pálido, araucária, pau-torto, carmesim, turquesa, estelar, bambu e palmeira (mesma força da de carvalho; tábuas misturadas fazem a de carvalho)",
-      "Corrigido: algumas receitas não funcionavam na mesa (casaco de pele, escama celeste, palmeira e banana) — agora funcionam"
-    ]
-  },
-  {
-    "version": "0.84",
-    "notes": [
-      "Multijogador: o mundo do amigo agora fica igual ao do anfitrião — a cópia que fica no seu computador guardava mudanças antigas que apareciam por cima; agora blocos, baús, bichos e itens vêm sempre do anfitrião (o seu inventário continua seu)",
-      "Estruturas novas na superfície: Torre de vigia em ruínas (florestas e campos) e Farol listrado na praia, com a casa do faroleiro embaixo da escada",
-      "Embaixo da terra: Masmorras de pedra com musgo e teias, e Minas abandonadas com corredores escorados de madeira",
-      "No mar: Navios naufragados e Ruínas submersas de tijolo e prismarinho, com baús",
-      "No céu: Templo das Nuvens nas ilhas; no mundo oco: Fortaleza de basalto com 4 torres e a torre de comando",
-      "Modo Comando: /localizar também acha estruturas (farol, masmorra, mina, navio, ruínas, templo, fortaleza…)"
-    ]
-  },
-  {
-    "version": "0.83.6",
-    "notes": [
-      "Multijogador: quando o anfitrião sai (ou a ligação com ele cai), quem estava no mundo dele volta para o menu com um aviso, em vez de ficar sozinho numa sala vazia sem chat e sem voz"
-    ]
-  },
-  {
-    "version": "0.83.5",
-    "notes": [
-      "Chat (T ou /) funciona em qualquer mundo, também jogando sozinho",
-      "Tab abre a lista de jogadores e o chat de voz em qualquer mundo; sozinho ela avisa que a voz liga quando alguém entra no seu mundo (Pausa → Abrir pela internet/LAN)",
-      "No celular, os botões Chat e Voz aparecem sempre",
-      "Botão de silenciar cada jogador aparece para todos na lista"
-    ]
-  },
-  {
-    "version": "0.83.4",
-    "notes": [
-      "Equipamento do Leviatã: armadura completa e ferramentas (picareta, machado, pá, espada, enxada e lança) furta-cor, as melhores do jogo. Não têm receita: o Leviatã solta uma peça cada vez que é derrotado (às vezes duas). Conserta com a Escama do Leviatã",
-      "Escama celeste rebalanceada: agora fica no nível do cristal (o nosso diamante) e é feita como as outras — escamas celestes no lugar do material, com gravetos nas ferramentas",
-      "Mobs quase nunca aparecem com o equipamento do Leviatã e não pegam ele do chão"
-    ]
-  },
-  {
-    "version": "0.83.3",
-    "notes": [
-      "Capacetes agora são elmos de cavaleiro: topo, nuca e laterais fechados, e na frente a faixa da testa, as bochechas e o protetor do nariz, com o rosto à mostra (vale para você, para os outros jogadores e para o suporte de armadura)"
-    ]
-  },
-  {
-    "version": "0.83.2",
-    "notes": [
-      "Nova opção em Opções: manter o inventário ao morrer no Sobrevivência (não perde itens, armadura nem experiência; no Hardcore não vale)",
-      "A opção de catástrofes naturais agora fica salva quando você fecha o jogo"
-    ]
-  },
-  {
-    "version": "0.83.1",
-    "notes": [
-      "Item que cai de um bloco quebrado não atravessa mais o bloco de cima: ele bate no teto e fica no lugar do bloco que você quebrou"
-    ]
-  },
-  {
-    "version": "0.83",
-    "notes": [
-      "Itens na mão em terceira pessoa, nos outros jogadores e nos NPCs: retos e em pé, com a lâmina do machado e da enxada para a frente (igual à primeira pessoa); o braço de quem segura algo fica um pouco à frente",
-      "Multijogador: escudo levantado, arco puxado e besta apontando para a frente aparecem no outro jogador; arco e besta dos mobs apontam para onde a mão aponta",
-      "Cavalo: monte e desça com a tecla G (o botão esquerdo volta a bater)",
-      "Mapa: cada jogador online aparece onde está, com o rosto da skin, o nome, o item na mão e a armadura",
-      "Armaduras protegem do frio e do calor — menos do frio extremo, que só o novo Casaco de pele (couro + lã) aguenta",
-      "Novo material: escama celeste — armadura completa e ferramentas (picareta, machado, pá, espada, enxada e lança) acima do cristal. Faça com o item de cristal + escamas celestes. Mobs quase nunca aparecem com elas",
-      "Itens no chão flutuam a meio bloco de altura",
-      "Desempenho automático: se o jogo travar, ele fica mais leve sozinho (efeitos, resolução e distância) e volta quando sobra folga — dá para desligar nas Opções; busca de blocos mais rápida",
-      "Multijogador mais leve e sem itens presos: a posição de cada um vai sem reenviar o resto, e se o canal rápido da internet falhar tudo passa para o canal seguro (itens, bichos, baús e catástrofes continuam chegando)",
-      "Launcher: esconda as versões já baixadas da lista (Versões → Esconder)"
-    ]
-  },
-  {
-    "version": "0.82",
-    "notes": [
-      "Modo Comando (secreto): na hora de criar o mundo, clique 3 vezes em Criativo. É o Criativo com comandos estilo Minecraft — aperte T ou / e escreva /dar, /tp, /tempo, /clima, /invocar, /matar, /efeito, /preencher, /clonar, /localizar, /chefe, /catastrofe, /regra e muitos outros (Tab completa, setinhas repetem). No menu de pausa tem as regras do mundo (manter o inventário, bichos, fogo, clima, catástrofes)",
-      "Multijogador: chat de voz por proximidade — quem está perto escuta você, mais baixo quanto mais longe (some a uns 28 blocos) e do lado em que você está",
-      "Tab agora abre e fecha a lista de jogadores com os botões de voz: ligar o microfone (M), ouvir ou não os outros (V) e silenciar cada jogador; quem está falando aparece com um alto-falante verde do lado do nome. No celular é o botão Voz"
-    ]
-  },
-  {
-    "version": "0.81.1",
-    "notes": [
-      "Banana com desenho novo (em curva, com nervura, cabinho verde e ponta marrom)",
-      "Multijogador: os outros jogadores veem o seu xixi (só aparece para eles, quem mexe no mundo é você)"
-    ]
-  },
-  {
-    "version": "0.81",
-    "notes": [
-      "Celular e tablet: launcher próprio que instala como app (perfis com mundos separados, configurações antes de jogar, novidades e atualização sozinha) e o jogo com controles de toque: arrastar olha, tocar usa ou bate, segurar quebra",
-      "Tela do celular arrumada: botões que não cobrem a barra nem a vida, botões novos de Soltar e Chat, tela cheia deitado e opções leves na primeira vez",
-      "Mar fundo do mundo oco (a camada de água) com biomas novos: Recife das profundezas, Floresta de algas gigantes, Abismo e Fontes termais, cada um com os seus peixes",
-      "Chefe novo: o Leviatã, um monstro gigante do mar com placas que brilham. Ele mora no santuário afundado do Abismo e é chamado no altar com um coração do mar. Morde, solta um jato de água, ruge chamando arraias e, furioso, faz um redemoinho",
-      "O megalodonte agora também nada na camada de água",
-      "Banana redesenhada"
-    ]
-  },
-  {
-    "version": "0.80",
-    "notes": [
-      "Cavalo: com a sela na mão, clique no cavalo domado com o botão esquerdo para colocar a sela; sem nada na mão, o botão esquerdo monta (Shift + clique ainda bate)",
-      "Multijogador: dá para domar, pôr sela e montar no cavalo do anfitrião, e todos veem você cavalgando",
-      "Ovelha com rosto novo: olhos afastados com a pupila deitada, focinho claro e franja de lã",
-      "Carnes redesenhadas: bife, costeleta de porco, coxa de frango e pernil de carneiro, crus e assados (com osso e marcas da grelha)"
-    ]
-  },
-  {
-    "version": "0.79",
-    "notes": [
-      "Bananeiras nas florestas tropicais, com cacho de bananas; a banana mata a fome e um pouco a sede, e o coco agora enche bem a sede",
-      "Itens no chão como no Minecraft: você pega encostando, o item voa até você com um \"pop\", montes iguais se juntam, a pilha mostra se é muito ou pouco e o que cai na lava queima",
-      "Comer como no Minecraft: a comida vai até a boca, sacode e solta farelos (os outros jogadores também veem)",
-      "Fumacinha ao morrer, para bichos e jogadores",
-      "Multijogador: catástrofes iguais para todos, baús e fornalhas compartilhados, e o item que o amigo solta aparece na hora",
-      "Multijogador: o amigo aparece com o que tem nas mãos e a armadura, e com as animações certas ao andar, correr, agachar, rastejar, nadar, escalar, montar, comer, puxar o arco e levantar o escudo",
-      "Corrigido: baldes (e outras coisas) que duplicavam ao usar, raios que ficavam parados no céu e itens que você pegava de volta estando morto"
-    ]
-  },
-  {
-    "version": "0.78.1",
-    "notes": [
-      "Corrigido o fantasma no multijogador pela internet: uma ligação antiga do mesmo jogador (depois de cair ou entrar de novo) não aparece mais como uma cópia dele",
-      "Jogador que ainda não mandou a posição não fica parado num canto do mapa",
-      "A cor do nome dos jogadores voltou a aparecer",
-      "Menos lag: as posições voltaram a ir pelo canal rápido",
-      "Os monstros voltam a respeitar quem está no criativo ou morto"
-    ]
-  },
-  {
-    "version": "0.78",
-    "notes": [
-      "Mundo compartilhado de verdade: os bichos são os mesmos para todos (o anfitrião comanda), dá para bater, pegar e carregar os bichos que o amigo vê, e os monstros perseguem e atacam quem estiver mais perto",
-      "Itens no chão compartilhados: o que um solta o outro vê e pode pegar",
-      "Mão do amigo: quando ele pega um bloco com a mão, você vê o bloco se movendo junto com o braço dele",
-      "Skin em alta no multijogador: vai no tamanho dela (64, 128 ou 256), pixel por pixel",
-      "Menos lag: só vai pela rede o que mudou (bicho parado não gasta nada), mudanças repetidas no mesmo bloco viram uma só, e o que o mundo faz sozinho (fogo, grama, lava) só o anfitrião manda",
-      "No multijogador a pausa não congela o mundo dos outros"
-    ]
-  },
-  {
-    "version": "0.77",
-    "notes": [
-      "Multijogador mais liso: o amigo anda sem engasgar (posições mais frequentes e suavizadas) e os blocos dos outros chegam de uma vez, sem travar o jogo",
-      "Fogo amigo: ao abrir o mundo, o anfitrião escolhe se dá para acertar os outros jogadores com golpes e flechas",
-      "O amigo é como um bicho: vocês esbarram, aparece o contorno na mira, um soco empurra e dá para pegar o amigo com a mão livre, carregar e arremessar (ele se solta pulando)",
-      "As flechas dos outros jogadores aparecem para você"
-    ]
-  },
-  {
-    "version": "0.76",
-    "notes": [
-      "Multijogador pela internet: abra o mundo e passe um código de 6 letras para os amigos, sem precisar estar na mesma rede",
-      "Multijogador como o do Minecraft: lista de servidores salvos, conexão direta e mundos da rede de casa aparecendo sozinhos",
-      "Abrir para LAN no menu de pausa, escolhendo o modo dos outros jogadores",
-      "Tab mostra quem está online; avisos de entrou/saiu; chat com <Nome> e comandos /list e /help",
-      "Bloco segurado com a mão gira: B para a direita, N para baixo (troncos deitados, escadas, baús e mais)"
-    ]
-  },
-  {
-    "version": "0.75",
-    "notes": [
-      "Launcher novo: instala, atualiza e abre o jogo, com perfis, novidades e configurações",
-      "O jogo aceita as opções escolhidas no launcher"
-    ]
-  },
-  {
-    "version": "0.74",
-    "notes": [
-      "Palmeiras com cocos nas praias (o coco mata a fome e a sede)",
-      "Sombras com bordas suaves e um toque azul do céu",
-      "Novas texturas do bioma sculk",
-      "Aldeões seguram o machado com a lâmina do lado certo"
-    ]
-  },
-  {
-    "version": "0.73",
-    "notes": [
-      "Camadas novas: Mar Subterrâneo, Fornalha Profunda, Reino dos Fungos e três níveis de ilhas no céu",
-      "Fendas no chão do mundo oco levam para baixo; correntes de ar nas ilhas levam para cima",
-      "Lava com textura mais simples"
-    ]
-  },
-  {
-    "version": "0.72",
-    "notes": [
-      "Lava escorre igual à água e queima os blocos",
-      "Baús de cobre e armadilha com o fecho só na frente"
-    ]
-  },
-  {
-    "version": "0.71",
-    "notes": [
-      "Cavalos e outros bichos corrigidos",
-      "Bichos e aldeões seguram os itens melhor"
-    ]
-  },
-  {
-    "version": "0.69",
-    "notes": [
-      "Logo com o CT em ciano",
-      "Boto e lulas com 2 olhos"
-    ]
-  },
-  {
-    "version": "0.68",
-    "notes": [
-      "Idiomas: português, inglês e espanhol"
-    ]
-  },
-  {
-    "version": "0.67",
-    "notes": [
-      "Shaders com 4 níveis nas Opções",
-      "A tocha na mão ilumina em volta"
-    ]
-  },
-  {
-    "version": "0.66",
-    "notes": [
-      "Versões para Steam, Epic e itch.io",
-      "Multijogador pela rede de casa ou por IP"
-    ]
-  },
-  {
-    "version": "0.65",
-    "notes": [
-      "Multijogador"
-    ]
-  },
-  {
-    "version": "0.64",
-    "notes": [
-      "Catástrofes naturais",
-      "Chefões e as arenas deles"
-    ]
-  }
+ {
+  "version": "0.93",
+  "notes": [
+   "Novo chefe final: Devorador de Memórias. Ele come os blocos em volta, cresce e evolui em 3 fases",
+   "Fase 2: ganha mais duas cabeças e tentáculos e puxa você com um feixe. Fase 3: espinhos, e só a Bomba Formidável fere ele",
+   "Cada chefe agora solta uma relíquia. Empilhe de baixo para cima: óssea, magma, tempestade e abissal para invocar o Devorador",
+   "Pólvora de abóbora (cai do espantalho) e Bomba Formidável: 4 pólvoras de abóbora em volta de uma carga explosiva",
+   "Vencer o Devorador dá o Coração das Memórias e rubis"
+  ]
+ },
+ {
+  "version": "0.92.4",
+  "notes": [
+   "Espantalho: pernas de madeira mais curtas e um pouco mais fechadas"
+  ]
+ },
+ {
+  "version": "0.92.3",
+  "notes": [
+   "Espantalho: as quatro pernas de madeira agora abrem para fora, com as pontas bem afastadas umas das outras"
+  ]
+ },
+ {
+  "version": "0.92.2",
+  "notes": [
+   "Espantalho com quatro pernas de madeira abertas (como um cavalete), com a corda amarrada em cima, embaixo da saia de palha"
+  ]
+ },
+ {
+  "version": "0.92.1",
+  "notes": [
+   "Espantalho mais baixo: em vez de pernas, um poste de madeira com a corda amarrada e uma saia de palha. Agora ele anda pulando no poste"
+  ]
+ },
+ {
+  "version": "0.92",
+  "notes": [
+   "O Inchado virou o Espantalho: cabeça de abóbora entalhada com chapéu de palha, camisa xadrez remendada, braços abertos na trave e mãos de palha. A cara fica apagada e os olhos e a boca piscam acesos quando ele vai explodir",
+   "Espantalhos de cada bioma: do deserto (roupa desbotada), gelado (coberto de neve, a explosão deixa lento) e de esporos (mofado, a explosão envenena). Também soltam sementes de abóbora e trigo",
+   "Correção: os espantalhos (antes inchados) do deserto, da neve e da selva nunca explodiam"
+  ]
+ },
+ {
+  "version": "0.91.2",
+  "notes": [
+   "Pia nova: torneira de bica alta com dois registros, e a cuba com água aparece (antes ficava escondida pelo gabinete)"
+  ]
+ },
+ {
+  "version": "0.91.1",
+  "notes": [
+   "Sentar de verdade: antes o boneco ficava ajoelhado. Agora, na cadeira e no sofá, as coxas ficam no assento e as canelas descem; no barco e a cavalo, as pernas vão esticadas para a frente, como no Minecraft",
+   "Geladeira: a porta fica só na frente, virada para quem coloca (antes aparecia dos 4 lados)",
+   "Cadeira, bancada de marcenaria, pia e cortina: as partes que passavam da altura de um bloco saíam cortadas; agora tudo cabe no bloco"
+  ]
+ },
+ {
+  "version": "0.91",
+  "notes": [
+   "Atualização de móveis (leva 1): Bancada de marcenaria (2 ferros, bancada de trabalho e tábua) — clique nela e escolha o móvel; os verdes você já pode fazer",
+   "Cadeira e sofá: clique para sentar (Shift ou Espaço levanta) · Mesa · Armário (27 espaços) e cômoda (18) guardam coisas",
+   "Fogão: cozinha comida mais rápido (como o defumador) e acende as bocas · Pia: enche balde e frasco de vidro com água, sem acabar",
+   "Abajur: clique para acender e apagar · Cortina: clique para abrir e fechar · Lixeira: o que você jogar dentro some quando fechar a tampa",
+   "A geladeira também sai da bancada de marcenaria"
+  ]
+ },
+ {
+  "version": "0.90",
+  "notes": [
+   "Validade dos alimentos (no Sobrevivência): cada comida tem prazo e depois vira comida estragada. A barrinha embaixo do ícone mostra quanto falta (verde → amarelo → marrom). Carne e peixe crus duram pouco, assados um pouco mais, pão e legumes bem mais; maçã dourada, alga seca e mel nunca estragam",
+   "Geladeira (8 ferros + gelo compacto): guarda 27 itens e conserva a comida umas 8 vezes mais",
+   "Comida estragada vira adubo (3 → 1 farinha de osso)",
+   "O pompoleiro agora também vira mascote (trigo, sementes ou dente-de-leão) e vai pulando atrás de você"
+  ]
+ },
+ {
+  "version": "0.89.2",
+  "notes": [
+   "Multijogador pela internet: o mesmo mundo abre sempre com o mesmo código. Se o anfitrião sair e voltar, os amigos entram de novo com o código de antes",
+   "Menos travadas no multijogador: os blocos mudados de uma vez (água, explosões, catástrofes) vão aos poucos para os amigos, e a lista completa de itens no chão leva só os 120 mais perto",
+   "A barra de vida do chefe some quando você volta para o menu no meio da luta"
+  ]
+ },
+ {
+  "version": "0.89.1",
+  "notes": [
+   "Multijogador mais leve: os bichos não domados voltam a sumir quando ficam longe (na 0.89 eles se acumulavam e o anfitrião mandava todos para os amigos). Domados, montarias e mascotes continuam guardados",
+   "A lista completa de bichos que o anfitrião manda a cada segundo agora leva só os 110 mais perto dos jogadores"
+  ]
+ },
+ {
+  "version": "0.89",
+  "notes": [
+   "Panda no bambuzal (às vezes na selva): manso, mas dá um tapa se você bater; solta bambu e às vezes pele de urso",
+   "Mascotes como cachorros: o lobo-guará e o uivagelo (osso ou carne crua), a raposa-estelar (frutas ou frango cru) e o rugidor (carne ou peixe cru) agora podem ser domados. Seguem, sentam e defendem você",
+   "Nas Opções: ligar ou desligar os comandos no mundo aberto",
+   "Loot dos baús equilibrado: masmorras e minas (que são muitas) dão menos coisas raras; navios e faróis ganharam baú próprio; o tesouro enterrado e as estruturas raras continuam as melhores. Rubi bem raro em alguns baús",
+   "Correção: bichos mansos e domados sumiam quando você se afastava (cavalos e mascotes inclusive)"
+  ]
+ },
+ {
+  "version": "0.88.1",
+  "notes": [
+   "Tear de peles: agora dá para desenhar com corante na roupa (botão ✎), pixel por pixel, numa grade 16×16 por cima da cor da peça. Cada cor nova gasta 1 corante",
+   "O capacete de pele de urso virou um boné, com copa, botão e aba",
+   "Os desenhos aparecem para os outros jogadores no multijogador"
+  ]
+ },
+ {
+  "version": "0.88",
+  "notes": [
+   "Ursos: marrom nas florestas e na taiga, branco na neve. Neutros: só atacam se você bater, e batem forte. Soltam pele de urso",
+   "Tear de peles (couro, linha e tábuas): faz capacete, peitoral, calças e botas de pele de urso e tinge cada peça com corante (16 cores, ou lava de volta para a cor natural)",
+   "Roupas de pele de urso protegem do frio e do calor extremos"
+  ]
+ },
+ {
+  "version": "0.87.1",
+  "notes": [
+   "Novo modo secreto: Comando de Sobrevivência — clique três vezes em Sobrevivência ao criar um mundo. É o Sobrevivência (vida, fome, coletar blocos) com todos os comandos e as regras do mundo"
+  ]
+ },
+ {
+  "version": "0.87",
+  "notes": [
+   "Mobs regionais (leva 1): cada região tem um bicho manso e um bravo, inventados para o Losttry",
+   "Planícies: Pompoleiro e Cardeiro · Florestas: Musgato e Galhudo · Taiga: Pinhalce e Uivagelo · Deserto: Dunícolo e Ferroada · Selva: Folhinho e Rugidor",
+   "Mascotes: Musgato (frutas-vermelhas, maçã) e Folhinho (banana, coco) — seguem você, defendem e sentam",
+   "Montarias: Pinhalce e Dunícolo — dome com comida, ponha a sela e monte com G",
+   "Cada bicho solta um item próprio, com receitas (lã, flechas, tochas, couro, linha, gelo compacto…)"
+  ]
+ },
+ {
+  "version": "0.86.3",
+  "notes": [
+   "O casco de tartaruga (escafandro) agora deixa você respirar debaixo d'água enquanto estiver na cabeça; gasta 1 de durabilidade a cada 2 s submerso (uns 9 minutos no total)"
+  ]
+ },
+ {
+  "version": "0.86.2",
+  "notes": [
+   "O rubi na mão ficou menor na terceira pessoa (em você, nos outros jogadores e nos NPCs)"
+  ]
+ },
+ {
+  "version": "0.86.1",
+  "notes": [
+   "Novo ícone do rubi: pedra oitavada lapidada",
+   "O casco de tartaruga agora tem a aparência de um escafandro clássico: cúpula, vigia de vidro, vigias dos lados e gola"
+  ]
+ },
+ {
+  "version": "0.86",
+  "notes": [
+   "Novo minério de rubi: raríssimo, só no fundo da superfície e na crosta do mundo oco (precisa de picareta de cristal)",
+   "Equipamento de rubi: armadura e ferramentas um pouco mais fortes que as de cristal",
+   "O Rei Ossudo agora solta de 2 a 4 rubis",
+   "Correção: o golpe rápido da lança celeste e da de Leviatã não dava dano"
+  ]
+ },
+ {
+  "version": "0.85.1",
+  "notes": [
+   "Equipamento de escama de Leviatã: armadura e ferramentas azul-escuras com detalhes ciano que brilham, feitas com escamas de Leviatã",
+   "O Leviatã agora solta de 6 a 10 escamas",
+   "A armadura de escama de Leviatã brilha no escuro"
+  ]
+ },
+ {
+  "version": "0.85",
+  "notes": [
+   "Chefes maiores e mais ameaçadores: o Rei Ossudo ganhou coroa com pontas de rubi, manto roxo rasgado, ombreiras com espinhos e olhos em brasa; o Dragão de Magma ficou maior, com espinhos de lava nas costas e na cauda, chifres compridos e asas rachadas que brilham; o Golem da Tempestade virou um gigante de pedra com rachaduras de raio, núcleo brilhante no peito e coroa e ombros de cristal",
+   "Todos rugem quando você chega e ficam FURIOSOS com metade da vida: atacam mais rápido e mais forte",
+   "Rei Ossudo: pisão com onda de choque e espetos de osso que saem do chão nas marcas brancas (furioso: mais espetos)",
+   "Dragão de Magma: sopro de fogo de perto, chuva de bolas de fogo nas marcas laranja e, furioso, três bolas de fogo em leque",
+   "Golem da Tempestade: soco no chão que joga longe e, furioso, raios caindo em volta de você"
+  ]
+ },
+ {
+  "version": "0.84.2",
+  "notes": [
+   "Geodo de cristal ultra raro: mais ou menos 1 a cada 640 chunks (antes era 1 a cada 20)",
+   "Os cristais do geodo (aglomerados, brotos, cristal brotante e cristal bruto) só saem com picareta de ferro pra cima — ferro, cristal, escama celeste ou Leviatã"
+  ]
+ },
+ {
+  "version": "0.84.1",
+  "notes": [
+   "Besouro pálido no Jardim pálido: casco cor de osso com a emenda escura, chifrinho e olhos laranja que brilham no escuro; se você bater ele morde; solta fio e farinha de osso",
+   "Câmera: os pulos do mouse para um lado aleatório (um engasgo que o navegador manda, principalmente logo depois de prender o mouse) agora são ignorados",
+   "Ferramentas de madeira com a cor da tábua usada: picareta, machado, pá, espada, enxada e lança de bétula, abeto, acácia, selva, cerejeira, carvalho-escuro, mangue, carvalho-pálido, araucária, pau-torto, carmesim, turquesa, estelar, bambu e palmeira (mesma força da de carvalho; tábuas misturadas fazem a de carvalho)",
+   "Corrigido: algumas receitas não funcionavam na mesa (casaco de pele, escama celeste, palmeira e banana) — agora funcionam"
+  ]
+ },
+ {
+  "version": "0.84",
+  "notes": [
+   "Multijogador: o mundo do amigo agora fica igual ao do anfitrião — a cópia que fica no seu computador guardava mudanças antigas que apareciam por cima; agora blocos, baús, bichos e itens vêm sempre do anfitrião (o seu inventário continua seu)",
+   "Estruturas novas na superfície: Torre de vigia em ruínas (florestas e campos) e Farol listrado na praia, com a casa do faroleiro embaixo da escada",
+   "Embaixo da terra: Masmorras de pedra com musgo e teias, e Minas abandonadas com corredores escorados de madeira",
+   "No mar: Navios naufragados e Ruínas submersas de tijolo e prismarinho, com baús",
+   "No céu: Templo das Nuvens nas ilhas; no mundo oco: Fortaleza de basalto com 4 torres e a torre de comando",
+   "Modo Comando: /localizar também acha estruturas (farol, masmorra, mina, navio, ruínas, templo, fortaleza…)"
+  ]
+ },
+ {
+  "version": "0.83.6",
+  "notes": [
+   "Multijogador: quando o anfitrião sai (ou a ligação com ele cai), quem estava no mundo dele volta para o menu com um aviso, em vez de ficar sozinho numa sala vazia sem chat e sem voz"
+  ]
+ },
+ {
+  "version": "0.83.5",
+  "notes": [
+   "Chat (T ou /) funciona em qualquer mundo, também jogando sozinho",
+   "Tab abre a lista de jogadores e o chat de voz em qualquer mundo; sozinho ela avisa que a voz liga quando alguém entra no seu mundo (Pausa → Abrir pela internet/LAN)",
+   "No celular, os botões Chat e Voz aparecem sempre",
+   "Botão de silenciar cada jogador aparece para todos na lista"
+  ]
+ },
+ {
+  "version": "0.83.4",
+  "notes": [
+   "Equipamento do Leviatã: armadura completa e ferramentas (picareta, machado, pá, espada, enxada e lança) furta-cor, as melhores do jogo. Não têm receita: o Leviatã solta uma peça cada vez que é derrotado (às vezes duas). Conserta com a Escama do Leviatã",
+   "Escama celeste rebalanceada: agora fica no nível do cristal (o nosso diamante) e é feita como as outras — escamas celestes no lugar do material, com gravetos nas ferramentas",
+   "Mobs quase nunca aparecem com o equipamento do Leviatã e não pegam ele do chão"
+  ]
+ },
+ {
+  "version": "0.83.3",
+  "notes": [
+   "Capacetes agora são elmos de cavaleiro: topo, nuca e laterais fechados, e na frente a faixa da testa, as bochechas e o protetor do nariz, com o rosto à mostra (vale para você, para os outros jogadores e para o suporte de armadura)"
+  ]
+ },
+ {
+  "version": "0.83.2",
+  "notes": [
+   "Nova opção em Opções: manter o inventário ao morrer no Sobrevivência (não perde itens, armadura nem experiência; no Hardcore não vale)",
+   "A opção de catástrofes naturais agora fica salva quando você fecha o jogo"
+  ]
+ },
+ {
+  "version": "0.83.1",
+  "notes": [
+   "Item que cai de um bloco quebrado não atravessa mais o bloco de cima: ele bate no teto e fica no lugar do bloco que você quebrou"
+  ]
+ },
+ {
+  "version": "0.83",
+  "notes": [
+   "Itens na mão em terceira pessoa, nos outros jogadores e nos NPCs: retos e em pé, com a lâmina do machado e da enxada para a frente (igual à primeira pessoa); o braço de quem segura algo fica um pouco à frente",
+   "Multijogador: escudo levantado, arco puxado e besta apontando para a frente aparecem no outro jogador; arco e besta dos mobs apontam para onde a mão aponta",
+   "Cavalo: monte e desça com a tecla G (o botão esquerdo volta a bater)",
+   "Mapa: cada jogador online aparece onde está, com o rosto da skin, o nome, o item na mão e a armadura",
+   "Armaduras protegem do frio e do calor — menos do frio extremo, que só o novo Casaco de pele (couro + lã) aguenta",
+   "Novo material: escama celeste — armadura completa e ferramentas (picareta, machado, pá, espada, enxada e lança) acima do cristal. Faça com o item de cristal + escamas celestes. Mobs quase nunca aparecem com elas",
+   "Itens no chão flutuam a meio bloco de altura",
+   "Desempenho automático: se o jogo travar, ele fica mais leve sozinho (efeitos, resolução e distância) e volta quando sobra folga — dá para desligar nas Opções; busca de blocos mais rápida",
+   "Multijogador mais leve e sem itens presos: a posição de cada um vai sem reenviar o resto, e se o canal rápido da internet falhar tudo passa para o canal seguro (itens, bichos, baús e catástrofes continuam chegando)",
+   "Launcher: esconda as versões já baixadas da lista (Versões → Esconder)"
+  ]
+ },
+ {
+  "version": "0.82",
+  "notes": [
+   "Modo Comando (secreto): na hora de criar o mundo, clique 3 vezes em Criativo. É o Criativo com comandos estilo Minecraft — aperte T ou / e escreva /dar, /tp, /tempo, /clima, /invocar, /matar, /efeito, /preencher, /clonar, /localizar, /chefe, /catastrofe, /regra e muitos outros (Tab completa, setinhas repetem). No menu de pausa tem as regras do mundo (manter o inventário, bichos, fogo, clima, catástrofes)",
+   "Multijogador: chat de voz por proximidade — quem está perto escuta você, mais baixo quanto mais longe (some a uns 28 blocos) e do lado em que você está",
+   "Tab agora abre e fecha a lista de jogadores com os botões de voz: ligar o microfone (M), ouvir ou não os outros (V) e silenciar cada jogador; quem está falando aparece com um alto-falante verde do lado do nome. No celular é o botão Voz"
+  ]
+ },
+ {
+  "version": "0.81.1",
+  "notes": [
+   "Banana com desenho novo (em curva, com nervura, cabinho verde e ponta marrom)",
+   "Multijogador: os outros jogadores veem o seu xixi (só aparece para eles, quem mexe no mundo é você)"
+  ]
+ },
+ {
+  "version": "0.81",
+  "notes": [
+   "Celular e tablet: launcher próprio que instala como app (perfis com mundos separados, configurações antes de jogar, novidades e atualização sozinha) e o jogo com controles de toque: arrastar olha, tocar usa ou bate, segurar quebra",
+   "Tela do celular arrumada: botões que não cobrem a barra nem a vida, botões novos de Soltar e Chat, tela cheia deitado e opções leves na primeira vez",
+   "Mar fundo do mundo oco (a camada de água) com biomas novos: Recife das profundezas, Floresta de algas gigantes, Abismo e Fontes termais, cada um com os seus peixes",
+   "Chefe novo: o Leviatã, um monstro gigante do mar com placas que brilham. Ele mora no santuário afundado do Abismo e é chamado no altar com um coração do mar. Morde, solta um jato de água, ruge chamando arraias e, furioso, faz um redemoinho",
+   "O megalodonte agora também nada na camada de água",
+   "Banana redesenhada"
+  ]
+ },
+ {
+  "version": "0.80",
+  "notes": [
+   "Cavalo: com a sela na mão, clique no cavalo domado com o botão esquerdo para colocar a sela; sem nada na mão, o botão esquerdo monta (Shift + clique ainda bate)",
+   "Multijogador: dá para domar, pôr sela e montar no cavalo do anfitrião, e todos veem você cavalgando",
+   "Ovelha com rosto novo: olhos afastados com a pupila deitada, focinho claro e franja de lã",
+   "Carnes redesenhadas: bife, costeleta de porco, coxa de frango e pernil de carneiro, crus e assados (com osso e marcas da grelha)"
+  ]
+ },
+ {
+  "version": "0.79",
+  "notes": [
+   "Bananeiras nas florestas tropicais, com cacho de bananas; a banana mata a fome e um pouco a sede, e o coco agora enche bem a sede",
+   "Itens no chão como no Minecraft: você pega encostando, o item voa até você com um \"pop\", montes iguais se juntam, a pilha mostra se é muito ou pouco e o que cai na lava queima",
+   "Comer como no Minecraft: a comida vai até a boca, sacode e solta farelos (os outros jogadores também veem)",
+   "Fumacinha ao morrer, para bichos e jogadores",
+   "Multijogador: catástrofes iguais para todos, baús e fornalhas compartilhados, e o item que o amigo solta aparece na hora",
+   "Multijogador: o amigo aparece com o que tem nas mãos e a armadura, e com as animações certas ao andar, correr, agachar, rastejar, nadar, escalar, montar, comer, puxar o arco e levantar o escudo",
+   "Corrigido: baldes (e outras coisas) que duplicavam ao usar, raios que ficavam parados no céu e itens que você pegava de volta estando morto"
+  ]
+ },
+ {
+  "version": "0.78.1",
+  "notes": [
+   "Corrigido o fantasma no multijogador pela internet: uma ligação antiga do mesmo jogador (depois de cair ou entrar de novo) não aparece mais como uma cópia dele",
+   "Jogador que ainda não mandou a posição não fica parado num canto do mapa",
+   "A cor do nome dos jogadores voltou a aparecer",
+   "Menos lag: as posições voltaram a ir pelo canal rápido",
+   "Os monstros voltam a respeitar quem está no criativo ou morto"
+  ]
+ },
+ {
+  "version": "0.78",
+  "notes": [
+   "Mundo compartilhado de verdade: os bichos são os mesmos para todos (o anfitrião comanda), dá para bater, pegar e carregar os bichos que o amigo vê, e os monstros perseguem e atacam quem estiver mais perto",
+   "Itens no chão compartilhados: o que um solta o outro vê e pode pegar",
+   "Mão do amigo: quando ele pega um bloco com a mão, você vê o bloco se movendo junto com o braço dele",
+   "Skin em alta no multijogador: vai no tamanho dela (64, 128 ou 256), pixel por pixel",
+   "Menos lag: só vai pela rede o que mudou (bicho parado não gasta nada), mudanças repetidas no mesmo bloco viram uma só, e o que o mundo faz sozinho (fogo, grama, lava) só o anfitrião manda",
+   "No multijogador a pausa não congela o mundo dos outros"
+  ]
+ },
+ {
+  "version": "0.77",
+  "notes": [
+   "Multijogador mais liso: o amigo anda sem engasgar (posições mais frequentes e suavizadas) e os blocos dos outros chegam de uma vez, sem travar o jogo",
+   "Fogo amigo: ao abrir o mundo, o anfitrião escolhe se dá para acertar os outros jogadores com golpes e flechas",
+   "O amigo é como um bicho: vocês esbarram, aparece o contorno na mira, um soco empurra e dá para pegar o amigo com a mão livre, carregar e arremessar (ele se solta pulando)",
+   "As flechas dos outros jogadores aparecem para você"
+  ]
+ },
+ {
+  "version": "0.76",
+  "notes": [
+   "Multijogador pela internet: abra o mundo e passe um código de 6 letras para os amigos, sem precisar estar na mesma rede",
+   "Multijogador como o do Minecraft: lista de servidores salvos, conexão direta e mundos da rede de casa aparecendo sozinhos",
+   "Abrir para LAN no menu de pausa, escolhendo o modo dos outros jogadores",
+   "Tab mostra quem está online; avisos de entrou/saiu; chat com <Nome> e comandos /list e /help",
+   "Bloco segurado com a mão gira: B para a direita, N para baixo (troncos deitados, escadas, baús e mais)"
+  ]
+ },
+ {
+  "version": "0.75",
+  "notes": [
+   "Launcher novo: instala, atualiza e abre o jogo, com perfis, novidades e configurações",
+   "O jogo aceita as opções escolhidas no launcher"
+  ]
+ },
+ {
+  "version": "0.74",
+  "notes": [
+   "Palmeiras com cocos nas praias (o coco mata a fome e a sede)",
+   "Sombras com bordas suaves e um toque azul do céu",
+   "Novas texturas do bioma sculk",
+   "Aldeões seguram o machado com a lâmina do lado certo"
+  ]
+ },
+ {
+  "version": "0.73",
+  "notes": [
+   "Camadas novas: Mar Subterrâneo, Fornalha Profunda, Reino dos Fungos e três níveis de ilhas no céu",
+   "Fendas no chão do mundo oco levam para baixo; correntes de ar nas ilhas levam para cima",
+   "Lava com textura mais simples"
+  ]
+ },
+ {
+  "version": "0.72",
+  "notes": [
+   "Lava escorre igual à água e queima os blocos",
+   "Baús de cobre e armadilha com o fecho só na frente"
+  ]
+ },
+ {
+  "version": "0.71",
+  "notes": [
+   "Cavalos e outros bichos corrigidos",
+   "Bichos e aldeões seguram os itens melhor"
+  ]
+ },
+ {
+  "version": "0.69",
+  "notes": [
+   "Logo com o CT em ciano",
+   "Boto e lulas com 2 olhos"
+  ]
+ },
+ {
+  "version": "0.68",
+  "notes": [
+   "Idiomas: português, inglês e espanhol"
+  ]
+ },
+ {
+  "version": "0.67",
+  "notes": [
+   "Shaders com 4 níveis nas Opções",
+   "A tocha na mão ilumina em volta"
+  ]
+ },
+ {
+  "version": "0.66",
+  "notes": [
+   "Versões para Steam, Epic e itch.io",
+   "Multijogador pela rede de casa ou por IP"
+  ]
+ },
+ {
+  "version": "0.65",
+  "notes": [
+   "Multijogador"
+  ]
+ },
+ {
+  "version": "0.64",
+  "notes": [
+   "Catástrofes naturais",
+   "Chefões e as arenas deles"
+  ]
+ }
 ]
