@@ -303,7 +303,7 @@ body.title .hud,body.title #cross,body.title #modeTag,body.title #compass,body.t
     <button class="mc" id="tOpts">Opções…</button>
     <button class="mc" id="tHelp">Como jogar</button>
   </div>
-  <div class="tfoot"><span>Losttry CT · versão 0.97.1</span><span>Em desenvolvimento</span></div>
+  <div class="tfoot"><span>Losttry CT · versão 0.97.2</span><span>Em desenvolvimento</span></div>
 </div>
 
 <!-- ESCOLHER MUNDO -->
@@ -17074,12 +17074,12 @@ const DVBM=[];let dvBeamGeo=null,dvBeamMat=null;const _up=new THREE.Vector3(0,1,
 function dvBeams(m,on,t){let L=DVBM.filter(B=>B.m===m);
   if(!on||m.dead){for(const B of L){scene.remove(B.mesh);DVBM.splice(DVBM.indexOf(B),1)}m.dvBP=null;return}
   if(!L.length){if(!dvBeamGeo){dvBeamGeo=new THREE.CylinderGeometry(1,1,1,12,1,true);dvBeamMat=new THREE.MeshBasicMaterial({color:0xb070ff,transparent:true,opacity:.3,depthWrite:false,side:THREE.DoubleSide})}
-    for(const q of['','R']){const mesh=new THREE.Mesh(dvBeamGeo,dvBeamMat);scene.add(mesh);DVBM.push({m,q,mesh})}L=DVBM.filter(B=>B.m===m)}
+    for(const q of['','L','R']){const mesh=new THREE.Mesh(dvBeamGeo,dvBeamMat);scene.add(mesh);DVBM.push({m,q,mesh})}L=DVBM.filter(B=>B.m===m)}
   const g=dvGrow(m),f=-Math.sin(m.yaw),h=-Math.cos(m.yaw),BP=[];
   for(const B of L){const e=m.g.P['ey'+B.q];if(!e)continue;e.piv.getWorldPosition(_bv);const o=_bv.clone();
     // até o chão: para baixo e um pouco para a frente
-    const dir=new THREE.Vector3(f*.45,-1,h*.45).normalize();let hit=null;for(let s=2;s<140;s+=1){const x=o.x+dir.x*s,y=o.y+dir.y*s,z=o.z+dir.z*s;if(y<1)break;if(SOLID[getBlock(Math.floor(x),Math.floor(y),Math.floor(z))]){hit=new THREE.Vector3(x,y,z);break}}
-    if(!hit)hit=o.clone().addScaledVector(dir,80);const len=o.distanceTo(hit),mid=o.clone().add(hit).multiplyScalar(.5),r=.22*g*(1+.08*Math.sin(t*6+(B.q?2:0)));
+    const sd=B.q==='L'?-.3:B.q==='R'?.3:0,dir=new THREE.Vector3(f*.45-h*sd,-1,h*.45+f*sd).normalize();let hit=null;for(let s=2;s<140;s+=1){const x=o.x+dir.x*s,y=o.y+dir.y*s,z=o.z+dir.z*s;if(y<1)break;if(SOLID[getBlock(Math.floor(x),Math.floor(y),Math.floor(z))]){hit=new THREE.Vector3(x,y,z);break}}
+    if(!hit)hit=o.clone().addScaledVector(dir,80);const len=o.distanceTo(hit),mid=o.clone().add(hit).multiplyScalar(.5),r=.22*g*(1+.08*Math.sin(t*6+(B.q==='L'?4:B.q?2:0)));
     B.mesh.position.copy(mid);B.mesh.scale.set(r,len,r);B.mesh.quaternion.setFromUnitVectors(_up,hit.clone().sub(o).normalize());B.mesh.visible=true;BP.push(hit);
     if(Math.random()<.5){const k=Math.random();fxAdd(hit.x+(o.x-hit.x)*k+(Math.random()-.5)*r,hit.y+(o.y-hit.y)*k,hit.z+(o.z-hit.z)*k+(Math.random()-.5)*r,0,3,0,.7,.45,1,.6,.8,10)}
     // você dentro do feixe: é puxado para cima, até a boca

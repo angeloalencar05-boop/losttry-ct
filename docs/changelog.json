@@ -1,5 +1,11 @@
 [
  {
+  "version": "0.97.2",
+  "notes": [
+   "Forma definitiva do Devorador: agora sai um feixe de cada uma das três cabeças, e os das laterais abrem um pouco para os lados. Os três sugam blocos e puxam o jogador"
+  ]
+ },
+ {
   "version": "0.97.1",
   "notes": [
    "Devorador voltou a devorar: ele morde a superfície na frente da boca e abre uma cratera de verdade, em vez de errar mordendo o ar",
