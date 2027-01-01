@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "0.99.4",
+      "date": "2027-01-01",
+      "notes": [
+        "Espaços de skins salvas funcionando, e blocos de estrutura e de comando também."
+      ],
+      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.99.4-jogo.zip",
+      "sha256": "ab1f522c7e2f1adac1744b4315aa0865f488019622a8f3b8e4942df171898178",
+      "size": 931776
+    },
+    {
       "version": "0.99.3",
       "date": "2027-01-01",
       "notes": [
@@ -9,16 +19,6 @@
       "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.99.3-jogo.zip",
       "sha256": "13716beaecc5c758e162ae3c5faf2208b81e6b09f15b471904debee48a4a25e8",
       "size": 931353
-    },
-    {
-      "version": "0.99.2",
-      "date": "2027-01-01",
-      "notes": [
-        "Máscara de pele de urso reta, para desenhar o que quiser no tear."
-      ],
-      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.99.2-jogo.zip",
-      "sha256": "5a28806eda22e96639ec7cbe82399c82c4482fe3dc9b886a21a63a9e240e5aa1",
-      "size": 928850
     }
   ]
 }

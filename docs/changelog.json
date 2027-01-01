@@ -1,5 +1,12 @@
 [
  {
+  "version": "0.99.4",
+  "notes": [
+   "Os espaços de skins salvas voltaram a funcionar: guardar, usar e apagar abrem a janela do próprio jogo (no aplicativo as janelas do navegador não aparecem, e por isso nada era salvo)",
+   "Bloco de estrutura e bloco de comando também usam a janela do jogo e agora funcionam no aplicativo"
+  ]
+ },
+ {
   "version": "0.99.3",
   "notes": [
    "Inventário do Criativo como o do Minecraft: é o mesmo inventário do Sobrevivência (mochila, barra, armadura e mão secundária), e o que você pega no Criativo continua lá ao trocar de modo",
