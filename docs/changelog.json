@@ -1,5 +1,17 @@
 [
  {
+  "version": "0.95",
+  "notes": [
+   "Novo chefe: Rei Espantalho, um espantalho enorme e esguio com cabeça de abóbora acesa, coroa de ramos, foice e lampião",
+   "Ele mora no Abobral Assombrado (roça de abóboras cercada, na superfície) e é chamado no Altar ancestral com uma abóbora iluminada",
+   "Ataques: investida que explode em volta dele e espantalhos que brotam da terra para explodir em você; furioso, faz tudo mais vezes",
+   "Solta a Coroa do Rei Espantalho e muita pólvora de abóbora",
+   "Devorador: chama enxames de bichos e, da fase 3 em diante, um chefe de cada vez (esses chefes não soltam nada)",
+   "Rubi agora é ultra raro: um bloco só em 1 de cada 250 chunks, e quase não aparece em baús nem nos chefes",
+   "Lanterna com textura nova (moldura de ferro, vidro quente e chama) e corrente: presa no teto, fica pendurada pela corrente e cai se o teto sumir"
+  ]
+ },
+ {
   "version": "0.94.3",
   "notes": [
    "Lajes verticais: cada uma das 61 lajes ganhou uma versão em pé, encostada no lado para onde você olha",
