@@ -303,7 +303,7 @@ body.title .hud,body.title #cross,body.title #modeTag,body.title #compass,body.t
     <button class="mc" id="tOpts">Opções…</button>
     <button class="mc" id="tHelp">Como jogar</button>
   </div>
-  <div class="tfoot"><span>Losttry CT · versão 0.94</span><span>Em desenvolvimento</span></div>
+  <div class="tfoot"><span>Losttry CT · versão 0.94.1</span><span>Em desenvolvimento</span></div>
 </div>
 
 <!-- ESCOLHER MUNDO -->
@@ -15783,7 +15783,10 @@ function bossSlam(m,r,dmg,push,up,c){CAT.shake=Math.max(CAT.shake,.8);rumble?.(.
   const dx=pos.x-m.p.x,dz=pos.z-m.p.z,d=Math.hypot(dx,dz)||1;if(d<r&&Math.abs(pos.y-m.p.y)<4&&surv()){hurtPlayer(m.rage?dmg+2:dmg,'mob',{x:m.p.x,z:m.p.z,t:m.t,m});vel.x+=dx/d*push;vel.z+=dz/d*push;vel.y=Math.max(vel.y,up)}}
 function fireball(x,y,z,tx,ty,tz){if(!fbMat)fbMat=new THREE.SpriteMaterial({color:0xff6a10,transparent:true,depthWrite:false});const s=new THREE.Sprite(fbMat);s.scale.setScalar(1.4);scene.add(s);
   const dx=tx-x,dy=ty-y,dz=tz-z,L=Math.hypot(dx,dy,dz)||1;FIREB.push({s,x,y,z,vx:dx/L*20,vy:dy/L*20,vz:dz/L*20,t:5})}
-function updateBossFx(dt){if(state!=='game'){const D=document.getElementById('bossBar');if(D&&!D.hidden)D.hidden=true;bbKey='';return}   // fora do jogo (menu, carregando): a barra do chefe some
+// a barra do chefe some fora do jogo e sempre que uma tela abre por cima (pausa, inventário, mapa, baús, bancadas, livros, troca, lista de voz)
+const bbHide=()=>state!=='game'||paused||uiOpen()||cutterOpen||loomOpen||mvOpen;
+function bbOff(){const D=document.getElementById('bossBar');if(D&&!D.hidden)D.hidden=true;bbKey=''}
+function updateBossFx(dt){if(state!=='game'){bbOff();return}if(bbHide())bbOff();
   if(paused&&!(typeof mpRoom!=='undefined'&&mpRoom))return;
   for(const m of mobs)if(m.t.key==='leviata'&&!m.dead)leviAnim(m,dt);
   for(let i=LEVB.length-1;i>=0;i--){const B=LEVB[i];B.t-=dt;B.x+=B.vx*dt;B.y+=B.vy*dt;B.z+=B.vz*dt;B.s.position.set(B.x,B.y,B.z);if(Math.random()<.7)fxAdd(B.x,B.y,B.z,(Math.random()-.5),(Math.random()-.5),(Math.random()-.5),.7,.95,1,.22,.5,0);
@@ -15807,7 +15810,7 @@ function updateBossFx(dt){if(state!=='game'){const D=document.getElementById('bo
 #bossBar[hidden]{display:none}#bossBar b{display:block;margin-bottom:3px;letter-spacing:.5px}#bossBar .bb{height:10px;background:rgba(0,0,0,.55);border:1px solid #000;border-radius:3px;overflow:hidden}#bossBar .bb i{display:block;height:100%}`;
   document.head.appendChild(S);const D=document.createElement('div');D.id='bossBar';D.hidden=true;D.innerHTML='<b></b><div class="bb"><i></i></div>';document.body.appendChild(D)}
 let bbKey='';
-function drawBossBar(){const D=document.getElementById('bossBar');let best=null,bd=64;for(const m of mobs)if(BOSSES.has(m.t.key)&&!m.dead){const d=Math.hypot(m.p.x-pos.x,m.p.y-pos.y,m.p.z-pos.z);if(d<bd){bd=d;best=m}}
+function drawBossBar(){const D=document.getElementById('bossBar');if(bbHide()){bbOff();return}let best=null,bd=64;for(const m of mobs)if(BOSSES.has(m.t.key)&&!m.dead){const d=Math.hypot(m.p.x-pos.x,m.p.y-pos.y,m.p.z-pos.z)-m.t.size[0]/2;   /* chefe enorme: conta da borda dele */if(d<bd){bd=d;best=m}}
   if(!best||state!=='game'){if(!D.hidden)D.hidden=true;return}const k=best.t.key+Math.ceil(best.hp);if(k===bbKey&&!D.hidden)return;bbKey=k;D.hidden=false;
   D.querySelector('b').textContent=best.t.name;const i=D.querySelector('i');i.style.width=Math.max(0,best.hp/best.t.hp*100)+'%';i.style.background=best.t.boss.col}
 // ---- altar ----

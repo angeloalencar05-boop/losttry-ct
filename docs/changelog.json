@@ -1,5 +1,12 @@
 [
  {
+  "version": "0.94.1",
+  "notes": [
+   "A barra de vida dos chefes some quando você abre a pausa, o inventário, o mapa, baús, bancadas ou outras telas, e volta ao fechar",
+   "A barra do Devorador gigante não pisca mais quando ele está longe"
+  ]
+ },
+ {
   "version": "0.94",
   "notes": [
    "Devorador: a forma definitiva agora tem seis braços grandes",

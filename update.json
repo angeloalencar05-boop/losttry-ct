@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "0.94.1",
+      "date": "2027-01-01",
+      "notes": [
+        "A barra de vida dos chefes some ao abrir pausa, inventário, mapa, baús e outras telas."
+      ],
+      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.94.1-jogo.zip",
+      "sha256": "7875632dc87787e9c5f3c99b3958081184128aeaedd71548da413c3d521ed84d",
+      "size": 895310
+    },
+    {
       "version": "0.94",
       "date": "2027-01-01",
       "notes": [
@@ -9,16 +19,6 @@
       "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.94-jogo.zip",
       "sha256": "74ee142a38f86fa46b333990c1500f47aa7aa514662e97c0644b17560fc2081d",
       "size": 895229
-    },
-    {
-      "version": "0.93.5",
-      "date": "2027-01-01",
-      "notes": [
-        "Fase 6 do Devorador (10x maior), feita a partir do desenho: corpo enorme com torres, braços gigantes, tentáculos e feixes que sugam o chão. Sem listras azuis."
-      ],
-      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.93.5-jogo.zip",
-      "sha256": "df7d941feb9b1df54ccbdd72abac5d4d63021552049ee611dcc9335612620186",
-      "size": 893405
     }
   ]
 }
