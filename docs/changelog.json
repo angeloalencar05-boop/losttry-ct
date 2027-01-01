@@ -1,5 +1,11 @@
 [
  {
+  "version": "0.95.1",
+  "notes": [
+   "Corrigido: o jogo travava ao quebrar ou pegar a lanterna"
+  ]
+ },
+ {
   "version": "0.95",
   "notes": [
    "Novo chefe: Rei Espantalho, um espantalho enorme e esguio com cabeça de abóbora acesa, coroa de ramos, foice e lampião",

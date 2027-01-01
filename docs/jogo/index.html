@@ -303,7 +303,7 @@ body.title .hud,body.title #cross,body.title #modeTag,body.title #compass,body.t
     <button class="mc" id="tOpts">Opções…</button>
     <button class="mc" id="tHelp">Como jogar</button>
   </div>
-  <div class="tfoot"><span>Losttry CT · versão 0.95</span><span>Em desenvolvimento</span></div>
+  <div class="tfoot"><span>Losttry CT · versão 0.95.1</span><span>Em desenvolvimento</span></div>
 </div>
 
 <!-- ESCOLHER MUNDO -->
@@ -8547,7 +8547,7 @@ function modelGeo(id,size,shade){
   if(shade)g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.setIndex(I);g.computeVertexNormals();return g}
 function itemGeo(id){
   if(itemGeos.has(id))return itemGeos.get(id);
-  if(isModel(id)&&!FAM[id].flatItem){const g=modelGeo(id,.26,false);itemGeos.set(id,g);return g}
+  if(isModel(id)&&!FAM[id]?.flatItem){const g=modelGeo(id,.26,false);itemGeos.set(id,g);return g}
   const B=BLOCKS[id],flat=B.cross||B.item||FAM[id]?.flatItem||B.shape==='torch',g=flat?new THREE.PlaneGeometry(.42,.42):new THREE.BoxGeometry(.26,.26,.26),uv=g.attributes.uv;
   const TF=B.icoTf||B.tf;   // bloco com frente: a frente fica para +z
   for(let i=0;i<uv.count;i++){const f=Math.floor(i/4),t=flat?(ICON_T[id]>=0?ICON_T[id]:B.t[1]):TF?TF[[1,0,3,2,5,4][f]]:f===2?B.t[0]:f===3?B.t[2]:B.t[1],tu=t%AT,tv=Math.floor(t/AT);
@@ -11269,7 +11269,7 @@ const handCur=document.createElement('div');handCur.id='handCur';handCur.hidden=
 const _gq=new THREE.Quaternion(),_ge=new THREE.Euler(0,0,0,'YXZ'),_gv=new THREE.Vector3(),_gp=new THREE.Vector3();
 
 function blockMesh(b){
-  if(isModel(b)&&!FAM[b].flatItem)return new THREE.Mesh(modelGeo(b,.98,true),grabMat.clone());
+  if(isModel(b)&&!FAM[b]?.flatItem)return new THREE.Mesh(modelGeo(b,.98,true),grabMat.clone());
   const B=BLOCKS[b],flat=!!(B.item||B.cross);
   const m=new THREE.Mesh(flat?extrudedGeo(B.t[1]):cubeGeo(b),grabMat.clone());
   m.scale.setScalar(flat?.9:.98/.26);return m;
