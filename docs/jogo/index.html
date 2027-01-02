@@ -303,7 +303,7 @@ body.title .hud,body.title #cross,body.title #modeTag,body.title #compass,body.t
     <button class="mc" id="tOpts">Opções…</button>
     <button class="mc" id="tHelp">Como jogar</button>
   </div>
-  <div class="tfoot"><span>Losttry CT · versão 0.99.4</span><span>Em desenvolvimento</span></div>
+  <div class="tfoot"><span>Losttry CT · versão 0.99.5</span><span>Em desenvolvimento</span></div>
 </div>
 
 <!-- ESCOLHER MUNDO -->
@@ -17022,16 +17022,39 @@ function dvDebrisTick(dt){for(let i=DVD.length-1;i>=0;i--){const D=DVD[i];D.t+=d
   const E=D.q!=null&&M.g?.P?.['ey'+D.q],to=E?E.piv.getWorldPosition(new THREE.Vector3()):dvMouth(M),k=Math.min(1,dt*(1.2+D.t*4));D.a+=dt*5;D.p.lerp(to,k);const dd=D.p.distanceTo(to);
   if(D.mesh){D.mesh.position.set(D.p.x+Math.cos(D.a)*.5,D.p.y,D.p.z+Math.sin(D.a)*.5);D.mesh.rotation.x+=dt*D.r[0];D.mesh.rotation.z+=dt*D.r[1];D.mesh.scale.setScalar(Math.max(.25,Math.min(1,dd/4)))}   // encolhe ao entrar na boca
   if(dd<.8||D.t>3){if(D.mesh)scene.remove(D.mesh);DVD.splice(i,1);dvFed(M,D.id)}}}
-// ---- ataques: orbes de memória, feixe que puxa e pancada dos tentáculos ----
-const DVO=[];let dvOrbMat=null;
-function dvOrb(m,tx,ty,tz){if(!dvOrbMat)dvOrbMat=new THREE.SpriteMaterial({color:0xb070ff,transparent:true,opacity:.95,depthWrite:false});const s=new THREE.Sprite(dvOrbMat);s.scale.set(1.1,1.1,1);
-  const o=dvMouth(m),v=new THREE.Vector3(tx-o.x,ty-o.y,tz-o.z).normalize().multiplyScalar(13);s.position.copy(o);scene.add(s);DVO.push({s,p:o,v,t:5,m})}
-function dvOrbTick(dt){for(let i=DVO.length-1;i>=0;i--){const O=DVO[i];O.t-=dt;
-  const to=new THREE.Vector3(pos.x-O.p.x,pos.y+1-O.p.y,pos.z-O.p.z),d=to.length();if(d>1)O.v.lerp(to.normalize().multiplyScalar(13),Math.min(1,dt*.9));   // persegue um pouco
-  O.p.addScaledVector(O.v,dt);O.s.position.copy(O.p);if(Math.random()<.6)fxAdd(O.p.x,O.p.y,O.p.z,0,0,0,.7,.45,1,.5,.5,8);
-  const b=getBlock(Math.floor(O.p.x),Math.floor(O.p.y),Math.floor(O.p.z)),hit=d<1.3;
-  if(hit||(b&&SOLID[b])||O.t<=0){scene.remove(O.s);DVO.splice(i,1);if(hit&&surv())hurtPlayer(5,'mob',{x:O.p.x,z:O.p.z,t:O.m?.t,m:O.m});
-    if(O.m&&(O.m.dvPh||1)>=2)explode(O.p.x,O.p.y,O.p.z,1.7);else boom(O.p.x,O.p.y,O.p.z)}}}
+// ---- ataques: a Bomba da Memória (uma só, fortíssima, de tempos em tempos), feixe que puxa e pancada dos tentáculos ----
+// ele carrega a bomba na boca (cresce, pulsa e ronca), depois solta: ela vem devagar atrás de você e explode numa cratera enorme
+const DVO=[];let dvOrbMat=null,dvBombHint=false;
+const DV_BOMB_CD=[0,30,27,24,22,20,18],DV_BOMB_R=[0,5,5.5,6,6.5,7,8];   // intervalo (s) e raio da explosão por fase
+function dvRumble(x,y,z,len){const ac=audio?.(),v=volAt?.(Math.floor(x),Math.floor(y),Math.floor(z),90)||0;if(!ac||v<=0)return;const t0=ac.currentTime;
+  for(const f of[42,63]){const o=ac.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(f,t0);o.frequency.linearRampToValueAtTime(f*2.2,t0+len);
+    const g=ac.createGain();g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.16*v,t0+len*.8);g.gain.linearRampToValueAtTime(0,t0+len+.1);o.connect(g).connect(ac.destination);o.start(t0);o.stop(t0+len+.15)}}
+function dvOrb(m){if(!dvOrbMat)dvOrbMat=new THREE.SpriteMaterial({color:0xb070ff,transparent:true,opacity:.95,depthWrite:false,blending:THREE.AdditiveBlending});
+  const s=new THREE.Sprite(dvOrbMat),o=dvMouth(m);s.scale.set(.5,.5,1);s.position.copy(o);scene.add(s);const ph=m.dvPh||1;
+  DVO.push({s,p:o.clone(),v:new THREE.Vector3(),t:14,m,charge:2.2,R:DV_BOMB_R[ph]});dvRumble(o.x,o.y,o.z,2.2);
+  if(!dvBombHint&&mpTargetPeer==null){dvBombHint=true;toast('<b>O Devorador está carregando uma bomba!</b> Fuja dela ou se esconda',2600)}}
+// a explosão: quebra tudo num raio grande, dano muito alto perto do centro e empurrão forte
+function dvMegaBlast(cx,cy,cz,R,src){for(let k=0;k<6;k++)setTimeout(()=>{try{boom(cx+(Math.random()-.5)*R,cy+(Math.random()-.5)*R*.6,cz+(Math.random()-.5)*R)}catch(_){}},k*90);
+  CAT.shake=Math.max(CAT.shake,2.2);for(let k=0;k<90;k++){const a=Math.random()*6.28,b=Math.random()*3.14,sp=6+Math.random()*10;fxAdd(cx,cy,cz,Math.cos(a)*Math.sin(b)*sp,Math.cos(b)*sp,Math.sin(a)*Math.sin(b)*sp,.75,.4,1,.9,1.2,14)}
+  const L=[],Ri=Math.ceil(R);for(let dx=-Ri;dx<=Ri;dx++)for(let dy=-Ri;dy<=Ri;dy++)for(let dz=-Ri;dz<=Ri;dz++){const x=Math.floor(cx)+dx,y=Math.floor(cy)+dy,z=Math.floor(cz)+dz;
+    if(y<1||y>=CH||Math.hypot(x+.5-cx,y+.5-cy,z+.5-cz)>R*(.8+Math.random()*.25))continue;const b=getBlock(x,y,z);
+    if(!b||isWater(b)||HARD[b]<0||HARD[b]>=20||NO_BLAST.test(BLOCKS[b]?.key||'')||BLOCKS[b]?.unbreakable)continue;if(b===TNT){primeTnt(x,y,z,.5+Math.random());continue}L.push([x,y,z,AIR])}
+  if(L.length){setBlocks(L);for(const[x,y,z]of L){try{fluidPoke(x,y,z)}catch(_){}if(typeof mpRoom!=='undefined'&&mpRoom&&!mpApplying)mpQ.push(x,y,z,AIR)}}
+  const reach=R*2.2;
+  if(state==='game'&&!VIT.dead){const d=Math.hypot(pos.x-cx,pos.y+.9-cy,pos.z-cz);if(d<reach){const k=1-d/reach,dir=new THREE.Vector3(pos.x-cx,pos.y+.9-cy+1,pos.z-cz).normalize();
+      if(surv())hurtPlayer(Math.round(k*k*26)+2,'blast',{x:cx,z:cz,t:src?.t,m:src});vel.addScaledVector(dir,6+k*22)}}
+  for(const o of mobs){if(o.hp<=0||o===src||o.t.key==='devorador')continue;const d=Math.hypot(o.p.x-cx,o.p.y+o.t.size[1]/2-cy,o.p.z-cz);if(d<reach){const k=1-d/reach;hurtMob(o,Math.round(k*30)+2,{x:cx,z:cz},k*3)}}}
+function dvOrbTick(dt){for(let i=DVO.length-1;i>=0;i--){const O=DVO[i];
+  if(O.m.dead||!mobs.includes(O.m)){scene.remove(O.s);DVO.splice(i,1);continue}
+  const tt=performance.now()/1000;
+  if(O.charge>0){O.charge-=dt;O.p.copy(dvMouth(O.m));const k=1-O.charge/2.2,sz=.6+k*(1.4+O.R*.35)+Math.sin(tt*18)*.12*k;O.s.scale.set(sz,sz,1);O.s.position.copy(O.p);   // carregando na boca
+    for(let q=0;q<3;q++){const a=Math.random()*6.28,r=3+Math.random()*4;fxAdd(O.p.x+Math.cos(a)*r,O.p.y+(Math.random()-.5)*4,O.p.z+Math.sin(a)*r,-Math.cos(a)*r*1.4,0,-Math.sin(a)*r*1.4,.7,.45,1,.5,.4,8)}   // energia sendo sugada
+    if(O.charge<=0){const to=new THREE.Vector3(pos.x-O.p.x,pos.y+1-O.p.y,pos.z-O.p.z).normalize();O.v.copy(to).multiplyScalar(8)}continue}
+  O.t-=dt;const to=new THREE.Vector3(pos.x-O.p.x,pos.y+1-O.p.y,pos.z-O.p.z),d=to.length();if(d>1)O.v.lerp(to.normalize().multiplyScalar(8),Math.min(1,dt*.55));   // vem devagar, atrás de você
+  O.p.addScaledVector(O.v,dt);O.s.position.copy(O.p);const sz=1.9+O.R*.35+Math.sin(tt*10)*.2;O.s.scale.set(sz,sz,1);
+  for(let q=0;q<2;q++)fxAdd(O.p.x+(Math.random()-.5),O.p.y+(Math.random()-.5),O.p.z+(Math.random()-.5),0,0,0,.7,.45,1,.7,.7,10);
+  const b=getBlock(Math.floor(O.p.x),Math.floor(O.p.y),Math.floor(O.p.z));
+  if(d<1.8||(b&&SOLID[b])||O.t<=0){scene.remove(O.s);DVO.splice(i,1);dvMegaBlast(O.p.x,O.p.y,O.p.z,O.R,O.m)}}}
 let dvToastT=0,dvBeamS=null;
 function dvAI(m,dt){m.age+=dt;m.hurtT=Math.max(0,m.hurtT-dt);m.cd=Math.max(0,m.cd-dt);m.flee=0;
   // você em outra camada: ele mira o mesmo lugar na camada dele (mais para baixo ou para cima) e vai comendo até atravessar o fundo ou o teto
@@ -17070,8 +17093,8 @@ function dvAI(m,dt){m.age+=dt;m.hurtT=Math.max(0,m.hurtT-dt);m.cd=Math.max(0,m.c
       if(m.dvLiftT<=0){for(const o of m.dvLifted||[])if(!o.dead)o.dvFallY=o.p.y;m.dvLifted=null}}}
   if(!pt)return;
   if(far)return;   // longe: só vem vindo
-  // orbes de memória
-  if((m.ab=(m.ab??2)-dt)<=0&&d<50){m.ab=[0,3.4,2.4,1.6,1.3,1.1,1][ph];for(let i=0;i<ph;i++)setTimeout(()=>{if(!m.dead)dvOrb(m,pos.x+(Math.random()-.5)*2*i,pos.y+1,pos.z+(Math.random()-.5)*2*i)},i*220)}
+  // a Bomba da Memória
+  if((m.ab=(m.ab??12)-dt)<=0&&d<70&&!DVO.some(o=>o.m===m)){m.ab=DV_BOMB_CD[ph]*(.9+Math.random()*.2);dvOrb(m)}   // uma bomba só, com intervalo grande
   // feixe que puxa você para a boca (fase 2 e 3)
   if(ph>=2&&ph<6&&mpTargetPeer==null&&d<60){if((m.ab2=(m.ab2??6)-dt)<=0){m.ab2=9-ph;m.beam=2.6;toast('<b>O Devorador está puxando você!</b> Corra para longe',1500)}
     if(m.beam>0){m.beam-=dt;const M=dvMouth(m),ux=M.x-pos.x,uy=M.y-pos.y,uz=M.z-pos.z,ud=Math.hypot(ux,uy,uz)||1;vel.x+=ux/ud*22*dt;vel.z+=uz/ud*22*dt;vel.y=Math.max(vel.y,uy/ud*7);

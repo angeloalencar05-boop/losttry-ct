@@ -1,5 +1,12 @@
 [
  {
+  "version": "0.99.5",
+  "notes": [
+   "Devorador não joga mais um monte de explosivos: agora solta a Bomba da Memória, uma só de cada vez, com intervalo grande (30 segundos na primeira fase, 18 na forma definitiva)",
+   "Antes de soltar ele carrega a bomba na boca por 2 segundos (ela cresce, pulsa e ronca). Depois ela vem devagar atrás de você e explode numa cratera enorme: perto, pode matar sem armadura. Dá para fugir ou se esconder atrás de blocos"
+  ]
+ },
+ {
   "version": "0.99.4",
   "notes": [
    "Os espaços de skins salvas voltaram a funcionar: guardar, usar e apagar abrem a janela do próprio jogo (no aplicativo as janelas do navegador não aparecem, e por isso nada era salvo)",
