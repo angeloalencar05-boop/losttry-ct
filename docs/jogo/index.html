@@ -303,7 +303,7 @@ body.title .hud,body.title #cross,body.title #modeTag,body.title #compass,body.t
     <button class="mc" id="tOpts">Opções…</button>
     <button class="mc" id="tHelp">Como jogar</button>
   </div>
-  <div class="tfoot"><span>Losttry CT · versão 0.99.5</span><span>Em desenvolvimento</span></div>
+  <div class="tfoot"><span>Losttry CT · versão 0.99.6</span><span>Em desenvolvimento</span></div>
 </div>
 
 <!-- ESCOLHER MUNDO -->
@@ -352,6 +352,10 @@ body.title .hud,body.title #cross,body.title #modeTag,body.title #compass,body.t
     <h2>Opções</h2>
     <div class="fld"><label for="dist">Distância de visão: <b id="distVal">8</b> chunks</label><input type="range" id="dist" min="3" max="16" value="8"></div>
     <div class="fld"><label for="fov">Campo de visão: <b id="fovVal">75</b>°</label><input type="range" id="fov" min="55" max="110" value="75"></div>
+    <div class="fld"><label for="volM">Volume geral: <b id="volMV">100</b>%</label><input type="range" id="volM" min="0" max="100" value="100"></div>
+    <div class="fld"><label for="volS">Efeitos (passos, blocos, bichos): <b id="volSV">100</b>%</label><input type="range" id="volS" min="0" max="100" value="100"></div>
+    <div class="fld"><label for="volA">Ambiente (vento, pássaros, água, cavernas): <b id="volAV">100</b>%</label><input type="range" id="volA" min="0" max="100" value="100"></div>
+    <div class="fld"><label for="volMu">Música: <b id="volMuV">100</b>%</label><input type="range" id="volMu" min="0" max="100" value="100"></div>
     <div class="fld"><label for="sens">Sensibilidade do mouse: <b id="sensVal">100</b>%</label><input type="range" id="sens" min="30" max="250" step="5" value="100"></div>
     <div class="fld"><label class="chk"><input type="checkbox" id="invY">Inverter o eixo vertical do mouse</label>
       <label class="chk"><input type="checkbox" id="showFps" checked>Mostrar informações na tela (coordenadas, FPS…)</label>
@@ -12988,7 +12992,14 @@ function countIn(x,y,z,h,withItems){const on=(px,py,pz)=>px>x+.06&&px<x+.94&&pz>
 function platesNow(){const S=new Map();for(const[k,[x,y,z]]of mechPos){if(MK[getBlock(x,y,z)]!==4)continue;const n=countIn(x,y,z,.5,true);if(n)S.set(k,n)}return S}
 let mechPlates=new Map();
 // ---- som: sintetizador simples (bloco musical, cliques, explosão) ----
-let AC=null;const audio=()=>{try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(_){return null}};
+// áudio: todo som passa por grupos de volume (efeitos, ambiente, música) → volume geral → filtro (abafa debaixo d'água) → caixas de som.
+// o "destination" que os sons enxergam é o grupo de efeitos, então os sons antigos já respeitam o volume sem mudar nada neles
+let AC=null,ACP=null;const SNDB={};
+const audio=()=>{try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=22000;lp.connect(AC.destination);
+      const m=AC.createGain();m.connect(lp);Object.assign(SNDB,{lp,master:m});for(const k of['sfx','amb','music']){const g=AC.createGain();g.connect(m);SNDB[k]=g}
+      ACP=new Proxy(AC,{get(t,p){if(p==='destination')return SNDB.sfx;const v=t[p];return typeof v==='function'?v.bind(t):v}});try{sndApplyVol()}catch(_){}}
+    if(AC.state==='suspended')AC.resume();return ACP}catch(_){return null}};
+const sndBus=k=>{audio();return SNDB[k]||SNDB.sfx};
 const volAt=(x,y,z,r=24)=>state==='game'?Math.max(0,1-Math.hypot(x+.5-pos.x,y+.5-pos.y,z+.5-pos.z)/r):0;
 const INSTR={harp:['triangle',.9,0],bass:['sawtooth',1.2,-24],drum:['noise',.25,0],snare:['noise',.12,0],hat:['noise',.05,0],bell:['sine',1.6,12],flute:['sine',.7,0],chime:['sine',1.8,24],guitar:['square',.6,-12],xylo:['triangle',.35,12],iron:['square',.3,0]};
 function instrOf(b){const k=BLOCKS[b]?.key||'';
@@ -15154,7 +15165,7 @@ function thunderSnd(d){const ac=audio?.();if(!ac)return;const v=Math.max(.05,1-d
   const s=ac.createBufferSource();s.buffer=buf;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=380+v*500;const g=ac.createGain();g.gain.value=1.4*v;s.connect(f).connect(g).connect(ac.destination);s.start(t)}
 let rainNode=null,rainGain=null;
 function rainSound(v){const ac=audio?.();if(!ac)return;if(!rainNode){const len=ac.sampleRate*2,buf=ac.createBuffer(1,len,ac.sampleRate),D=buf.getChannelData(0);for(let i=0;i<len;i++)D[i]=Math.random()*2-1;
-    rainNode=ac.createBufferSource();rainNode.buffer=buf;rainNode.loop=true;const f=ac.createBiquadFilter();f.type='highpass';f.frequency.value=900;rainGain=ac.createGain();rainGain.gain.value=0;rainNode.connect(f).connect(rainGain).connect(ac.destination);rainNode.start()}
+    rainNode=ac.createBufferSource();rainNode.buffer=buf;rainNode.loop=true;const f=ac.createBiquadFilter();f.type='highpass';f.frequency.value=900;rainGain=ac.createGain();rainGain.gain.value=0;rainNode.connect(f).connect(rainGain).connect(sndBus("amb"));rainNode.start()}
   const target=state==='game'&&!paused?v*.09:0;rainGain.gain.value+=(target-rainGain.gain.value)*.05}
 DEATH_MSG.lightning='foi atingido por um raio';
 function climaSave(){return{st:WX.st,t:Math.round(WX.t)}}
@@ -17379,7 +17390,7 @@ const DVM={ac:null,out:null,dry:null,wet:null,on:false,lvl:0,next:0,step:0,ph:1,
 const DVM_BPM=76,DVM_E=60/DVM_BPM/2;   // colcheia
 const mtof=n=>440*Math.pow(2,(n-69)/12);
 function dvmInit(acIn){const ac=acIn||audio?.();if(!ac)return null;if(DVM.ac===ac)return ac;DVM.ac=ac;
-  const out=ac.createGain();out.gain.value=0;const comp=ac.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;out.connect(comp).connect(ac.destination);
+  const out=ac.createGain();out.gain.value=0;const comp=ac.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;out.connect(comp).connect(sndBus('music'));
   // eco de catedral: um impulso de ruído que some em ~3 s
   const len=ac.sampleRate*3,ir=ac.createBuffer(2,len,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
   const rev=ac.createConvolver();rev.normalize=true;rev.buffer=ir;const wet=ac.createGain();wet.gain.value=.55;rev.connect(wet).connect(out);const dry=ac.createGain();dry.gain.value=.8;dry.connect(out);
@@ -17738,6 +17749,174 @@ function espTick(dt){espThrowCd=Math.max(0,espThrowCd-dt);
       else for(const m of mobs)if(!m.dead&&Math.abs(m.p.x-O.p.x)<m.t.size[0]*.6+.2&&Math.abs(m.p.z-O.p.z)<m.t.size[0]*.6+.2&&O.p.y>m.p.y&&O.p.y<m.p.y+m.t.size[1]){hit=true;break}}
     if(O.mesh){O.mesh.position.copy(O.p);O.mesh.rotation.y+=dt*6}if(Math.random()<.5)fxAdd(O.p.x,O.p.y,O.p.z,0,0,0,.62,.25,.9,.3,.5,8);
     if(hit){if(O.mesh)scene.remove(O.mesh);ESO.splice(i,1);if(!VIT.dead&&O.last.y>=0&&O.last.y<CH)espLand(O)}}}
+
+// =====================================================================
+// SONS — tudo sintetizado na hora (sem arquivos de áudio):
+//  · passos conforme o bloco (grama, terra, pedra, madeira, areia, cascalho, neve, vidro, metal, lã, folhas, água, sculk, lama)
+//  · quebrar, colocar e cavar blocos com o som do material · queda no chão
+//  · vozes dos mobs (de vez em quando, ao se machucar e ao morrer) e passos dos bichos grandes
+//  · ambiente: vento (mais forte no alto e no céu), pássaros de dia, grilos à noite, cavernas (gotas e um sopro fundo),
+//    água correndo, lava borbulhando, fogo estalando, zumbido do mundo oco e som abafado debaixo d'água
+//  · portas, alçapões, portões, baús e o "ai" do jogador
+//  · volumes separados nas Opções: geral, efeitos, ambiente e música
+// =====================================================================
+let SNZ=null;   // ruído branco (2 s), usado por quase tudo
+function sndNoise(){const ac=audio();if(!ac)return null;if(!SNZ){const n=ac.sampleRate*2,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;SNZ=b}return SNZ}
+function sndApplyVol(){if(!SNDB.master)return;const k=n=>Math.max(0,Math.min(1,(opts[n]??100)/100));SNDB.master.gain.value=k('vM');SNDB.sfx.gain.value=k('vS');SNDB.amb.gain.value=k('vA');SNDB.music.gain.value=k('vMu')}
+// saída com distância e lado (esquerda/direita), já presa ao grupo de volume
+const SND_N={};   // quantos sons de cada grupo já tocaram (para conferir)
+function sOut(bus,x,y,z,r,vol=1){const ac=audio();if(!ac)return null;let v=1,pan=0;
+  if(x!=null){v=volAt(x,y,z,r);if(v<=0)return null;const dx=x+.5-pos.x,dz=z+.5-pos.z,d=Math.hypot(dx,dz);if(d>.5)pan=Math.max(-1,Math.min(1,(dx*Math.cos(yaw)-dz*Math.sin(yaw))/d))*.8}
+  SND_N[bus]=(SND_N[bus]||0)+1;const g=ac.createGain();g.gain.value=v*vol;if(ac.createStereoPanner&&pan){const p=ac.createStereoPanner();p.pan.value=pan;g.connect(p).connect(sndBus(bus))}else g.connect(sndBus(bus));return g}
+function nz(o,{t=0,dur=.1,f=1000,q=1,type='bandpass',vol=1,att=.004,f1}){const ac=audio(),B=sndNoise();if(!ac||!B||!o)return;const t0=ac.currentTime+t,s=ac.createBufferSource();s.buffer=B;
+  const fl=ac.createBiquadFilter();fl.type=type;fl.frequency.setValueAtTime(f,t0);if(f1)fl.frequency.exponentialRampToValueAtTime(f1,t0+dur);fl.Q.value=q;const g=ac.createGain();
+  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+att);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);s.connect(fl).connect(g).connect(o);s.start(t0,Math.random()*1.5);s.stop(t0+dur+.05)}
+function tn(o,{t=0,dur=.1,f0=440,f1,mid,type='sine',vol=1,att=.005,vib,F,nse=0}){const ac=audio();if(!ac||!o)return;const t0=ac.currentTime+t,osc=ac.createOscillator();osc.type=type;
+  osc.frequency.setValueAtTime(f0,t0);if(mid){osc.frequency.linearRampToValueAtTime(mid,t0+dur*.45);osc.frequency.linearRampToValueAtTime(f1||f0,t0+dur)}else if(f1)osc.frequency.exponentialRampToValueAtTime(f1,t0+dur);
+  if(vib){const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=vib[0];lg.gain.value=f0*vib[1];l.connect(lg).connect(osc.frequency);l.start(t0);l.stop(t0+dur+.05)}
+  const g=ac.createGain();g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+att);g.gain.setValueAtTime(vol,t0+Math.max(att,dur*.6));g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+  if(F){for(const[i,fq]of F.entries()){const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=fq;bp.Q.value=4+i*2;osc.connect(bp).connect(g)}}else osc.connect(g);
+  g.connect(o);osc.start(t0);osc.stop(t0+dur+.05);if(nse)nz(o,{t,dur,f:F?F[0]*1.5:f0*3,q:.8,vol:vol*nse})}
+// ---- materiais dos blocos ----
+const SMAT=new Uint8Array(NB);const SM=['stone','grass','dirt','wood','sand','gravel','snow','glass','metal','wool','leaves','water','sculk','mud','ice','lava','slime'];
+for(let b=1;b<NB;b++){const B=BLOCKS[b];if(!B)continue;const k=B.key;let m='stone';
+  if(isWater(b))m='water';else if(/lava/.test(k))m='lava';else if(/ice/.test(k))m='ice';else if(/glass|beacon|crystal|amethyst|sea_lantern|lantern|prism/.test(k))m='glass';
+  else if(/wool|carpet|(^|_)bed($|_)|cushion|sofa/.test(k))m='wool';else if(/snow/.test(k))m='snow';else if(/sculk/.test(k))m='sculk';else if(/slime|honey/.test(k))m='slime';
+  else if(/gravel/.test(k))m='gravel';else if(/sand/.test(k))m='sand';else if(/leaves|vine|azalea/.test(k))m='leaves';else if(/mud|clay|swamp/.test(k))m='mud';
+  else if(/grass|moss|fern|flower|sapling|crop|wheat|seed|hay|mushroom|lily|kelp|seagrass|bush|tall|reed|cactus|bamboo_sapling|berry|pumpkin|melon/.test(k))m='grass';
+  else if(/dirt|podzol|farmland|path|mycelium|root|earth|soil/.test(k))m='dirt';
+  else if(/log|plank|wood|stem|hyphae|door|trapdoor|fence|gate|ladder|chest|barrel|bookshelf|crafting|table|sign|scaffold|bamboo|note|loom|bench|chair|shelf|cabinet|wardrobe|crate/.test(k))m='wood';
+  else if(/iron|gold|copper|anvil|chain|rail|metal|cauldron|hopper|netherite|steel|bell|fridge|stove/.test(k))m='metal';
+  else if(!SOLID[b])m='grass';SMAT[b]=SM.indexOf(m)}
+const smat=b=>SM[SMAT[b]|0]||'stone';
+// o som de cada material: k = força (passo ~.35, cavar ~.5, colocar ~.9, quebrar ~1.2)
+function matSnd(o,m,k=1,big=false){const L=big?1.7:1;
+  switch(m){
+    case'grass':nz(o,{dur:.09*L,f:2600,q:1,vol:.5*k});nz(o,{t:.02,dur:.07*L,f:900,q:1.5,vol:.3*k,type:'lowpass'});break;
+    case'leaves':nz(o,{dur:.12*L,f:3400,q:.7,vol:.45*k,type:'highpass'});nz(o,{t:.04,dur:.08*L,f:5000,q:.7,vol:.25*k,type:'highpass'});break;
+    case'dirt':nz(o,{dur:.1*L,f:420,q:1,vol:.9*k,type:'lowpass'});nz(o,{dur:.05*L,f:1400,q:2,vol:.2*k});break;
+    case'mud':case'slime':nz(o,{dur:.14*L,f:300,q:1,vol:.9*k,type:'lowpass'});tn(o,{dur:.12*L,f0:m==='slime'?260:110,f1:m==='slime'?140:70,vol:.25*k});break;
+    case'stone':nz(o,{dur:.05*L,f:1900,q:2.2,vol:.6*k});tn(o,{dur:.06*L,f0:150,f1:90,vol:.3*k,type:'triangle'});if(big)nz(o,{t:.03,dur:.18,f:700,q:1,vol:.35*k});break;
+    case'wood':tn(o,{dur:.08*L,f0:240,f1:150,vol:.45*k,type:'triangle'});nz(o,{dur:.06*L,f:900,q:3,vol:.4*k});break;
+    case'sand':for(let i=0;i<3;i++)nz(o,{t:i*.025,dur:.07*L,f:3600,q:.8,vol:.35*k});break;
+    case'gravel':for(let i=0;i<4;i++)nz(o,{t:i*.022+Math.random()*.01,dur:.05*L,f:1500,q:1,vol:.45*k,type:'lowpass'});break;
+    case'snow':nz(o,{dur:.15*L,f:1300,q:.7,vol:.6*k,type:'lowpass'});nz(o,{t:.03,dur:.1*L,f:2600,q:.8,vol:.15*k});break;
+    case'glass':case'ice':tn(o,{dur:.09*L,f0:m==='ice'?1700:2400,f1:m==='ice'?1500:2250,vol:.18*k});tn(o,{t:.01,dur:.07*L,f0:m==='ice'?2600:3700,vol:.1*k});nz(o,{dur:.04*L,f:5000,q:1,vol:.2*k,type:'highpass'});
+      if(big)for(let i=0;i<5;i++)tn(o,{t:.03+i*.03,dur:.09,f0:2000+Math.random()*2500,vol:.12*k});break;
+    case'metal':tn(o,{dur:.16*L,f0:880,vol:.12*k,type:'square'});tn(o,{dur:.2*L,f0:1330,vol:.08*k,type:'square'});nz(o,{dur:.05,f:2500,q:3,vol:.3*k});break;
+    case'wool':nz(o,{dur:.1*L,f:320,q:.7,vol:.5*k,type:'lowpass'});break;
+    case'sculk':nz(o,{dur:.12*L,f:500,q:1,vol:.6*k,type:'lowpass'});tn(o,{dur:.18*L,f0:90,f1:70,vol:.2*k,vib:[11,.1]});break;
+    case'water':nz(o,{dur:.25*L,f:1100,q:.6,vol:.55*k,f1:500});break;
+    case'lava':nz(o,{dur:.3*L,f:260,q:.8,vol:.6*k,type:'lowpass'});break}}
+function blockSndAt(b,x,y,z,k,big){const o=sOut('sfx',x,y,z,big?24:18);if(o)matSnd(o,smat(b),k,big)}
+// ---- quebrar, colocar e cavar ----
+let sndPl=0,sndBr=0,sndDig=0;
+const _setBlockSn=setBlock;
+setBlock=function(x,y,z,b,...a){const old=sndBr||sndPl?getBlock(x,y,z):0,r=_setBlockSn(x,y,z,b,...a);
+  if(sndBr&&old&&!b&&getBlock(x,y,z)!==old){sndBr=0;blockSndAt(old,x,y,z,1.25,true)}else if(sndPl&&b&&getBlock(x,y,z)===b&&old!==b){sndPl=0;blockSndAt(b,x,y,z,1,false)}return r};
+const _breakBlockSn=breakBlock;breakBlock=function(){sndBr=1;try{return _breakBlockSn()}finally{sndBr=0}};
+const _placeBlockSn=placeBlock;placeBlock=function(){sndPl=1;try{return _placeBlockSn()}finally{sndPl=0}};
+const _updMiningSn=updateMining;updateMining=function(dt){_updMiningSn(dt);
+  if(mining&&target&&surv()&&!BLOCKS[target.b]?.unbreakable&&(sndDig-=dt)<=0){sndDig=.24;blockSndAt(target.b,target.x,target.y,target.z,.5,false)}};
+// ---- portas, portões, baús ----
+const _utilUseSn=utilUse;utilUse=function(t){const k=t&&BLOCKS[t.b]?.key||'',r=_utilUseSn(t);if(r&&t){const o=sOut('sfx',t.x,t.y,t.z,16);if(o){
+    if(/iron_door|iron_trapdoor/.test(k)){tn(o,{dur:.3,f0:300,f1:240,vol:.15,type:'square',vib:[25,.06]});nz(o,{dur:.2,f:1500,q:3,vol:.3})}
+    else if(/door|trapdoor|gate/.test(k)){tn(o,{dur:.28,f0:180,f1:230,vol:.15,type:'sawtooth',vib:[22,.08],F:[900,1800]});nz(o,{t:.18,dur:.08,f:700,q:2,vol:.5})}
+    else if(/chest|barrel|crate|wardrobe|cabinet/.test(k)){tn(o,{dur:.4,f0:140,f1:200,vol:.12,type:'sawtooth',vib:[16,.1],F:[700,1500]});nz(o,{dur:.12,f:500,q:1,vol:.4,type:'lowpass'})}}}return r};
+// ---- o jogador se machuca ----
+const _hurtPlayerSn=hurtPlayer;hurtPlayer=function(n,kind,from){const h=VIT.hp,r=_hurtPlayerSn(n,kind,from);if(VIT.hp<h&&kind!=='hunger'&&kind!=='drown'){const o=sOut('sfx');if(o){
+    tn(o,{dur:.15,f0:200,f1:150,vol:.35,type:'sawtooth',F:[520,1400],nse:.2});nz(o,{dur:.1,f:300,q:1,vol:.5,type:'lowpass'})}}return r};
+// ---- vozes dos mobs ----
+const VP={moo:{f0:125,f1:98,dur:1.05,F:[480,1050],vib:[4.5,.02],n:.08},oink:{f0:270,f1:210,dur:.16,F:[650,1400],n:.35,rep:2,gap:.13},
+  baa:{f0:340,f1:310,dur:.62,F:[780,1650],vib:[7,.07],n:.1},cluck:{f0:620,f1:470,dur:.07,F:[1200,2600],n:.2,rep:3,gap:.1},
+  groan:{f0:96,f1:78,dur:1.15,F:[380,880],vib:[3,.05],n:.25},bark:{f0:430,f1:300,dur:.12,F:[900,1800],n:.3,rep:2,gap:.16},
+  howl:{f0:380,mid:620,f1:430,dur:1.5,F:[800,1400],vib:[5,.02],n:.05},roar:{f0:72,f1:52,dur:1.25,F:[280,700],n:.55,vol:1.3},
+  screech:{f0:700,mid:980,f1:520,dur:.5,F:[1400,3000],n:.35},squeak:{f0:900,f1:1250,dur:.1,F:[1800,3200],rep:2,gap:.12,type:'triangle'},
+  hm:{f0:135,f1:118,dur:.36,F:[340,980],n:.05,rep:2,gap:.08},meow:{f0:520,mid:720,f1:450,dur:.62,F:[1000,2300],vib:[6,.02]},
+  honk:{f0:380,f1:330,dur:.24,F:[900,2000],n:.2,rep:2,gap:.1},whistle:{f0:2600,mid:3600,f1:3000,dur:.35,type:'sine',pure:1},
+  chirp:{f0:3200,f1:4400,dur:.06,type:'sine',pure:1,rep:3,gap:.08},growl:{f0:110,f1:95,dur:.8,F:[450,1000],n:.45,vib:[9,.04]},
+  rumble:{f0:55,f1:48,dur:1.2,F:[200,500],n:.6,vol:1.2},creak:{f0:150,f1:190,dur:.5,F:[900,1700],type:'square',vib:[18,.08],n:.2},
+  bellow:{f0:70,f1:58,dur:1.3,F:[300,650],vib:[4,.03],n:.15,vol:1.2},rattle:{clicks:7},hiss:{hiss:1}};
+const VMAP=[[/^cow$/,'moo'],[/^pig$/,'oink'],[/^(chicken|pompoleiro)$/,'cluck'],[/^(sheep|cloudsheep)$/,'baa'],[/^(zombie|lodoso)$/,'groan'],[/^skeleton$/,'rattle'],
+  [/^(spider|escorpiao|ferroada|besouro_palido)$/,'hiss'],[/^(guara|uivagelo|raposa_estelar)$/,'bark'],[/^(rex|rugidor)$/,'roar'],[/^(raptor|ptero)$/,'screech'],
+  [/^(tric|estego|anquilo|pescocudo|dunicolo|pinhalce)$/,'bellow'],[/^(dodo|pinguim)$/,'honk'],[/^(capivara|tatu|toupeira|folhinho)$/,'squeak'],[/^musgato$/,'meow'],
+  [/^boto$/,'whistle'],[/^panda$/,'baa',.7],[/^bandido/,'hm',.9],[/^(talio_|fungari_|alado_)/,'hm'],[/^(inchado|galhudo|cardeiro)$/,'creak'],[/^(golem_nuvem)$/,'rumble'],[/^esporao$/,'growl']];
+const VNONE=/^(cod|salmon|tropical|pufferfish|turtle|crystal_ray|skyray|megalodon|espreitador|devorador|dragao_magma|leviata|golem_tempestade|rei_ossudo|rei_espantalho)/;
+function voiceOf(T){if(T._v!==undefined)return T._v;let v=null;if(!VNONE.test(T.key)&&!T.aquatic){for(const[re,p,k]of VMAP)if(re.test(T.key)){v=[p,k||1];break}
+    if(!v)v=T.cat==='hostile'?['growl',1]:['squeak',Math.max(.5,Math.min(1.4,.9/(T.size?.[1]||1)))]}return T._v=v}
+function mobVoice(m,kind){const V=voiceOf(m.t);if(!V)return;const P=VP[V[0]],o=sOut('sfx',m.p.x,m.p.y+m.t.size[1]*.6,m.p.z,P.vol?30:20,.9);if(!o)return;
+  const k=V[1]*(.93+Math.random()*.14)*(kind==='hurt'?1.3:kind==='death'?.85:1),vol=(P.vol||1)*(kind==='idle'?.9:1.2);
+  if(P.clicks){for(let i=0;i<(kind==='hurt'?4:P.clicks);i++)nz(o,{t:i*.055+Math.random()*.02,dur:.03,f:2600+Math.random()*1500,q:3,vol:.5*vol});return}
+  if(P.hiss){nz(o,{dur:kind==='hurt'?.25:.55,f:4200,q:1.2,vol:.45*vol,f1:2600});for(let i=0;i<3;i++)nz(o,{t:.1+i*.07,dur:.02,f:3000,q:4,vol:.4*vol});return}
+  const rep=kind==='idle'?(P.rep||1):1,dur=P.dur*(kind==='hurt'?.45:kind==='death'?1.5:1);
+  for(let i=0;i<rep;i++){const t=i*(P.dur+(P.gap||0)),f0=P.f0*k*(1+(Math.random()-.5)*.08);
+    tn(o,{t,dur,f0,mid:P.mid?P.mid*k:undefined,f1:(P.f1||P.f0)*k*(kind==='death'?.6:1),type:P.type||'sawtooth',vol:(P.pure?.18:.5)*vol,vib:P.vib,F:P.pure?undefined:P.F.map(f=>f*Math.sqrt(k)),nse:P.n||0})}}
+const _hurtMobSn=hurtMob;hurtMob=function(m,...a){const h=m.hp,r=_hurtMobSn(m,...a);if(m.hp<h)mobVoice(m,m.hp<=0?'death':'hurt');return r};
+// ---- ambiente ----
+const AMB={wind:null,water:null,lava:null,hum:null,uw:null,t:0,bird:4,crick:2,cave:30,drip:8,pop:2,fire:1,sc:{w:0,l:0,f:0,leaf:0,sky:true,cave:false,sculk:0}};
+function ambLoop(f,type,q){const ac=audio(),B=sndNoise();if(!ac||!B)return null;const s=ac.createBufferSource();s.buffer=B;s.loop=true;const fl=ac.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;
+  const g=ac.createGain();g.gain.value=0;s.connect(fl).connect(g).connect(sndBus('amb'));s.start();return{s,fl,g}}
+function ambSet(L,v,dt,k=1.5){if(L)L.g.gain.value+=(v-L.g.gain.value)*Math.min(1,dt*k)}
+const LAVAISH=new Uint8Array(NB);for(let b=1;b<NB;b++)if(/lava/.test(BLOCKS[b]?.key||''))LAVAISH[b]=1;
+function ambScan(){const S=AMB.sc,x0=Math.floor(pos.x),y0=Math.floor(pos.y+1),z0=Math.floor(pos.z);let w=0,wf=0,l=0,f=0,leaf=0,sk=0,wx=0,wz=0,lx=0,lz=0;
+  for(let i=0;i<70;i++){const x=x0+Math.round((Math.random()-.5)*20),y=y0+Math.round((Math.random()-.5)*10),z=z0+Math.round((Math.random()-.5)*20),b=getBlock(x,y,z);if(!b)continue;
+    if(isWater(b)){w++;if(FLUID_LVL[b]>0)wf++;wx+=x-x0;wz+=z-z0}else if(LAVAISH[b]){l++;lx+=x-x0;lz+=z-z0}else if(b===FIRE)f++;else if(SM[SMAT[b]]==='leaves')leaf++;else if(SM[SMAT[b]]==='sculk')sk++}
+  let sky=true;for(let y=y0+1;y<Math.min(CH,y0+48);y++){const b=getBlock(x0,y,z0);if(b&&SOLID[b]&&OPAQUE[b]){sky=false;break}}
+  let walls=0;for(const[dx,dy,dz]of[[4,0,0],[-4,0,0],[0,0,4],[0,0,-4],[0,-3,0],[0,5,0]]){const b=getBlock(x0+dx,y0+dy,z0+dz);if(b&&SOLID[b])walls++}
+  Object.assign(S,{w,wf,l,f,leaf,sky,cave:!sky&&walls>=3,sculk:sk,wdir:[wx,wz],ldir:[lx,lz]})}
+function ambOne(){const ac=audio();if(!ac)return null;return sOut('amb')}
+function ambTick(dt){const ac=audio();if(!ac||state!=='game'){for(const k of['wind','water','lava','hum','uw'])if(AMB[k])AMB[k].g.gain.value=0;return}
+  if(!AMB.wind){AMB.wind=ambLoop(500,'lowpass',.7);AMB.water=ambLoop(900,'bandpass',.6);AMB.lava=ambLoop(180,'lowpass',.8);AMB.hum=ambLoop(70,'lowpass',2);AMB.uw=ambLoop(280,'lowpass',.7)}
+  if((AMB.t-=dt)<=0){AMB.t=.5;ambScan()}const S=AMB.sc,now=performance.now()/1000,dm=dimOf(pos.x),night=isNight(),uw=submerged;
+  // vento: mais forte no alto e nas camadas do céu; quase nada em caverna
+  const hi=Math.max(0,Math.min(1,(pos.y-S0)/110))+(dm>0?.6:0),wv=S.sky?(.03+hi*.15)*(1+.35*Math.sin(now*.31)+.2*Math.sin(now*.83)):S.cave?.006:.012;
+  ambSet(AMB.wind,uw?0:wv,dt,.8);if(AMB.wind)AMB.wind.fl.frequency.value=380+hi*500+Math.sin(now*.5)*120;
+  ambSet(AMB.water,uw?0:Math.min(.28,S.w*.006+S.wf*.02),dt);ambSet(AMB.lava,Math.min(.3,S.l*.025),dt);
+  ambSet(AMB.hum,dm<0&&!uw?.12+Math.min(.1,S.sculk*.01):0,dt,.5);ambSet(AMB.uw,uw?.35:0,dt,3);
+  if(SNDB.lp)SNDB.lp.frequency.value+=((uw?650:22000)-SNDB.lp.frequency.value)*Math.min(1,dt*4);   // debaixo d'água tudo fica abafado
+  if(uw)return;
+  // pássaros de dia em lugar aberto com árvores; grilos à noite
+  if(S.sky&&!night&&dm===0&&(S.leaf>2||Math.random()<.3)&&(AMB.bird-=dt)<=0){AMB.bird=2.5+Math.random()*7;const a=Math.random()*6.28,r=6+Math.random()*12,o=sOut('amb',pos.x+Math.cos(a)*r,pos.y+3,pos.z+Math.sin(a)*r,30,.8);
+    if(o){const f=2600+Math.random()*2200,n=2+Math.floor(Math.random()*4),fast=Math.random()<.5;for(let i=0;i<n;i++)tn(o,{t:i*(fast?.09:.16),dur:fast?.06:.12,f0:f*(1+(Math.random()-.5)*.2),f1:f*(fast?1.25:.85),vol:.12})}}
+  if(S.sky&&night&&dm===0&&(AMB.crick-=dt)<=0){AMB.crick=.8+Math.random()*2.2;const a=Math.random()*6.28,r=5+Math.random()*10,o=sOut('amb',pos.x+Math.cos(a)*r,pos.y,pos.z+Math.sin(a)*r,24,.8);
+    if(o){const f=4300+Math.random()*700;for(let i=0;i<3+Math.floor(Math.random()*4);i++)tn(o,{t:i*.055,dur:.035,f0:f,vol:.07})}}
+  // caverna: gotas e, de vez em quando, um sopro fundo e esquisito
+  if(S.cave&&(AMB.drip-=dt)<=0){AMB.drip=4+Math.random()*10;const a=Math.random()*6.28,o=sOut('amb',pos.x+Math.cos(a)*5,pos.y+2,pos.z+Math.sin(a)*5,16);if(o){const f=1400+Math.random()*1400;tn(o,{dur:.08,f0:f,f1:f*1.6,vol:.16})}}
+  if(S.cave&&(AMB.cave-=dt)<=0){AMB.cave=35+Math.random()*60;const o=ambOne();if(o){const f=55+Math.random()*30;tn(o,{dur:5,f0:f,f1:f*(Math.random()<.5?.7:1.35),vol:.16,type:'triangle',att:1.2,vib:[.4,.04]});nz(o,{t:.5,dur:4.5,f:300,f1:900,q:2,vol:.12,att:1.5})}}
+  // lava: bolhas estourando · fogo: estalos
+  if(S.l>0&&(AMB.pop-=dt)<=0){AMB.pop=.4+Math.random()*1.6/Math.min(3,S.l*.3+.5);const d=S.ldir,L=Math.hypot(d[0],d[1])||1,o=sOut('amb',pos.x+d[0]/L*4,pos.y,pos.z+d[1]/L*4,16);
+    if(o){const f=160+Math.random()*200;tn(o,{dur:.1,f0:f,f1:f*2.4,vol:.22});nz(o,{t:.05,dur:.08,f:900,q:1.5,vol:.2})}}
+  if(S.f>0&&(AMB.fire-=dt)<=0){AMB.fire=.08+Math.random()*.25;const o=ambOne();if(o)nz(o,{dur:.025,f:2000+Math.random()*3000,q:2,vol:Math.min(.35,.08+S.f*.05)})}
+  // mundo oco no sculk: estalos baixinhos
+  if(dm<0&&S.sculk>3&&Math.random()<dt*.35){const o=ambOne();if(o)for(let i=0;i<3;i++)nz(o,{t:i*.07,dur:.03,f:700,q:5,vol:.12})}}
+// ---- passos: o jogador e os bichos ----
+let sStepAcc=0,sWasG=true,sPrevVy=0,sSwimAcc=0;
+function groundUnder(x,y,z){let b=getBlock(Math.floor(x),Math.floor(y-.06),Math.floor(z));if(!b||!SOLID[b]){const a=getBlock(Math.floor(x),Math.floor(y),Math.floor(z));if(a&&/snow|carpet/.test(BLOCKS[a]?.key||''))return a;b=getBlock(Math.floor(x),Math.floor(y-1.06),Math.floor(z))}return b}
+function stepTick(dt){if(state!=='game'||paused||spec()){sWasG=true;return}
+  const hs=Math.hypot(vel.x,vel.z),sneak=pose==='crouch';
+  if(onGround&&!flying){if(!sWasG&&sPrevVy<-5){const b=groundUnder(pos.x,pos.y,pos.z);if(b){const o=sOut('sfx');if(o)matSnd(o,smat(b),Math.min(1.3,.5+(-sPrevVy-5)*.08),sPrevVy<-11)}}   // caiu no chão
+    if(hs>.6){sStepAcc+=hs*dt;const stride=sneak?1.15:1.6;if(sStepAcc>=stride){sStepAcc=0;const b=groundUnder(pos.x,pos.y,pos.z);if(b){const o=sOut('sfx');if(o)matSnd(o,smat(b),sneak?.16:.34)}}}else sStepAcc=Math.min(sStepAcc,1)}
+  else if(inWater&&hs>.6){sSwimAcc+=hs*dt;if(sSwimAcc>=1.3){sSwimAcc=0;const o=sOut('sfx');if(o)matSnd(o,'water',.3)}}
+  if(!sWasG&&onGround===false&&inWater&&sPrevVy<-6){const o=sOut('sfx');if(o)matSnd(o,'water',1,true)}
+  sWasG=onGround||flying;sPrevVy=vel.y;
+  // bichos: só os mais perto, andando no chão; os grandes fazem tremer
+  let n=0;for(const m of mobs){if(n>=8)break;if(m.dead||m.t.aquatic||m.t.boss||m.t.key==='devorador')continue;const d=Math.hypot(m.p.x-pos.x,m.p.z-pos.z);if(d>16)continue;n++;
+    const sp=Math.hypot(m.v.x,m.v.z);if(!m.onGround||sp<.6)continue;m.stAcc=(m.stAcc||0)+sp*dt;const H=m.t.size[1],str=Math.max(.9,H*.8);if(m.stAcc<str)continue;m.stAcc=0;
+    const b=groundUnder(m.p.x,m.p.y,m.p.z);if(!b)continue;const heavy=H>=2.2,o=sOut('sfx',m.p.x,m.p.y,m.p.z,heavy?26:12,heavy?1:.6);if(!o)continue;
+    if(heavy){tn(o,{dur:.25,f0:70,f1:45,vol:.5,type:'triangle'});nz(o,{dur:.2,f:220,q:1,vol:.6,type:'lowpass'})}else matSnd(o,smat(b),Math.min(.35,.12+H*.12))}}
+// ---- vozes de vez em quando ----
+let voiceBudget=0;
+function voiceTick(dt){if(state!=='game'||paused)return;voiceBudget=Math.min(2,voiceBudget+dt*.8);
+  for(const m of mobs){if(m.dead)continue;const d=Math.hypot(m.p.x-pos.x,m.p.z-pos.z);if(d>20)continue;
+    if((m.sndT=(m.sndT??(2+Math.random()*10))-dt)>0)continue;m.sndT=(m.t.cat==='hostile'?5:7)+Math.random()*10;if(voiceBudget<1)continue;voiceBudget-=1;mobVoice(m,'idle')}}
+function sonsTick(dt){stepTick(dt);voiceTick(dt);ambTick(dt)}
+// ---- Opções: volumes ----
+const VOLS=[['vM','volM','volMV'],['vS','volS','volSV'],['vA','volA','volAV'],['vMu','volMu','volMuV']];
+for(const[k,id,lab]of VOLS){const el=$(id);if(!el)continue;el.addEventListener('input',()=>{opts[k]=+el.value;$(lab).textContent=el.value;sndApplyVol()});
+  el.addEventListener('change',()=>{if(k!=='vMu'){const o=sOut(k==='vA'?'amb':'sfx');if(o)matSnd(o,'wood',.8)}})}
+const _applyOptsSn=applyOpts;applyOpts=function(...a){const r=_applyOptsSn(...a);for(const[k,id,lab]of VOLS){const el=$(id);if(el){el.value=opts[k]??100;$(lab).textContent=el.value}}sndApplyVol();return r};
+// ---- botões dos menus: um clique baixinho ----
+document.addEventListener('click',e=>{if(!e.target.closest?.('button,.mc,.cell'))return;const o=sOut('sfx');if(o)tn(o,{dur:.04,f0:1200,f1:800,vol:.06,type:'triangle'})},true);
 
 const _orgM=new THREE.Matrix4();
 // =====================================================================
@@ -18451,7 +18630,7 @@ $('pauseBtn').addEventListener('click',()=>paused?resume():(releaseMouse(),pause
 const randomSeed=()=>Math.random().toString(36).slice(2,9);
 
 // ---- opções gerais (valem para todos os mundos) ----
-const opts={keepInv:false,cat:true,autoPerf:true,dist:8,fov:75,sens:100,invY:false,hud:true,mirror:false,brush:1,round:true,leftHand:false,climb:false,fx:true,bushy:true,bob:true,mip:true,shd:2,lang:''};
+const opts={vM:100,vS:100,vA:100,vMu:100,keepInv:false,cat:true,autoPerf:true,dist:8,fov:75,sens:100,invY:false,hud:true,mirror:false,brush:1,round:true,leftHand:false,climb:false,fx:true,bushy:true,bob:true,mip:true,shd:2,lang:''};
 function applyOpts(){
   viewDist=state==='game'?Math.min(opts.dist,PERF?PERF.dist:99):Math.min(opts.dist,8);distEl.value=opts.dist;$('distVal').textContent=opts.dist;applyFog();
   camera.fov=opts.fov;camera.updateProjectionMatrix();$('fov').value=opts.fov;$('fovVal').textContent=opts.fov;
@@ -18740,7 +18919,7 @@ function loop(now){
   if(state==='game')updatePose(dt);
   // com o inventário (ou mapa, baú, placa) aberto o mundo continua: o corpo para aos poucos e cai, só não obedece aos comandos
   if(!paused&&!sleeping())step(dt);
-  updateVitals(dt);updateCorpo(dt);updateWeather(dt);updateCat(dt);updateBossFx(dt);mpTick(dt);updateLava(dt);updParts(dt);updateFx(dt);updateEating(dt);updateGrab(paused?0:dt);grabPending();updateMobs(dt);bcnTick(dt);espTick(dt);updateWood(dt);updateUtil(dt);updateH2(dt);updateMech(dt);updateEsq(dt);updateHandUse(dt);updateSleep(dt);heldDt=paused?0:dt;updateHeld();
+  updateVitals(dt);updateCorpo(dt);updateWeather(dt);updateCat(dt);updateBossFx(dt);mpTick(dt);updateLava(dt);updParts(dt);updateFx(dt);updateEating(dt);updateGrab(paused?0:dt);grabPending();updateMobs(dt);bcnTick(dt);espTick(dt);sonsTick(dt);updateWood(dt);updateUtil(dt);updateH2(dt);updateMech(dt);updateEsq(dt);updateHandUse(dt);updateSleep(dt);heldDt=paused?0:dt;updateHeld();
   // correndo, a visão abre um pouco (dá para desligar junto com o balanço da câmera)
   {const fv=spyZoom()?opts.fov*.14:opts.fov*(1-.15*Math.min(1,bowT))*(1+(opts.bob!==false?.07*pl.run:0));if(Math.abs(camera.fov-fv)>.05){camera.fov+=(fv-camera.fov)*Math.min(1,dt*12);camera.updateProjectionMatrix()}}
   if(!paused||mpRoom){updateItems(dt);updateFurnaces(dt);updateCampfires(dt);updateSaplings(dt);updateBeans(dt);updateFluids(dt);updateTicks(dt)}

@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "0.99.6",
+      "date": "2027-01-02",
+      "notes": [
+        "Sons: passos por bloco, blocos, vozes dos bichos, ambiente e volumes nas Opções."
+      ],
+      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.99.6-jogo.zip",
+      "sha256": "141e8d2d92a6cab96ebe684188247b4a6cd2da303830526a3af970756ec61216",
+      "size": 940807
+    },
+    {
       "version": "0.99.5",
       "date": "2027-01-02",
       "notes": [
@@ -9,16 +19,6 @@
       "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.99.5-jogo.zip",
       "sha256": "a7c286c73abc6e847b45cc0918eda916a77bae26c0fb35f141808fd2c28ef156",
       "size": 932909
-    },
-    {
-      "version": "0.99.4",
-      "date": "2027-01-01",
-      "notes": [
-        "Espaços de skins salvas funcionando, e blocos de estrutura e de comando também."
-      ],
-      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.99.4-jogo.zip",
-      "sha256": "ab1f522c7e2f1adac1744b4315aa0865f488019622a8f3b8e4942df171898178",
-      "size": 931776
     }
   ]
 }
