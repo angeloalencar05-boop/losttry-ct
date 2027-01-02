@@ -303,7 +303,7 @@ body.title .hud,body.title #cross,body.title #modeTag,body.title #compass,body.t
     <button class="mc" id="tOpts">Opções…</button>
     <button class="mc" id="tHelp">Como jogar</button>
   </div>
-  <div class="tfoot"><span>Losttry CT · versão 0.99.6</span><span>Em desenvolvimento</span></div>
+  <div class="tfoot"><span>Losttry CT · versão 0.99.7</span><span>Em desenvolvimento</span></div>
 </div>
 
 <!-- ESCOLHER MUNDO -->
@@ -17808,7 +17808,37 @@ function matSnd(o,m,k=1,big=false){const L=big?1.7:1;
     case'sculk':nz(o,{dur:.12*L,f:500,q:1,vol:.6*k,type:'lowpass'});tn(o,{dur:.18*L,f0:90,f1:70,vol:.2*k,vib:[11,.1]});break;
     case'water':nz(o,{dur:.25*L,f:1100,q:.6,vol:.55*k,f1:500});break;
     case'lava':nz(o,{dur:.3*L,f:260,q:.8,vol:.6*k,type:'lowpass'});break}}
-function blockSndAt(b,x,y,z,k,big){const o=sOut('sfx',x,y,z,big?24:18);if(o)matSnd(o,smat(b),k,big)}
+// ---- som de QUEBRAR: um para cada tipo de bloco (com uma variação de tom a cada vez, para não ficar repetitivo) ----
+function breakSnd(o,b,k=1){const B=BLOCKS[b]||{},key=B.key||'',m=smat(b),p=.92+Math.random()*.16,R=Math.random;
+  switch(m){
+    case'stone':{const ore=/ore/.test(key),deep=/deepslate|basalt|obsidian|blackstone/.test(key),lo=deep?.75:1;
+      nz(o,{dur:.05,f:2600*p,q:1.5,vol:.7*k,type:'highpass'});                                           // o estalo
+      tn(o,{dur:.16,f0:120*p*lo,f1:55*lo,vol:.45*k,type:'triangle'});                                     // o baque
+      for(let i=0;i<7;i++)nz(o,{t:.03+i*.035+R()*.02,dur:.05,f:(900+R()*900)*lo,q:1.4,vol:(.45-i*.04)*k,type:'lowpass'});   // pedrinhas rolando
+      if(ore)for(let i=0;i<3;i++)tn(o,{t:.06+i*.06,dur:.14,f0:(2200+R()*1800)*p,vol:.09*k});               // minério: um brilho
+      break}
+    case'wood':{const log=/log|stem|hyphae|wood$/.test(key),lo=log?.78:1;
+      nz(o,{dur:.06,f:1300*p*lo,q:4,vol:.7*k});                                                             // a lasca
+      tn(o,{dur:.12,f0:330*p*lo,f1:210*lo,vol:.35*k,type:'triangle'});tn(o,{t:.05,dur:.14,f0:220*p*lo,f1:140*lo,vol:.3*k,type:'triangle'});   // toc-toc oco
+      tn(o,{t:.02,dur:.2,f0:170*p,f1:240*p,vol:.07*k,type:'sawtooth',vib:[26,.1],F:[1000,2000]});            // rangido da fibra
+      for(let i=0;i<3;i++)nz(o,{t:.08+i*.05,dur:.04,f:700*lo,q:2,vol:.25*k});break}
+    case'dirt':case'grass':{for(let i=0;i<6;i++)nz(o,{t:i*.03+R()*.015,dur:.07,f:(500+R()*400)*p,q:1,vol:(.7-i*.08)*k,type:'lowpass'});   // terra esfarelando
+      tn(o,{dur:.1,f0:95*p,f1:60,vol:.3*k,type:'triangle'});
+      if(m==='grass')nz(o,{dur:.18,f:4200*p,f1:1800,q:.8,vol:.35*k,type:'highpass'});                        // raízes e folhas arrancando
+      break}
+    case'sand':nz(o,{dur:.4,f:3800*p,f1:1400,q:.7,vol:.5*k});for(let i=0;i<5;i++)nz(o,{t:.05+i*.05,dur:.04,f:3000,q:1,vol:.2*k});break;   // areia escorrendo
+    case'gravel':for(let i=0;i<11;i++)nz(o,{t:i*.028+R()*.02,dur:.04,f:(1300+R()*1200)*p,q:1.2,vol:(.55-i*.035)*k,type:'lowpass'});break;   // cascalho chacoalhando
+    case'snow':nz(o,{dur:.22,f:1100*p,q:.8,vol:.7*k,type:'lowpass'});nz(o,{t:.04,dur:.16,f:2400*p,q:.9,vol:.3*k});break;          // neve amassando
+    case'glass':case'ice':{const lo=m==='ice'?.6:1;nz(o,{dur:.3,f:5000*lo,q:.7,vol:.55*k,type:'highpass'});          // estilhaçando
+      for(let i=0;i<11;i++)tn(o,{t:R()*.22,dur:.1+R()*.15,f0:(2400+R()*4000)*lo,vol:.1*k});if(m==='ice')nz(o,{dur:.05,f:1800,q:3,vol:.5*k});break}
+    case'metal':for(const[f,d,v]of[[520,.7,.18],[1340,.5,.11],[2110,.35,.08],[3070,.25,.05]])tn(o,{dur:d,f0:f*p,vol:v*k});nz(o,{dur:.05,f:3000,q:2,vol:.4*k});break;   // clang
+    case'wool':nz(o,{dur:.16,f:360*p,q:.7,vol:.7*k,type:'lowpass'});nz(o,{t:.03,dur:.1,f:900,q:.7,vol:.15*k,type:'lowpass'});break;   // fofo e abafado
+    case'leaves':for(let i=0;i<4;i++)nz(o,{t:i*.06,dur:.12,f:(3000+R()*2500)*p,q:.7,vol:(.4-i*.06)*k,type:'highpass'});break;        // farfalhar
+    case'mud':case'slime':nz(o,{dur:.2,f:420*p,f1:160,q:2,vol:.8*k,type:'lowpass'});tn(o,{dur:.18,f0:(m==='slime'?300:140)*p,f1:(m==='slime'?120:60),vol:.35*k});   // chapinhar
+      tn(o,{t:.1,dur:.1,f0:(m==='slime'?500:220)*p,f1:(m==='slime'?260:120),vol:.18*k});break;
+    case'sculk':nz(o,{dur:.22,f:480*p,q:1.2,vol:.75*k,type:'lowpass'});tn(o,{t:.04,dur:.3,f0:420*p,f1:160,vol:.12*k,type:'triangle',vib:[13,.12]});break;   // molhado, com um gemido
+    default:matSnd(o,m,k,true)}}
+function blockSndAt(b,x,y,z,k,big){const o=sOut('sfx',x,y,z,big?24:18);if(!o)return;if(big)breakSnd(o,b,k);else matSnd(o,smat(b),k,big)}
 // ---- quebrar, colocar e cavar ----
 let sndPl=0,sndBr=0,sndDig=0;
 const _setBlockSn=setBlock;

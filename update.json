@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "version": "0.99.7",
+      "date": "2027-01-02",
+      "notes": [
+        "Som próprio ao quebrar cada tipo de bloco."
+      ],
+      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.99.7-jogo.zip",
+      "sha256": "293001e40a3c3e1f55dde62f57a9c5e07fba8c671b7a9e24b490c169c54dfa4e",
+      "size": 941816
+    },
+    {
       "version": "0.99.6",
       "date": "2027-01-02",
       "notes": [
@@ -9,16 +19,6 @@
       "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.99.6-jogo.zip",
       "sha256": "141e8d2d92a6cab96ebe684188247b4a6cd2da303830526a3af970756ec61216",
       "size": 940807
-    },
-    {
-      "version": "0.99.5",
-      "date": "2027-01-02",
-      "notes": [
-        "Devorador solta uma bomba só, fortíssima, com intervalo grande."
-      ],
-      "url": "https://raw.githubusercontent.com/angeloalencar05-boop/losttry-ct/main/Losttry-CT-0.99.5-jogo.zip",
-      "sha256": "a7c286c73abc6e847b45cc0918eda916a77bae26c0fb35f141808fd2c28ef156",
-      "size": 932909
     }
   ]
 }

@@ -1,5 +1,12 @@
 [
  {
+  "version": "0.99.7",
+  "notes": [
+   "Cada tipo de bloco tem o seu som ao quebrar: pedra estala e as pedrinhas rolam (minério ainda dá um brilho), madeira lasca e faz toc-toc (tronco mais grave que tábua), terra esfarela, grama arranca, areia escorre, cascalho chacoalha, vidro e gelo estilhaçam, metal faz clang, lã é abafada, folhas farfalham, lama chapinha e sculk geme",
+   "O tom muda um pouco a cada vez, para não ficar repetitivo"
+  ]
+ },
+ {
   "version": "0.99.6",
   "notes": [
    "Sons de passos conforme o bloco: grama, terra, pedra, madeira, areia, cascalho, neve, vidro, gelo, metal, lã, folhas, lama, sculk e água. Agachado fica mais baixo, e cair no chão faz um baque",
